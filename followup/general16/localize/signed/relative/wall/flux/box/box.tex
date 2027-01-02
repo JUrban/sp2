@@ -1,0 +1,485 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={One crystal on a large box},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}RIGIDITY ON A BOX}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\EEe}{\mathcal E}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\GN}{\mathcal G}
+\newcommand{\rig}{\mathcal R}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\mav}{\mathop{\rlap{\hskip .2em---}\int}}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\om}{\omega}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}One crystal on a large box\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN ESTIMATE AT SURFACE ORDER \quad / \quad LOCAL WAVES AND THE SYMMETRIC GRADIENT}
+
+\medskip
+\noindent
+In a cube of side $R$, measure the misfit at every site against finitely many periodic structures by fitting a fixed neighborhood. Allow an independent translation and orthogonal frame at each site. We prove that the integrated squared error of a \emph{single} placement in the cube is at most $C R$ times the sum of the local errors in a fixed enlargement. No stationarity or common labeling is assumed. The proof uses a system of fluxes for reciprocal frequencies. Products of characters give the off-diagonal entries of a symmetric gradient. A compactness argument with these same fluxes excludes incompatible frames on disjoint pieces.
+
+\section{Statement}
+
+Use center separation two and covering radius at most six in $\R^d$. Take a fixed nonempty finite list of periodic separated sets $X$ with full period lattices $L_X$, distinct up to isometry. We call $Y=t+UX$, $U\in O(d)$, a placement. In dimension sixteen the motivating list consists of the periodic even optima of \cite{band}. Write
+\[
+  \oc_m(P,Y;x)=\min\left(1,\sup_{|z-x|\le m}
+                        |\dist(z,P)-\dist(z,Y)|\right),\qquad
+  e_p=\min_{Y\ni p}\oc_r(P,Y;p)\qquad(p\in P)
+\]
+for a sufficiently large fixed $r$. The minima are attained by compactness, since translations reduce modulo periods. For a cube $B$ of side $s\ge1$ put
+\[
+   \DD(B)^2=\min_Y \avg{\oc_m(P,Y;\cdot)^2}_B,\qquad
+   \EEe(B)=s^{1-d}\sum_{p\in P\cap (2B)^{+H}}e_p ,
+   \qquad
+   \avg{g}_B=|B|^{-1}\int_B g .
+\]
+Here $2B$ is a concentric dilate and $+H$ denotes a closed $H$-neighborhood. All constants can depend on the dimension, list and fixed windows, never on the packing, size or position of a cube.
+
+\begin{theorem}\label{main}
+For every fixed $m$ and sufficiently large fixed $H$ one has on every such cube
+\begin{equation}
+                         \DD(B)^2\le C\,\EEe(B).                \label{estimate}
+\end{equation}
+\end{theorem}
+
+In particular the sum of mismatches need only be $o(s^{d-1})$ in the enlargement for the best mean error to tend to zero. This removes the logarithmic factor in the deterministic comparison in \cite[Theorem 5]{wall}. A flux in a stationary setting was used in \cite{flux}. Here we have to compare placements on different parts of a single cube. The constants are existential.
+
+The estimate is at the natural surface scale. For example, put different translations of $2\Z^d$ on the two sides of an empty strip of bounded width in a dimension where the covering bound holds, say $d=2$. Local errors occur only along a strip, while fitting one placement across the whole box can leave a macroscopic error. The theorem supplies no lower bound for the volume cost of a region where the packing fails the local tests. In particular it leaves the general sphere packing density problem open.
+
+\paragraph{Strategy.}
+Call a cube good when $\DD$ is below a small fixed threshold. First we bound $\DD^2$ on any good cube by surface energy plus the volume fraction stopped on bad dyadic descendants. The proof is quantitative. We then show that every cube of sufficiently small surface energy is good. This part uses a smallest failure, strongly converging characters on pieces, and propagation along lines. Finally the stopped fraction is itself controlled by surface energy.
+
+\section{A symmetric gradient estimate}
+
+On the open unit cube $Q$ denote the symmetric distributional gradient of a vector $u$ by $E u$ with entries $(\partial_i u_j+\partial_j u_i)/2$. For a three-tensor $L$, divergence acts on the last index. The space $\rig$ consists of functions $x\mapsto a+Bx$ with $B^{\mathsf T}=-B$.
+
+\begin{lemma}\label{korn}
+Let $u$ be bounded and real on $Q$ with
+\[
+              E u=G+\divg L,\qquad G\in L^1(Q),\quad L\in L^2(Q).
+\]
+Then
+\begin{equation}
+       \min_{w\in\rig}\|u-w\|_2^2
+             \ll_d \|u\|_\infty\|G\|_1+\|L\|_2^2 .             \label{kornineq}
+\end{equation}
+No boundary values are required.
+\end{lemma}
+
+\begin{proof}
+Fix a smooth nonnegative probability density $\varphi$ compactly supported in $Q$. Define
+\[
+ Tu(x)=\int\varphi(y)(x-y)\big((x-y)\cdot(u(x)-u(y))\big)\dd y .
+\]
+This is a multiplication operator by a uniformly positive definite matrix minus a finite-rank operator. Its null space is $\rig$. Indeed if $Tu=0$, the integral of $\varphi(x)u(x)\cdot Tu(x)$ gives half the double integral of the squared scalar product against $\varphi(x)\varphi(y)$. On a ball of positivity this forces a rigid motion. Explicitly, the equation $Tu=0$ gives a smooth representative by inversion of the matrix. Differentiating the zero chord identity at short chords gives $Eu=0$ there, and
+\[
+ \partial_i\partial_j u_k=\partial_i(Eu)_{jk}
+             +\partial_j(Eu)_{ik}-\partial_k(Eu)_{ij}
+\]
+gives affinity. The same chord identity against that ball determines $u$ wherever $\varphi>0$, and $Tu=0$ determines it throughout $Q$. Consequently $\dist_{L^2}(u,\rig)\ll\|Tu\|_2$. Otherwise a sequence of unit vectors perpendicular to $\rig$ with $Tu\to0$ would have a converging subsequence by finite rank and invertibility of the multiplier, contradicting the kernel description.
+
+For $f$ smooth of compact support in $Q$, write $\int f\cdot Tu=\langle Eu,\sigma_f\rangle$ by integrating along chords. In fact for smooth $u$,
+\[
+ (x-y)\cdot(u(x)-u(y))=
+   \int_0^1 (x-y)^{\otimes2}:Eu((1-t)x+ty)\dd t .
+\]
+In components the tests $\sigma_f$ are sums of functions
+\begin{equation}
+ S(z)=\int_0^1\int\!\!\int F(x)\psi(y)
+                      \delta_{(1-t)x+ty}(z)\dd x\dd y\dd t,     \label{chord}
+\end{equation}
+where $F$ is a component of $f$ times a monomial and $\psi$ a fixed smooth function supported on $\supp\varphi$. These tests are smooth with compact support by convexity, eliminating $x$ for $t\le1/2$ and $y$ otherwise. The pairing thus holds distributionally. The same splitting gives $\|S\|_\infty\ll\|F\|_\infty$. We claim $\|\nabla S\|_2\ll\|F\|_2$. For $t\ge1/2$ take the derivative on $\psi$ in the spatial formula. For $t\le1/2$ the Fourier transform of this part is
+\[
+                  \int_0^{1/2}\wh F((1-t)\xi)\wh\psi(t\xi)\dd t .
+\]
+Let $w=|\xi|/(1+t|\xi|)^2$. After multiplication by $|\xi|$, the square is at most
+$C\int_0^{1/2} w|\wh F((1-t)\xi)|^2\dd t$
+by rapid decay and $\int_0^{1/2} w\dd t\le1$. Integrate in $\xi$, change variables to $(1-t)\xi$ with bounded loss and integrate in $t$, proving the claim by Plancherel.
+
+It follows that
+\[
+    \left|\int f\cdot Tu\right|
+         \ll\|f\|_\infty\|G\|_1+\|f\|_2\|L\|_2 .
+\]
+Approximate $Tu$ by compactly supported smooth tests in $L^2$ with supremum at most $C\|u\|_\infty$. Absorb the mixed term to obtain \eqref{kornineq}.
+\end{proof}
+
+\section{Frames and phases}
+
+We give the local details used in both parts of the proof. Increase $m$ if necessary, since the conclusion for a larger $m$ suffices. We take it larger than $r$ by a large fixed margin depending on $d$ and the models, in particular larger than the diameter of a cube of side two by this margin.
+
+At each site $p$ choose a minimizing model
+\[
+           p+U_p(X_p-a_p),\qquad a_p\in X_p/L_{X_p}.
+\]
+The finite group $G_X$ of linear parts of symmetries of $X$ preserves its period lattice. Record a frame by its type and orientation class $[U]=UG_X$, using quotient operator distance on each type and distance three between types. Changing representatives changes $a_p$ by the affine symmetry preserving the placement, uniquely modulo periods once the linear part is fixed. Use a nearest site $p(x)$, breaking ties measurably, and set $F(x)=[U_{p(x)}]$ with its type.
+
+\paragraph{Local comparisons.}
+For sites $p,q$ at distance at most thirty,
+\begin{equation}
+                   \dist([U_p],[U_q])\ll e_p+e_q .            \label{near}
+\end{equation}
+When the errors are small the types agree, and for representatives in a common sufficiently small chart about one frame,
+\begin{equation}
+     \|U_p-U_q\|\ll e_p+e_q,\qquad
+     U_p^{\mathsf T}(q-p)=a_q-a_p+O(e_p+e_q)\pmod {L_X}.      \label{label}
+\end{equation}
+These are the overlap facts from \cite[Section 2]{flux}. A rooted patch containing a basis determines a finite list of putative congruences between rooted models. Enlarge it to exclude those not extending to the full sets. Compactness then forces the right identification for sufficiently small errors and the basis gives a linear error bound on rotations. Reroot the first placement at the match to $q$ and compare with the second, taking $r$ larger than that fixed patch plus the step length and a buffer. Once representatives are close the symmetry needed to identify the two has identity linear part, proving the label congruence up to the stated error.
+
+For fixed $b$ write $E_b(x)=\sum_{|p-x|\le b}e_p$, bounded by separation. For $b$ up to any fixed size used below, take $H$ large enough that
+\begin{equation}
+                   \avg{E_b}_B\ll_b\EEe(B)/s .                \label{sum}
+\end{equation}
+On any fixed ball about $x$ the model rooted at $p(x)$ approximates $P$ to capped error $C_b E_{b+20}(x)$ for a ball of radius $b$. Indeed follow segments to each endpoint in steps of length at most one, rerooting at nearest sites. When the sum is small, \eqref{label} compares each step with errors linear in the local errors, acting at bounded offsets. The last site gives the distance at the endpoint in its own window. For large sums use the cap.
+
+Another consequence, from joining independent uniform points of $B$ by a segment in $\lceil\sqrt d\,s\rceil$ equal steps, is
+\begin{equation}
+                  \min_{[V]}\avg{\dist(F,[V])}_B\ll\EEe(B).   \label{median}
+\end{equation}
+Every sampled point has density at most $2^d/|B|$, since at least one endpoint has coefficient at least $1/2$. Apply \eqref{near} and \eqref{sum} along the path and average.
+
+\paragraph{Characters.}
+Choose a basis $k_1,\ldots,k_d$ of $L_X^*$ for each type $X$. Fix a frame $U$ of type $X$ and a reciprocal vector $k$. At sites of that type in a small fixed orientation chart about $U$ use representatives close to $U$, and write
+\[
+      \theta_{p,k}(x)=2\pi k\cdot(a_p+U_p^{\mathsf T}(x-p)).
+\]
+In this chart at $p=p(x)$ put
+\[
+              f_k(x)=e^{\ii\theta_{p,k}(x)},\qquad
+              z_{U,k}(x)=f_k(x)e^{-2\pi\ii\,Uk\cdot x}.        
+\]
+Set $f_k(x)=1$ outside the chart, with the same dephasing. The basis may be indexed by $X$ without writing the index. We will also use a chart fixed at a limiting frame for several nearby choices of $U$. In such a chart use the \emph{same} $f_k$ throughout. All these waves have modulus one and satisfy the product identities in $k$.
+
+For a placement $Y=U(X+b)$ define $z^Y_k=e^{2\pi\ii k\cdot b} z_{U,k}$. Since $m$ is sufficiently large, one has
+\begin{equation}
+       \dist(F(x),[U])+\sum_i |z^Y_{k_i}(x)-1|
+                     \ll \oc_m(P,Y;x).                        \label{forward}
+\end{equation}
+Here the linear part of $Y$ must be close to the chart center, say within a quarter of its radius. For small right side, let $p=p(x)$ and use the site of $Y$ near $p$ to translate $Y$ a little so it is rooted at $p$. This bounds $e_p$ and compares the rooted models in their determining window. Thus the orientations and the labels agree up to that error, and $|x-p|\le6$ gives \eqref{forward}. For larger right side the estimate holds by boundedness.
+
+\begin{lemma}\label{compare}
+Suppose two placements have mean errors on a cube of side $s\ge1$ at most $\eps$ each, in the metric $\oc_m$, where $\eps$ is sufficiently small. Then they have the same type and their orientations differ modulo symmetries by at most $C\eps/s$.
+\end{lemma}
+\begin{proof}
+On a fraction at least $9/10$ both errors are at most $20\eps$. Comparing at one such point by \eqref{forward} gives the same type, with representatives $U,V$ in the same chart. Thus throughout this fraction each of
+$\exp(2\pi\ii (U-V)k_i\cdot x)$
+is within $C\eps$ of a fixed constant of modulus one. A linear phase of gradient $a\ne0$ on this cube has at most a fraction $C_d\eps(1+1/(s|a|))$ in such an arc, by slicing parallel to a coordinate with largest component. This gives $s|(U-V)k_i|\ll\eps$ for every $i$.
+\end{proof}
+
+\paragraph{Converse by local phase fitting.}
+For placements $Y=U(X+b)$ with $U$ in the inner quarter of the chart, let $A$ be the set in $B$ where $F(x)$ is outside the inner half. Then
+\begin{equation}
+ \avg{\oc_m(P,Y;\cdot)^2}_B\ll
+   \EEe(B)+|A|/|B|+\sum_i\avg{|z^Y_{k_i}-1|^2}_B.             \label{back}
+\end{equation}
+To see this take $x\notin A$. On a unit neighborhood of $x$ the $z^Y_{k_i}$ agree to $O(E_{10}(x))$ with the exponentials from the single chart at $p(x)$, dephased as above. This follows by \eqref{label} when the sum is small. A large sum may be charged directly. These exponentials have bounded gradients of phase. On the part of the unit ball in $B$, the mean squared distances to one control both their squared distances at $x$ and their squared phase gradients. Indeed this part contains an orthant of radius $1/2$ with vertex $x$, and the claim on each orthant follows by compactness, using the positive definite integral of the square of a real affine function near zero. The gradients $2\pi(U_p-U)k_i$ control $\|U_p-U\|$. The values at $x$ then control $\dist(U^{\mathsf T}p-a_p-b,L_X)$ by the basis of characters. Thus the placement agrees with the model at $p$ in the fixed $m$-window to the required precision. Apply the fixed-ball comparison above, integrate in $x$ using bounded overlap and \eqref{sum}, proving \eqref{back}.
+
+\section{Flux and linearization}
+
+Let $Y=U(X+b)$ as above. Write $a=Uk$ and $a_p'=U_p k$ for a fixed reciprocal vector $k$. Use a smooth spatial partition of unity
+\[
+             \phi_p(x)=\zeta(x-p)\Big/\sum_{j\in P}\zeta(x-j)
+\]
+where $\zeta$ is nonnegative, supported within eight and strictly positive through radius six. Choose Lipschitz cutoffs $\chi_p$ of the orientation distance to the chart center, equal to one on the inner three quarters and supported inside the chart. Set
+\begin{equation}
+ J(x)=\sum_p\phi_p(x)\chi_p
+       \frac{a_p'+a}{2}\left(e^{\ii\theta_{p,k}(x)+2\pi\ii(k\cdot b-a\cdot x)}-1\right).
+                                                                  \label{flux}
+\end{equation}
+Ignore zero terms. Since $(a_p'+a)\cdot(a_p'-a)=0$, only the derivatives of the $\phi_p$ contribute to its divergence. All terms in range before multiplication by $\phi_p$ agree to $O_k(E_{10}(x))$ by \eqref{near}, \eqref{label} and the cutoff. Thus, writing $z=z^Y_k$,
+\begin{align}
+       |\divg J|&\ll_k E_{10}(x),\notag\\
+       |J-a(z-1)|&\ll_k E_{10}(x)+
+                \dist(F(x),[U])|z-1|+\ind_A(x).                \label{fluxerr}
+\end{align}
+Here $A$ is as in \eqref{back}. The second bound uses the nearest site, as in the proof of that comparison.
+
+We now fix a cube $B$ of side $s$ and rescale to the unit cube $Q$ by $x=x_B+s y$ about its center $x_B$. The same symbols denote the fields on $Q$. We may take all cubes axis parallel by a change of coordinates. Norms for the rescaled fields are Lebesgue norms on $Q$, and averages in unscaled coordinates will still be written with subscript $B$. Suppose $Y$ minimizes the defining average for $\DD=\DD(B)$, using a chart about $U$. Put
+\begin{equation}
+  L_4=\avg{\dist(F,[U])^4+\sum_i |z^Y_{k_i}-1|^4}_B .
+\end{equation}
+Then $|A|/|B|\ll L_4$. For each of the $k_i$ and their pair sums, \eqref{sum} and \eqref{fluxerr} yield in rescaled variables
+\begin{equation}
+  \partial_{Uk}(z^Y_k-1)=g_k+\divg l_k,\qquad
+  \|g_k\|_1\ll\EEe(B),\qquad \|l_k\|_2^2\ll\EEe(B)+L_4.        \label{pde}
+\end{equation}
+Indeed use the divergence of $J$ for $g_k$, incurring the factor $s$, and the difference in the second line of \eqref{fluxerr} for $l_k$, with no factor $s$. For sums of frequencies use the product identity.
+
+\begin{lemma}\label{linear}
+When $\DD(B)$ is sufficiently small,
+\begin{equation}
+                  \DD(B)^2\ll \EEe(B)+L_4+\DD(B)^4 .           \label{improve}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $a_i=Uk_i$, $z_i=z^Y_{k_i}$, and define a real vector $u$ on $Q$ by
+\[
+                      2\pi a_i\cdot u=\Im z_i.
+\]
+It is bounded uniformly with $\|u\|_2\ll \DD$ by \eqref{forward}. For $k_i+k_j$ the imaginary part is
+\[
+                  2\pi (a_i+a_j)\cdot u+
+                          \Im((z_i-1)(z_j-1)).
+\]
+The product has squared $L^2$ norm at most $L_4$. The directional estimates \eqref{pde} on the basis vectors and their sums now give
+\begin{equation}
+      Eu=G+\divg L,\qquad \|G\|_1\ll\EEe(B),\qquad
+                            \|L\|_2^2\ll\EEe(B)+L_4 .
+\end{equation}
+Indeed $(a\cdot\nabla)(a\cdot u)=a^{\mathsf T}Eu\,a$, so polarization suffices. Put the derivative of the product into $\divg L$.
+
+Let $w(y)=v+Sy$ be the orthogonal projection of $u$ onto $\rig$. Then $|v|+\|S\|\ll\DD$, and Lemma~\ref{korn} controls $\|u-w\|_2^2$ by $C(\EEe(B)+L_4)$. Since $1-\Re z_i=|z_i-1|^2/2$, Taylor expansion gives
+\[
+               \sum_i\|z_i-\exp(2\pi\ii\,a_i\cdot w)\|_2^2
+                         \ll\EEe(B)+L_4+\DD^4 .
+\]
+This linear phase can be absorbed into an actual placement. Take $U'=\exp(-S/s)U$ so
+\[
+           s(U'-U)k_i\cdot y=a_i\cdot Sy+O(\DD^2)
+\]
+by skew symmetry. Choose $b'$ modulo $L_X$ so
+$k_i\cdot(b'-b)-(U'-U)k_i\cdot x_B=-a_i\cdot v\pmod1$
+for all $i$. Use the same chart for the new placement $Y'=U'(X+b')$, possible for small $\DD$. The sum of $\|z^{Y'}_{k_i}-1\|_2^2$ satisfies the same upper bound. Apply \eqref{back} and minimality for \eqref{improve}.
+\end{proof}
+
+\section{Stopping on poorly fitted cubes}
+
+In the dyadic subdivisions of $B$ stop subdividing once the side is in $[1,2)$. Call a cube good if $\DD\le\eta$, with $\eta>0$ small and fixed below. For good $B$ let $b_B$ be the volume fraction of the union of all bad descendants.
+
+\begin{lemma}\label{tree}
+For all good $B$, with a uniform constant for sufficiently small $\eta$,
+\begin{equation}
+                      \DD(B)^2\ll \EEe(B)+b_B .                \label{treeineq}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Continue to use the minimizing placement on $B$ as the frame for the phases. At any descendant $C$ of side $l$ with an unbroken chain of good ancestors including itself, its fitting orientation $U_C$ can be taken to satisfy
+\begin{equation}
+                         \|U_C-U\|\ll\eta/l.                  \label{drift}
+\end{equation}
+Indeed apply Lemma~\ref{compare} on each child to the two consecutive placements, since the mean error of the parent there is at most $2^{d/2}\eta$. Sum the geometric series and keep representatives in the same chart.
+
+Each of the functions $f=z_i-1$ and $f=\dist(F,[U])$ has mean oscillation at most $C\eta$ on each such $C$. For the distance use \eqref{drift} and \eqref{forward}. For a phase the change of dephasing from the fitted frame of $C$ to that of $B$ is a linear phase with oscillation $O(\eta)$ over $C$, and the fitted error has mean at most $C\eta$. In a good terminal cell of side in $[1,2)$ the same oscillation bound holds pointwise. In fact some point of the cell has $\oc_m$ at most $2\eta$ for that placement, covering the whole cell with a buffer for determining the nearest site's frame and phase, by our choice of $m$.
+
+Replace $f$ on each first bad child by its average on that child. The resulting bounded function $\tilde f$ has mean oscillation at most $C\eta$ on every dyadic subcube down to arbitrarily small sides, by Jensen on the replaced cubes and the terminal observation. It has $L^2$ mean square at most $C\DD^2$ by \eqref{forward}.
+
+Here is the elementary dyadic estimate we use. If $\avg{|h|}_B\le A$ and all dyadic subcubes including $B$ have mean oscillation of $h$ about their own means at most $A$, then
+\[
+                    \avg{|h|^4}_B\ll_d A^2\avg{|h|^2}_B .
+\]
+Indeed take maximal cells $C$ with $\avg{|h|}_C>2A$. Their combined volume is at most $\int_B|h|^2/(4A^2)$ and on each the absolute mean is at most $2^{d+1}A$ by the parent bound. Inside each, subtract its own mean and repeat, with total volume reduced at least by half at each new generation by the mean oscillation bound. Outside the next generation the subtracted function is bounded by $2A$ almost everywhere by dyadic differentiation. Thus each first stopped cell has fourth moment bounded by $C_d A^4$ in average, by summing a polynomial times a geometric series. Outside those cells use $|h|^4\le4A^2|h|^2$. The zero case is immediate.
+
+Apply this estimate to $\tilde f$ with $A=C\eta$, and use boundedness on the replaced fraction when returning to $f$. Summing gives
+\[
+                   L_4\ll\eta^2\DD^2+b_B .
+\]
+By Lemma~\ref{linear}, both the first term and the $\DD^4$ contribution can be absorbed on the left for sufficiently small $\eta$, proving the result.
+\end{proof}
+
+\section{Can small surface energy fail the fixed test?}
+
+Fix $\eta$ as in Lemma~\ref{tree}. We prove there is $\delta>0$ such that
+\begin{equation}
+                         \EEe(B)\le\delta
+                       \quad\Longrightarrow\quad B\text{ is good}.
+                                                                  \label{threshold}
+\end{equation}
+Suppose not. Take $\delta_j\downarrow0$ and cubes $B_j$ with $\EEe(B_j)\le\delta_j$ which are bad and which have the smallest possible integer $\lfloor\log_2 s_j\rfloor$ among failures at that threshold. Translate to center zero, rotate to parallel axes and rescale to the common unit cube $Q$ by $x=s_j y$. Necessarily $s_j\to\infty$. Otherwise the total local error on the enlarged cube tends to zero and bounded paths from one anchor match the entire cube to a single placement with vanishing errors, using \eqref{label} and the fixed-window comparison after \eqref{sum}.
+
+At depth $l\ge1$ in the subdivisions, until the terminal size,
+\begin{align}
+  \sum_{C\text{ at depth }l}\frac{|C|}{|B_j|}\EEe(C)
+                              &\ll 2^{-l}\delta_j,\notag\\
+  \sum_{\text{bad }C\text{ at depth }l}\frac{|C|}{|B_j|}
+                              &\ll 2^{-l}.                     \label{bad}
+\end{align}
+The first bound uses bounded overlap since every side is at least one, and containment of the enlargements. The second uses minimality of the failure scale. Stabilize the status of each fixed dyadic cell of $Q$ along a subsequence. Call a fixed cell good or bad according to this eventual status. For a good cell $B\subset Q$, define
+\[
+                   S_B=B\setminus\bigcup_{\substack{C\subset B\\
+                                           C\ {\rm bad}}} C
+\]
+ignoring dyadic boundaries. Almost every point of $Q$ belongs to some $S_B$, by summability in \eqref{bad}. We use just the countably many $B$ with $|S_B|>0$.
+
+By \eqref{median} and compactness, $F(s_j y)$ tends in measure on $Q$ to one class $[U_0]$ of type $X$ along a further subsequence. Use a single chart about $U_0$ for the functions $f_{j,k}$ in Section 3 from now on. We justify that for every fixed good cell $B$ its minimizing frames in physical coordinates may be represented by
+\begin{equation}
+                            U_{j,B}\to U_0 .                   \label{frames}
+\end{equation}
+Indeed, fix an arbitrarily large physical length $l$. Tile most of the physical copy of $B$ by cubes of side $l$. On all but a vanishing fraction of these cubes, the sum of errors with a fixed generous buffer is $o(1)$ and the mean distance of $F$ to $[U_0]$ is $o(1)$, by \eqref{sum}, bounded overlap and convergence in measure. One can choose such a cube on which the placement fitted to $B$ has mean error at most $2\eta$. The bounded-path argument there gives another placement with error $o(1)$ and frame tending to $[U_0]$, by \eqref{forward}. Lemma~\ref{compare} gives agreement of types and $\limsup$ of the orientation discrepancy at most $C\eta/l$. Let $l\to\infty$ to prove \eqref{frames}.
+
+\begin{lemma}\label{pieces}
+For every one of the chosen cells $B$ and every $k\in L_X^*$ the functions
+\[
+             z_{j,B,k}(y)=f_{j,k}(s_j y)
+                            \exp(-2\pi\ii s_j U_{j,B}k\cdot y)
+\]
+are precompact in $L^2(S_B)$.
+\end{lemma}
+\begin{proof}
+It suffices to do this for the basis by the exact product identities. Fix a finer depth $l$ and use the good descendants $C\subset B$ at this depth meeting $S_B$, so their entire chains from $B$ are good. For this fixed finite list the same holds on the actual cubes for sufficiently large $j$. Denote their physical versions by $C_j$. Applying Lemma~\ref{tree} and \eqref{bad} gives
+\begin{equation}
+             \sum_C |C|\DD(C_j)^2\ll 2^{-l}(1+\delta_j).
+                                                                  \label{fine}
+\end{equation}
+Indeed, the sum of $|C| b_{C_j}$ is at most the combined bad fractions at all depths greater than $l$, with overlaps only helping.
+
+On each of these pieces approximate $z_{j,B,k}$ by the explicit linear phase obtained from the placement on $C_j$. By \eqref{forward} the integral of the squared error is at most $C|C|\DD(C_j)^2$. The frequency in $y$ is $s_j(U_{j,C}-U_{j,B})k$, bounded by $C_k\eta\,2^l$ by \eqref{drift}, since the physical side of $C_j$ is $s_j2^{-l}$. Thus for fixed $l$ these piecewise phase functions form a precompact family. By \eqref{fine} their limiting approximation error tends to zero with $2^{-l}$. This proves precompactness.
+\end{proof}
+
+\begin{lemma}\label{align}
+Along a common subsequence the functions $z_{j,B,k}$ for a single chosen $B$ converge strongly on \emph{all} of $Q$ for every $k\in L_X^*$. Their limits $z_k$ have modulus one, satisfy the product identities, and
+\begin{equation}
+                         \partial_{U_0k} z_k=0 .              \label{ray}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First extract a subsequence giving the strong limits on all the respective $S_B$, and weak $L^2(Q)$ limits $z_{B,k}$ for all $B,k$. Each weak limit satisfies \eqref{ray}. In fact use \eqref{flux} in the common chart with $U=U_{j,B}$ and $b=0$. In rescaled coordinates $\|\divg J\|_1\ll_k \EEe(B_j)\to0$. Its difference from $(U_0 k)(z_{j,B,k}-1)$ tends to zero in $L^1(Q)$ by \eqref{fluxerr}, \eqref{frames}, convergence of the local frames and boundedness. This proves the weak differential equation in the interior, without any information at the boundary. In particular $z_{B,k}$ is almost everywhere constant along almost every segment in $Q$ parallel to $U_0k$, by slicing the distributional equation.
+
+For any two chosen cells $B,C$, we claim
+\begin{equation}
+                    s_j\|U_{j,C}-U_{j,B}\|=O_{B,C}(1).        \label{common}
+\end{equation}
+Otherwise pass to a subsequence with the left side tending to infinity and the normalized matrix difference tending to a norm-one matrix $D$. For any $k$ with $Dk\ne0$, one has
+\[
+       z_{j,B,k}=z_{j,C,k}
+                     \exp\big(2\pi\ii s_j (U_{j,C}-U_{j,B})k\cdot y\big).
+\]
+On $S_C$ this converges weakly to zero by the strong limit of the first factor there and the Riemann--Lebesgue lemma. But on $S_B$ the weak limit has modulus one. There is a $k$ as above for which a translate of $S_B$ along $U_0k$ meets $S_C$ in positive measure. Indeed the overlap as a function of displacement is continuous and has positive integral. The lines spanned by $U_0k$ with $Dk\ne0$ have dense union, by rational approximation in a lattice basis and exclusion of one proper subspace. This contradicts constancy along those lines since $Q$ is convex. This proves \eqref{common}.
+
+Fix $B$ and extract a common subsequence with $s_j(U_{j,C}-U_{j,B})$ converging for every chosen $C$. The same product formula gives strong convergence on every $S_C$. The countable cover up to null sets and boundedness give the result on $Q$. The modulus and products pass to the limits.
+\end{proof}
+
+\section{The limiting characters}
+
+We record an exact version of the torus step in \cite[Section 2]{wall}. Only distributional invariance on the limiting box is needed.
+
+\begin{lemma}\label{exact}
+Let $g_i$ be measurable functions of modulus one on an open convex domain in coordinates $u=(u_1,\ldots,u_d)$, with
+\[
+                   \partial_i g_i=0,\qquad
+                   (\partial_i+\partial_j)(g_i g_j)=0
+                                       \quad(i\ne j).
+\]
+Then $g_i(u)=\exp(\ii(c_i+(B u)_i))$ almost everywhere, for real $c$ and real skew $B$.
+\end{lemma}
+\begin{proof}
+Work on a rectangular box inside the domain. The first equation makes $g_i$ independent of $u_i$. At almost every fixed value of the remaining coordinates other than $i,j$, the second equation is the distributional identity $f'\otimes g+f\otimes g'=0$ in the two variables with $f=g_i$ a function of $u_j$ and $g=g_j$ a function of $u_i$. Test against product functions, choosing a test with nonzero pairing against $g$. Thus $f'$ is a constant multiple of $f$, and $g'$ the negative multiple of $g$. The multiplier is purely imaginary by unit modulus. Consequently with $\Delta_j^s f(u)=f(u+s e_j)/f(u)$,
+\[
+                   \Delta_j^s g_i(u)=e^{\ii s a_{ij}(u)}
+                            =(\Delta_i^s g_j(u))^{-1}
+\]
+for almost every base and short increment, with $a_{ij}=-a_{ji}$ real and independent of $u_i,u_j$. The slopes are measurable, for instance by choosing the first nonzero pairing from a countable dense list.
+
+For $k$ distinct from $i,j$, commute increments and use the inverse relation three times to get
+\[
+    \Delta_k^t\Delta_j^s g_i
+      =(\Delta_i^s\Delta_k^t g_j)^{-1}
+      =\Delta_j^t\Delta_i^s g_k
+      =(\Delta_k^s\Delta_j^t g_i)^{-1}
+\]
+on an interior box for almost every base and sufficiently small $s,t$. These substitutions preserve almost everywhere identities by Fubini. With the base fixed put $A(t)=a_{ij}(u+t e_k)-a_{ij}(u)$. Then
+\[
+                         s A(t)+t A(s)\in 2\pi\Z
+\]
+for almost every pair. Choose two nonzero good values $s_1,s_2$ with irrational ratio. Eliminating $A(t)$ shows that $t(s_2 A(s_1)-s_1 A(s_2))$ lies in a fixed countable set for almost every $t$, forcing the coefficient to vanish. Irrationality now forces $A(t)=-t A(s_1)/s_1$ for almost every $t$, and substitution in the original equation gives $A(t)=0$ almost everywhere. Thus $a_{ij}$ is locally constant almost everywhere in every coordinate. Removing the resulting skew linear phase from $g_i$ leaves a constant on each smaller box. The slopes and the constants modulo $2\pi$ agree on overlaps, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{threshold}]
+Apply Lemma~\ref{exact} in coordinates $y=U_0 K u$, where $K$ has columns $k_i$, to $g_i(u)=z_{k_i}(U_0 K u)$. The hypotheses follow from \eqref{ray} and the product identities. Consequently there are $v\in\R^d$ and a skew matrix $S$ such that
+\[
+               z_{k_i}(y)=\exp(2\pi\ii\, U_0k_i\cdot(v+Sy)).
+\]
+Indeed use $v=(U_0K)^{-\mathsf T}c/(2\pi)$ and
+$S=(U_0K)^{-\mathsf T}B(U_0K)^{-1}/(2\pi)$.
+Take new frames $U'_j=\exp(-S/s_j)U_{j,B}$ and choose $b$ with $k_i\cdot b=-U_0 k_i\cdot v$. As in Lemma~\ref{linear}, the dephased basis waves for $U'_j(X+b)$ tend strongly to one, since $x=s_j y$ and $U_{j,B}\to U_0$. Equation \eqref{back} now gives $\DD(B_j)\to0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $\delta$ from \eqref{threshold}. If $\EEe(B)>\delta$, use $\DD(B)\le1$. Otherwise $B$ is good and all bad descendants have surface energy greater than $\delta$. As in the first estimate of \eqref{bad}, the total volume fraction of bad descendants at depth $l$ is at most $C 2^{-l}\EEe(B)/\delta$. Sum over $l$ and apply Lemma~\ref{tree}.
+\end{proof}
+
+\begin{thebibliography}{W}
+\bibitem{band} Project paper on modular bounds and the classification of periodic even optima, \path{followup/solo16/modular.pdf}.
+\bibitem{wall} Project paper on repeating an interface with no periods, \path{followup/general16/localize/signed/relative/wall/wall.pdf}.
+\bibitem{flux} Project paper on limiting crystals across a packing interface, \path{followup/general16/localize/signed/relative/wall/flux/flux.pdf}.
+\end{thebibliography}
+\end{document}

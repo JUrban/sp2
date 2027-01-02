@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 05:47 UTC, January 02. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 06:17 UTC, January 02. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** The [pair squares on the union](uniqueness/torus/mixture/swap/README.md) are sharp. Push on support assumptions. Does the spectral restriction have any chance to imply the real one without density? Can a combination of the two positive traces at a continuum of scales quantify their simultaneous failure? Look for an honest unconditional inequality before adding any more discrete cases. Check the sign of each remainder on jittered or dilated Barnes–Wall, the six-point construction and continuous examples.
+**Current decision.** [The finite tests with positive widths](uniqueness/torus/mixture/tilt/README.md) merge the earlier volume argument and the higher moments. No support condition can be inferred from density so far. Look directly at what an infinite balanced measure of nonpositive volume surplus could do. Compare the signed charge against the bulk variational tests and seek a dichotomy between the cost of a repeatable defect and small deformations.
+
+**Previous decision.** The [pair squares on the union](uniqueness/torus/mixture/swap/README.md) are sharp. Push on support assumptions. Does the spectral restriction have any chance to imply the real one without density? Can a combination of the two positive traces at a continuum of scales quantify their simultaneous failure? Look for an honest unconditional inequality before adding any more discrete cases. Check the sign of each remainder on jittered or dilated Barnes–Wall, the six-point construction and continuous examples.
 
 **Previous decision.** The [separation proof](uniqueness/torus/mixture/README.md) is sharp on the union of the two supports for actual packings. Can it work directly on fourth moments? Can either variable be released? Seek a more general identity of the two phase operators that constrains arbitrary packing laws.
 

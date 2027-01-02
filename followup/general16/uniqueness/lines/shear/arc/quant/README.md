@@ -38,3 +38,5 @@ Here $\mathcal E$ is the nonnegative Fourier error for the band function. The ch
 4. **Section 6** fixes the amount of dilation by the contact stretch and its cost by differentiating Poisson summation. The coefficient is eight on the squared dilation parameter. Young's inequality absorbs the spectral error. Test the sign on a uniformly dilated Barnes–Wall lattice.
 
 The constants are finite and unevaluated. This is a global estimate of error terms. In particular a hypothetical excess proportional to the frequency of substantial defects is compatible with every estimate here. No new unconditional numerical upper bound follows. None of these proofs has received outside review yet.
+
+**Stronger range conclusion.** [The finite-range paper](finite/README.md) shows that in the main estimate one can replace the whole weighted error by its integral on some fixed ball.

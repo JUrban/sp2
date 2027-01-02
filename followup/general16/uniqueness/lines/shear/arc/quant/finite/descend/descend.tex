@@ -1,0 +1,580 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Absolute distance errors from one marked contact star},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MARKED STARS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\wb}{\widetilde}
+\newcommand{\Ga}{\mathcal R}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\Ann}{\mathcal A}
+\newcommand{\prc}{\mathcal U}
+\newcommand{\tilA}{\widetilde A}
+\newcommand{\tilZ}{\widetilde Z}
+\newcommand{\Sm}{\mathcal S}
+\newcommand{\cost}{\mathcal U}
+\newcommand{\An}{\mathcal A}
+\newcommand{\ball}{\mathbb B}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\En}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\sU}{\mathcal U}
+\newcommand{\sV}{\mathcal V}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Absolute distance errors from one marked contact star}\\[7pt]
+{\small\sffamily\color{leaf}SPHERE PACKING IN DIMENSION SIXTEEN\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+A universal inequality at a single site, using only sums over
+one or two neighbors, converts a quadratic comparison of signed
+shell changes to one for absolute changes. The proof resolves a
+marked vector onto shorter edges by a positive polynomial weight
+on an integral contact star. Only four bands of marked lengths
+need the new inequality. At all greater lengths a second
+difference along a contact line suffices. For arbitrary packings
+with density at least that of Barnes--Wall the total absolute
+deviation on any fixed collection of shells is bounded by the
+frequency of definite off-shell errors in a fixed ball, times
+a constant. Rare large errors remain possible in the bound.
+\end{abstract}
+
+\section{Results}
+
+Use separation two in $\R^{16}$ and put
+\[
+  h(x)=\dist(|x|^2,2\Z),\quad
+  I=\{v:4\le|v|^2\le4.01\},\quad
+  I_j=\{x:2j-1\le|x|^2<2j+1\}.
+\]
+For stationary data of number density $\rho>0$ let $\eta$ be
+the mean site count from a typical site, including itself.
+Write
+\begin{align*}
+ A_i(r)&=\int_{|x|\le r} h(x)^i\dd\eta(x),\qquad i=1,2,\\
+ F_\delta(r)&=\eta\{x:|x|\le r,\ h(x)\ge\delta\},
+                                    \qquad \Delta_-=(1-16\rho)_+.
+\end{align*}
+We also allow formal fourth-order packing data as in
+\cite[Section 2]{quadratic}, supplemented by the one local
+inequality made precise below.
+
+\begin{theorem}\label{main}
+There are absolute constants $R\ge4$, $\delta>0$, $C<\infty$,
+$p<\infty$ such that every stationary packing satisfies
+\begin{equation}\label{mainineq}
+ |16\rho-1|+(1+r)^{-p}A_1(r)
+                \le C\big(\Delta_-+F_\delta(R)\big)
+                                      \qquad(r>0).
+\end{equation}
+The same holds for the fourth-order data if the single
+inequality of Theorem~\ref{onetest} holds in rooted mean.
+\end{theorem}
+
+Thus when $\rho\ge1/16$, a fixed fraction of the absolute error
+in $B_R$ must occur at errors of size at least $\delta$.
+If there are no such errors in $B_R$, every squared length
+is even in the pair measure and $\rho=1/16$.
+At lower densities the estimate includes the deficit.
+All constants are existential. For actual packings shorter
+distance cutoffs for the sharp density conclusion alone
+are available \cite{shorter}. Here the local input to the
+fourth-order argument is one linear inequality in the
+pair and triangle measures.
+
+To state it, root a packing at $0$. Put
+\[
+  S=P\cap I,\quad N=|S|,\quad
+  D=(N-4320)^2+\sum_{v\in S} h(v)+
+                           \sum_{v,w\in S}h(v-w)^2 .
+\]
+For $3\le j\le6$ use the three local sums
+\begin{align}
+  T_j &=\sum_{x\in P\cap I_j} h(x),\notag\\
+  U_j &=\sum_{x\in P\cap I_j}
+                \left(h(x)^2+\sum_{v\in S}h(x-v)^2\right),\notag\\
+  V_j &=\sum_{x\in P\cap I_j}\ 
+                \sum_{\substack{v\in S\\ |x-v|^2<2j-1}} h(x-v).
+                                                   \label{levels}
+\end{align}
+In particular the linear terms on the last line use strictly
+earlier bands. Choose an absolute $M$ bounding the count on
+$I$ in conditional mean with one or two marks. For instance
+$M=32^{16}$ suffices by partition into cubes of side $1/4$,
+since the count in each is idempotent and its expectation
+lies in $[0,1]$.
+
+\begin{theorem}[One additional test]\label{onetest}
+There exist constants $K\ge1$ and $0<\theta<1$ with
+$KM\theta/(1-\theta)\le1/2$ such that at every site of every
+packing
+\begin{equation}\label{local}
+  \sum_{j=3}^6\theta^{j-3} T_j\le
+        K\left(D+\sum_{j=3}^6\theta^{j-3}(U_j+V_j)\right).
+\end{equation}
+\end{theorem}
+
+This inequality uses the points at squared radii below thirteen
+from the chosen root. Its terms involve at most two other sites
+at once. It is valid also on isolated configurations, without
+stationarity. The proof uses information about a whole contact
+star. We do not assume that the usual positive moment matrices
+by themselves imply this test.
+
+\section{Descent inside a contact star}
+
+Call a set of $4320$ vectors of norm two a full star if their
+mutual products are integral and all distinct vectors have
+distance at least two. We use two facts from
+\cite[Theorems 1 and 2]{stars}:
+\begin{enumerate}
+\item Every full star is antipodal and a spherical $7$-design.
+\item It is infinitesimally jammed. If $v\cdot u_v=0$ at all
+its vectors and $(v-w)\cdot(u_v-u_w)\ge0$ at the pairs with
+$|v-w|=2$, then $u_v=Lv$ for a common skew map $L$.
+\end{enumerate}
+There are only finitely many possible Gram matrices since the
+products are integers in $[-4,4]$. The following consequence
+is the local rigidity argument of \cite{strain}.
+
+\begin{lemma}\label{jam}
+For sufficiently small $D$, after a rotation or reflection,
+the actual vectors $z_v\in S$ can be indexed by a full star
+$\{v\}$ with
+\[
+                   \max_v |z_v-v|\le C\sum_{z\in S}h(z).
+\]
+\end{lemma}
+\begin{proof}
+Suppose this fails along some $D\to0$. Eventually $N=4320$,
+and passing to a limit of the vectors with any fixed labeling
+gives a full star by separation and polarization. Minimize
+the Euclidean norm $t$ of the total list of displacements
+from that star over orthogonal maps. If the asserted constant
+cannot be taken uniformly we may assume $t>0$, $t\to0$ and
+$\sum h(z)=o(t)$. A limit of the displacements divided by
+$t$ is a list of norm one, orthogonal to the rotation fields
+by the first-order minimum condition. Expanding the lengths
+and the separations at the contact edges gives the hypotheses
+of infinitesimal jamming. This forces the list to vanish.
+\end{proof}
+
+\begin{lemma}[Radial resolution]\label{radial}
+Suppose $\{v\}$ is a full star, $|x_0|^2=2j$ with $j\ge3$,
+and $x_0\cdot v$ is integral for every $v$. Then
+\[
+       c x_0=\sum_{v:\ x_0\cdot v\ge3}
+                 p(x_0\cdot v)(x_0-v),\quad
+       p(t)=t(t^2-1)(t^2-4),\quad c>0 .
+\]
+\end{lemma}
+\begin{proof}
+The sum of $p(x_0\cdot v)v$ over the whole star is parallel to
+$x_0$ by the design property, since the total degree in $v$ is
+six. By antipodality it is twice the corresponding sum over
+$x_0\cdot v\ge3$. At least one such vector exists since
+\[
+  \frac1{4320}\sum_v (x_0\cdot v)^6=\frac{(2j)^3}{6}
+     >16\frac{2j}{4}=\frac{16}{4320}\sum_v (x_0\cdot v)^2
+                  \qquad(j\ge3).
+\]
+Thus some product has magnitude greater than two.
+Finally $x_0\cdot v\le2|x_0|<
+|x_0|^2$, so the claimed parallel vector has strictly positive
+product with $x_0$.
+\end{proof}
+
+\begin{lemma}\label{descend}
+For every fixed $j\ge3$ and every marked site $x\in I_j$
+we have
+\begin{equation}\label{pointwise}
+  h(x)\ll_j D+h(x)^2+\sum_{v\in S} h(x-v)^2+
+                   \sum_{\substack{v\in S\\|x-v|^2<2j-1}} h(x-v).
+\end{equation}
+Only the given site, the root and the indicated star need
+be present.
+\end{lemma}
+\begin{proof}
+Put $E=D+h(x)^2+\sum_{v\in S}h(x-v)^2$. It suffices to treat
+arbitrarily small $E$ since $h(x)\le1$. Use Lemma~\ref{jam}.
+In those coordinates take a basis from the full star and
+round the products of $x$ against the basis to the nearest
+integers. This gives a unique vector $x_0$ with those products,
+and
+\[
+          |x-x_0|\ll_j\sqrt E .
+\]
+Indeed all the products against the full star were within
+$O_j(\sqrt E)$ of integers by polarization on $x,z_v$, and
+replacing $z_v$ by $v$ costs $O_j(D)$.
+For fixed $j$ the vectors $x_0$ have only finitely many
+possibilities up to simultaneous isometry with the star.
+It follows for small enough $E$ that $|x_0|^2=2j$ and all
+products with the star are integral. This is just separation
+of the finitely many possible values, applied to quantities
+whose distance to the required ones tends to zero.
+
+Write $u=x-x_0$. With $t=x_0\cdot v\ge3$ one has
+$|x_0-v|^2=2j+4-2t\le2j-2$, so $|x-z_v|^2<2j-1$.
+By expansion about these even integers,
+\begin{align*}
+        h(x)&\le2|x_0\cdot u|+O_j(E),\\
+     2|(x_0-v)\cdot u|&\le h(x-z_v)+O_j(E).
+\end{align*}
+In the second line the change $z_v-v$ is already $O_j(E)$.
+Apply Lemma~\ref{radial} to the first line and use finiteness
+to bound the coefficients after division by $c$. This proves
+\eqref{pointwise}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{onetest}]
+Sum \eqref{pointwise} in a single band, bounding the number
+of occurrences of $D$ by a constant by separation.
+Thus $T_j\le K_0(D+U_j+V_j)$ for $3\le j\le6$, with the
+same $K_0\ge1$. Take $K=4K_0$ and choose $\theta>0$ small
+enough for the stated condition. The weighted sum gives
+\eqref{local}.
+\end{proof}
+
+\section{The four short bands}
+
+We now work with the moment data. Expectations $\EE_0$ are
+per root, and $\EE_v$ uses marks $0,v$. We use the notation of
+\cite{quadratic,finite}. The factorial measures are nonnegative,
+stationary, symmetric and supported on mutual separation two,
+with repetitions handled by identifying coincident indices.
+We use positivity on absolute squares of affine linear counts
+at either one or two marks and on absolute squares of degree
+two in the unmarked process. Affine linear counts at the marks
+include the marks unless excluded. The one additional input
+is \eqref{local} in expectation at the root.
+
+Let $R_0$ be from \cite[Theorem 1]{finite}. Increase it to
+at least six and put
+\[
+              U=A_2(R_0)+\Delta_- .
+\]
+All estimates below allow constants depending on a fixed
+bounded observation radius. We record the available estimates.
+\begin{enumerate}
+\item From \cite{finite} one has
+\begin{equation}\label{inputs}
+ |16\rho-1|+|\eta(I)-4320|+\int_{I_2} h\dd\eta\ll U,\qquad
+ A_2(r)\ll(1+r)^{180} U .
+\end{equation}
+The full cost $Q_{200}+\En$ of that paper, including the
+nonnegative spectral term, is $O(U)$ by dyadic summation.
+
+\item Write $v^\circ=2v/|v|$. For each polynomial $P$ of
+degree at most seven and $c_P=4320\int P(2e)\dd\sigma(e)$
+on the unit sphere with uniform probability,
+\begin{equation}\label{design}
+ \EE_0|Y_P|^2+
+       \int_I\EE_x|Y_P|^2\dd\eta(x)\ll_P U,
+ \quad Y_P=\sum_{v\in S}P(v^\circ)-c_P.
+\end{equation}
+For degrees at most six this is \cite[Lemma 4]{opposition}.
+For odd degree seven use \cite[Corollary 2]{opposition}
+on a smooth odd cutoff extension of $P(v^\circ)$, equal
+to it on $I$ and supported in $3.9<|v|^2<4.02$.
+The transition costs $O(U)$ in mean square by
+\eqref{inputs}, since on the allowed sites outside $I$ in
+this support, $h(v)>0.01$.
+
+\item The mean square at one or two marks of a weighted
+count on a fixed ball is at most a constant times the
+expected sum of squared weights by partition into small
+cells and Cauchy. By reanchoring, the integral per site
+of the cost $h^2$ on any one edge of a bounded tuple of
+at most four sites is $O(U)$ by \eqref{inputs}. The same
+holds for $h$ on edges in $I_2$.
+\end{enumerate}
+
+\begin{lemma}\label{initial}
+One has $A_1(\sqrt{13}^{\,-})\ll U$, where the integral here
+is over $|x|^2<13$.
+\end{lemma}
+\begin{proof}
+By \eqref{design} with $P=1$ and the other estimates,
+$\EE_0 D+\sum_{j=3}^6\EE_0 U_j\ll U$.
+For $V_j$ reanchor at $v$ and retain the other marked site
+$x-v$. Given this pair there are at most $M$ choices of
+the former root in mean. Therefore
+\[
+            \EE_0 V_j\le M\left(\int_{I_2} h\dd\eta+
+                            \sum_{i=3}^{j-1}\EE_0 T_i\right).
+\]
+In the weighted sum on the right of \eqref{local} the
+contribution of each $\EE_0 T_i$ has coefficient at most
+$KM\theta^{i-3}\theta/(1-\theta)\le\theta^{i-3}/2$.
+Move these terms to the left. All four means are $O(U)$,
+which proves the claim.
+\end{proof}
+
+Alternatively one could assume realizability through degree
+two on the star $S$ given marks $0,x$ with $5\le|x|^2<13$.
+The realization here must respect separation with both marks
+and is allowed to be different at each pair of marks. Indeed
+apply \eqref{pointwise} in the conditional expectation. For the
+term $D$ integrated against $x$ in a bounded ball use the
+two-mark form of \cite[Lemma 4]{opposition} with the larger
+mark radius to estimate $(N-4320)^2$. The remaining terms
+of $D$ use at most four sites and cost $O(U)$ by reanchoring.
+Then the shorter-edge estimate for $V_j$ gives the same
+conclusion by induction. This alternative does not require
+realizing a joint law on two adjacent stars.
+
+\section{Linear cost of a bend}
+
+For $v,w\in S$ write $v\sim w$ if $|v+w|<1/10$.
+The mean number of $v$ with no such opposite is $O(U)$
+in the following precise sense:
+\begin{equation}\label{miss}
+   \int_I\EE_v\Big(1-\sum_{w\sim v}1\Big)^2\dd\eta(v)\ll U,
+   \qquad
+   \EE_0\sum_{v\sim w}|v+w|^2\ll U .
+\end{equation}
+These follow from \cite[Lemma 2]{finite}, or directly from
+the opposition theorem on this fixed ball. The sums over
+pairs here are ordered. We improve the second bound to a
+linear cost. The point about the cutoff in
+Lemma~\ref{initial} is that a third contact cannot form an
+angle too close to $\pi$ with either member of a paired line.
+
+\begin{lemma}\label{bend}
+One has $\EE_0\sum_{v\sim w}|v+w|\ll U$.
+\end{lemma}
+\begin{proof}
+Put $a=v+w$, and write $P_a=aa^t/|a|^2$ for $a\ne0$, zero
+otherwise. Pair
+\[
+           \sum_{w\sim v}|a|P_a
+                 \quad\text{with}\quad \sum_{z\in S}zz^t
+\]
+in the trace inner product at $0,v$, and integrate over $v\in I$.
+The first tensor has integrated squared norm $O(U)$ since
+the partner count is idempotent and \eqref{miss} holds.
+The second differs from $1080\,\mathrm{Id}$ at cost $O(U)$
+in integrated squared norm by \eqref{design} and
+\eqref{inputs}. The replacement error is $O(U)$ by Cauchy.
+
+Before replacement each term costs at most $|z|\,|a\cdot z|$.
+For $z=v,w$ use
+\[
+  2|a\cdot v|\le |a|^2+h(v)+h(w)
+\]
+and its counterpart for $w$. For other $z$, separation gives
+$v\cdot z,w\cdot z\le2.01$. Since $|a\cdot z|<0.21$,
+both products are greater than $-2.22$. Thus $|v-z|^2$ and
+$|w-z|^2$ are both strictly below thirteen. By polarization
+and $|a\cdot z|<1/2$,
+\[
+   2|a\cdot z|\le h(v)+h(w)+2h(z)+h(v-z)+h(w-z).
+\]
+These terms have integrated cost $O(U)$ by
+Lemma~\ref{initial} and reanchoring at the error edge.
+After replacement the value is $1080$ times the required
+linear cost. This proves the lemma.
+\end{proof}
+
+At $0,v$ use the translated condition at the second endpoint.
+Let $Z_v$ count $v+w$ with $w\in I$ and $|w-v|<\gamma$,
+where $0<\gamma\le1/10$ is fixed, and let $L_v$ sum
+$|w-v|$ there. Then for fixed $r$,
+\begin{align}
+  \int_I\EE_v(1-Z_v)^2\dd\eta(v)&\ll_\gamma U,\notag\\
+  \int_I\EE_v\left[L_v\sum_{|q|\le r}1\right]\dd\eta(v)
+                                        &\ll_{\gamma,r}U .
+                                                        \label{carry}
+\end{align}
+Indeed \eqref{miss} allows discarding bends at least $\gamma$.
+We have first and second moments of $L_v$ integrated over $I$
+both $O(U)$ by Lemma~\ref{bend} and \eqref{miss}. Majorize
+the ball indicator by a nonnegative Schwartz function of
+Fourier support in $B_{1/2}$ by convolving the indicator of
+$B_{r+1}$ with a fixed nonnegative bandlimited Schwartz function
+of integral at least one on $B_1$. Its count centered at
+$\rho$ times the integral has integrated second moment $O_r(U)$
+by \cite[Lemma 3]{opposition}. Apply Cauchy to this centered
+count and $L_v$ and use the first moment on the constant part.
+
+\section{The transition at squared radius fourteen}
+
+\begin{lemma}\label{long}
+For every fixed $j\ge7$, $\int_{I_j}h\dd\eta\ll_j U$.
+\end{lemma}
+\begin{proof}
+Induct on $j$ starting with Lemma~\ref{initial}. Use
+$s=2j$ and the degree-seven polynomial
+\[
+        P(t)=(t+9/2)(t^2-1)(t^2-4)(t^2-16).
+\]
+For a uniform vector $v^\circ$ of length two and $|x|^2=s$,
+the average of $P(x\cdot v^\circ)$ equals
+\[
+       \tfrac92\left(s^3/6-21s^2/6+21s-64\right).
+\]
+It is positive at $s=14$ and increasing thereafter.
+On integers $t\le4$ the value of $P(t)$ is nonpositive.
+
+Restrict $x$ to $E=\{x:||x|^2-s|<1/10\}$, since the rest
+of the band costs $O_j(U)$ by \eqref{inputs}. Put
+$x^\circ=\sqrt{s}\,x/|x|$ on this set.
+By \eqref{design}, expanding in monomials in $v^\circ$,
+\begin{equation}\label{cone}
+ \EE_0\sum_{x\in E,\ v\in S} h(x)P(x^\circ\cdot v^\circ)
+      =c_j\int_E h\dd\eta+O_j(U),\qquad c_j>0 .
+\end{equation}
+For the error use Cauchy at the root on each centered
+polynomial count and the count with weights $h(x)$ times
+its bounded coefficients. Both mean squares are $O_j(U)$.
+
+Write $t=x^\circ\cdot v^\circ$. The contribution from
+$t<9/2$ is bounded above by $O_j(U)$. Indeed round $t$ to
+the nearest integer, which is at most four, and use
+\[
+            \dist(t,\Z)\ll_j h(x)+h(v)+h(x-v)
+\]
+by polarization. Multiply by $h(x)$ and use the squared
+bounds on the three edges. For $t\ge9/2$ the polynomial
+is bounded in terms of $j$, and
+\[
+             x\cdot v\ge\tfrac92\sqrt{1-.1/s}>4.48 .
+\]
+Thus $|x-v|^2<s-1$ and $|x-2v|^2<s-1.7$, using
+$|v|^2\le4.01$ and $|x|^2<s+.1$.
+
+It remains to bound the sum of $h(x)$ on $t\ge9/2$.
+At the marks $0,v$ insert the factor $Z_v$ from
+\eqref{carry}, with $\gamma$ sufficiently small in terms of
+$j$. The integrated cost of this insertion is $O_j(U)$
+by Cauchy and the integrated second moment bound $O_j(U)$
+on the restricted count with weights $h(x)$.
+Expand the resulting sum on $0,v,v+w,x$.
+For the chosen $\gamma$ we have $|x-v-w|^2<s-1$. Moreover
+the squared-norm second difference gives
+\[
+       h(x)\le 2h(x-v)+h(x-2v)+2h(v)
+                \le 2h(x-v)+h(x-v-w)+2h(v)+C_j|v-w| .
+\]
+The three distance errors on the right involve strictly
+earlier bands or a repetition. By reanchoring at each edge
+and using the inductive hypothesis they cost $O_j(U)$ on the
+four-site measure. The last term has the same bound by
+\eqref{carry}. With \eqref{cone} this proves the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The preceding lemmas give $A_1(r)\ll_r U$ for every fixed
+$r$. For polynomial dependence on $r$ use the linear
+propagation estimate of \cite[Theorem 2]{lines},
+\[
+           A_1(r)\ll(1+r)^p(4320-\eta(I)+K' A_1(5))
+\]
+for fixed absolute $p,K'$, and use \eqref{inputs}.
+In particular $A_1(R_0)\le C_0 U$ for a fixed $C_0$.
+Split according to size of the error:
+\[
+      A_2(R_0)\le\delta A_1(R_0)+F_\delta(R_0)
+                 \le\delta C_0\big(A_2(R_0)+\Delta_-\big)
+                                           +F_\delta(R_0).
+\]
+Take $R=R_0$ and choose $\delta>0$ with $\delta C_0<1/2$.
+Move the quadratic term to the left. The result follows from
+the polynomial bound and \eqref{inputs}.
+\end{proof}
+
+\section*{Limitations}
+The new input to the moment estimates is concentrated in
+\eqref{local}, a valid inequality on low-order data whose
+proof uses an actual star. Its coefficient has not been
+evaluated. The theorem rules out escaping by small errors
+alone in the strengthened hierarchy. It leaves open whether
+the fourth-order moment conditions imply the added inequality
+and whether an unrestricted packing can gain enough density
+on configurations with sizeable errors.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{stars} Integral kissing configurations in dimension
+sixteen, \path{followup/solo16/stars/stars.pdf}, Theorems 1 and 2.
+The following drafts are in \path{followup/general16/}.
+\bibitem{strain} Sharp local volume for perturbed contact
+configurations, \path{strain/strain.pdf}, Section 3.
+\bibitem{shorter} A local 11.6 distance test,
+\path{defect/shorter/shorter.pdf}.
+\bibitem{lines} Propagation along contact lines,
+\path{uniqueness/lines/lines.pdf}.
+\bibitem{opposition} Quantitative opposition at four-point
+level, \path{uniqueness/lines/shear/arc/quant/opposition.pdf}.
+\bibitem{quadratic} A quadratic estimate for the density of
+sphere packings in dimension sixteen,
+\path{uniqueness/lines/shear/arc/quant/quadratic.pdf}.
+\bibitem{finite} A finite-range quadratic comparison,
+\path{uniqueness/lines/shear/arc/quant/finite/finite.pdf}.
+\end{thebibliography}
+\end{document}

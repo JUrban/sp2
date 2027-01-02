@@ -1,0 +1,693 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Uniform propagation of the spectral error},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL PROPAGATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HHc}{\mathcal H}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\op}{\mathcal U}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\SL}{\mathcal S}
+\newcommand{\wh}{\widehat}
+\newcommand{\sh}{\sigma}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Uniform propagation of the spectral error}\\[6pt]
+{\small\sffamily\color{leaf}SPHERE PACKING IN DIMENSION SIXTEEN\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+We move a Fourier probe by a short neighbor vector of a packing.
+The physical modulation error is small by polarization and
+the extra translation from the quadratic phase is controlled
+by two approximate reflections. This gives a polynomial bound
+for the spectral error up to every frequency in terms of two
+rapidly weighted errors. The estimate uses moments only through
+order four. It yields comparison of all radial Schwartz tests
+on the pair measure and a converse bound at the marked level
+with at most 128 sites. In that hierarchy any positive density
+excess is accompanied by comparable physical and spectral
+defect measures, both detectable on fixed balls.
+\end{abstract}
+
+\section{Setup and results}\label{results}
+
+We use the stationary moment assumptions of
+\cite[Section 2]{opposition}, with separation two and center
+density $\rho\ge1/32$. All actual stationary packings in this
+density range qualify. Write $\EE$ for spatial expectation,
+$\EE_0$ for expectation per site at the origin and $\EE_v$
+for that given sites $0,v$. Include the marks themselves in
+counts and write $\EE_v=\EE_0$ for $v=0$. Let
+\[
+  N_g=\sum_w g(w),\qquad \EE_0 N_g=\eta(g),\qquad
+           S=\mh\eta-\rho\delta_0\ge0 .
+\]
+Our Fourier phase is $-2\pi i x\cdot\xi$. Use the band function
+$f$ normalized by $f(0)=1$, so $\mh f(0)=16$ \cite{band}.
+Its transform is nonnegative with precisely double zeros on
+$\Sigma=\{\xi:|\xi|^2=2,3,\ldots\}$. Define
+\begin{align*}
+ d(x)&=|x|^2-2\lfloor(|x|^2+1)/2\rfloor,\quad
+      Q=\int(1+|x|)^{-k}d(x)^2\dd\eta(x),\\
+ \Sq&=\int\mh f\dd S,\qquad H=Q+\Sq,\qquad
+       \sh(\xi)=
+       \begin{cases}
+           1,&|\xi|^2\le3/2,\\
+           |\sin(\pi|\xi|^2)|,&|\xi|^2>3/2 .
+       \end{cases}
+\end{align*}
+Fix $k>16$. Constants, including polynomial exponents, may
+depend on $k$. Write $\eta_*$ for the rotation average of the
+Barnes--Wall comb in the normalization of covolume sixteen.
+
+\begin{theorem}\label{prop}
+There are finite constants $C,m$ such that
+\begin{equation}\label{ineq}
+ \int_{|\xi|\le R}\sh(\xi)^2\dd S(\xi)
+                      \le C(1+R)^m H\qquad (R\ge1).
+\end{equation}
+In particular the spectral tail satisfies for every $L>0$
+\[
+           \int_{|\xi|>R}\mh f\dd S\ll_L (1+R)^{-L}H.
+\]
+\end{theorem}
+
+For a Schwartz function $\phi$ on $\R^{16}$ set
+\[
+        \|\phi\|_l=\sup_{|a|\le l,\ x\in\R^{16}}
+                      (1+|x|)^l|\partial^a\phi(x)|.
+\]
+In this notation $a$ is a multi-index.
+
+\begin{theorem}\label{smooth}
+Put $\lambda=\int_{4\le|x|^2<5} d(x)\dd\eta(x)/(4\cdot4320)$.
+For some $l$ and every radial Schwartz $\phi$,
+\begin{align}
+  \left|\int d(x)\phi(x)\dd\eta(x)-
+            \lambda\int|x|^2\phi(x)\dd\eta_*(x)\right|
+                    &\ll \|\phi\|_l Q^{1/4}H^{3/4},\label{signed}\\
+  |\eta(\phi)-\eta_*(\phi)|&\ll
+                   \|\phi\|_l\big(Q+(1-16\rho)_+\big).
+                                                      \label{pair}
+\end{align}
+The last estimate holds also on the Fourier transforms.
+\end{theorem}
+
+Thus all radial pair tests are controlled in one Schwartz
+seminorm. In the first estimate there is no restriction on
+the zeros or decay of the Fourier transform beyond being
+Schwartz. We give the converse estimates for a higher level
+in Section~\ref{converse}.
+
+\section{Tools from the two marked tests}
+
+All factorial measures through order four are nonnegative,
+stationary and symmetric with polynomial growth, supported on
+the given separation. Products count coincident indices by
+identifying them first. Unmarked positivity is on absolute
+squares of expressions of degree at most two with arbitrary
+pair weights. We use marked positivity on absolute squares of
+affine linear counts at a site and at almost every pair.
+In particular
+\begin{equation}\label{var}
+             \EE|N_g-\rho\int g|^2
+                         =\rho\int|\mh g|^2\dd S .
+\end{equation}
+Put $V_R(F)=\int_{|v|\le R}\EE_v|F|^2\dd\eta(v)$.
+The following bounds from \cite{opposition} will be used:
+\begin{enumerate}
+\item By cell partition and Cauchy, at either one or two
+marks the count on a ball of radius $R\ge1$ has first and
+second moments $O(R^{16})$ and $O(R^{32})$.
+A sum of weights supported there has mean square at most
+$C R^{16}$ times the expected sum of squared weights.
+
+\item By the sampling lemma, applied before taking any
+supremum in the Fourier estimate,
+\begin{equation}\label{samp}
+  V_R(N_g-\rho\int g)
+    \ll (1+R)^{16}\int(1+|\xi|)^{18}|\mh g(\xi)|^2\dd S(\xi).
+\end{equation}
+Indeed use the unmarked square test on a linear count times
+the count of a small cell, and use Sobolev evaluation through
+order nine at one site, as in \cite[Lemma 3]{opposition}.
+In particular the integral is $O(\Sq)$ if $\mh g$ is supported
+on a fixed ball, vanishes on $\Sigma$ and has bounded value and
+first derivative there, with constants depending on those bounds.
+If the fixed ball misses $\Sigma$, boundedness of the transform
+alone suffices. For smooth families of tests one can further
+use Sobolev evaluation in a parameter $v\in B_3$, taking
+the bounds on a slightly larger ball through nine derivatives
+in that parameter.
+
+\item If $a$ is odd Schwartz then
+\begin{equation}\label{odd}
+                 V_R(N_a)\ll(1+R)^{16}\|a\|_l^2 H
+\end{equation}
+for a fixed $l$ by \cite[Corollary 2]{opposition}, with the
+same rule for additional parameter evaluation.
+
+\item For $I=\{v:4\le |v|^2\le4.01\}$ write $v^\circ=2v/|v|$.
+The short counts $W_a=\sum_{v\in I}a(v^\circ)$, with $a$ of
+degree at most six, satisfy
+\begin{equation}\label{short}
+   V_R(W_a-c_a)\ll_a(1+R)^{16}H,\qquad
+       c_a=4320\int_{S^{15}}a(2u)\dd\sigma_0(u)
+\end{equation}
+by \cite[Lemma 4]{opposition}. Here $\sigma_0$ denotes uniform
+probability on the sphere and constants are uniform on bounded
+coefficient sets.
+\end{enumerate}
+
+We write $\pol(R,T)$ for a positive constant times a fixed
+power of $1+R+T$, with the constant and power allowed to
+change between estimates. All exponents refer to fixed test
+functions and derivative orders.
+
+\section{Moving the frequency}
+
+We need two invariances at a short marked edge.
+Write $M_v g(w)=e^{2\pi i v\cdot w}g(w)$ and
+$T_v g(w)=g(w-v)$.
+
+\begin{lemma}\label{WE}
+For a smooth family of Schwartz functions $g_v$, $|v|\le4$,
+let $B$ be the sum of the suprema of $\|\partial_v^a g_v\|_l$
+for $|a|\le9$ on this ball, with $l$ sufficiently large. Then
+\[
+  \int_I\EE_v\big(
+       |N_{M_{\pm v}g_v-g_v}|^2+
+       |N_{T_{\pm2v}g_v-g_v}|^2\big)\dd\eta(v)\ll B^2 H .
+\]
+\end{lemma}
+\begin{proof}
+For modulation,
+\[
+ |e^{2\pi i v\cdot w}-1|\le
+           \pi(|d(v)|+|d(w)|+|d(w-v)|).
+\]
+Use the cell bound and reanchor at each of the edges,
+summing on dyadic balls in $w$ with the decay from $\|g_v\|_l$.
+This costs $O(B^2 Q)$ as in \cite[Section 2]{opposition}.
+Multiplication by $e^{\pm 2\pi i|v|^2}-1$ likewise costs
+$O(B^2 Q)$ in integrated square.
+For translation compose the reflections about the sites
+$0,v$. The difference of $g_v$ and its reflection at zero is
+odd. Apply \eqref{odd}, including parameter evaluation. For
+reflection about $v$ first change root to $v$ and apply the
+same estimate to the translated family with parameter the
+negative of the new mark. The parameters stay bounded, and
+the two reflections can be taken in either order. The
+result follows by the triangle inequality.
+\end{proof}
+
+Fix $b$ Schwartz with nonzero smooth transform supported on
+$B_1$, and let $a$ have transform
+$e^{2\pi i|\xi|^2}\mh b(\xi)$. For $p,t\in\R^{16}$ set
+\begin{align}
+  \mh g_{p,t}(\xi)&=
+     e^{-2\pi i t\cdot\xi}\mh b(\xi-p)
+                          \big(e^{2\pi i|\xi|^2}-1\big),\notag\\
+  g_{p,t}(w)&=A_{p,t}(w)-B_{p,t}(w),\notag\\
+  A_{p,t}(w)&=e^{2\pi i(p\cdot(w-t)+|p|^2)}a(w-t+2p),&
+  B_{p,t}(w)&=e^{2\pi i p\cdot(w-t)}b(w-t).
+                                                       \label{window}
+\end{align}
+In particular $\int g_{p,t}=0$.
+Let $F_{p,t}=N_{g_{p,t}}$ and $X(p,t)=\EE_0|F_{p,t}|^2$.
+
+\begin{lemma}\label{move}
+For $|p|\le64$, $X(p,t)\ll\Sq$ uniformly in $t$.
+For $|p|\le R$, $R\ge64$, and integral $|j|\le R$,
+\begin{equation}\label{slide}
+ \int_I\EE_v
+    |F_{p-jv,t}-e^{2\pi i jv\cdot t} F_{p,t}|^2\dd\eta(v)
+                        \le\pol(R,|t|) H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For bounded $p$ use \eqref{samp} on the fixed frequency
+ball, with the phase $e^{-2\pi it\cdot\xi}$ dropping out
+of the absolute value. For a single step,
+\[
+    g_{p-v,t}=e^{2\pi i v\cdot t} M_{-v}
+              \big(e^{2\pi i |v|^2}T_{2v} A_{p,t}-B_{p,t}\big).
+\]
+Apply Lemma~\ref{WE} first to discard $M_{-v}$, then the
+scalar $e^{2\pi i|v|^2}$ and the translation $T_{2v}$.
+Use also the same formula with $-v$. In these operations
+we may have $p$ replaced by $p-iv$ for an integer $i$ with
+$|i|\le R$. Every seminorm and parameter derivative used in
+Lemma~\ref{WE} is bounded by $\pol(R,|t|)$ by
+\eqref{window}: the translated envelopes are Schwartz and the
+phases are polynomials in the variables inside the exponential.
+Telescoping, with the constant phases of modulus one retained,
+gives the estimate.
+\end{proof}
+
+\section{Integrated variance at the root}
+
+\begin{lemma}\label{growth}
+We have
+\[
+                   \int_{|p|\le R} X(p,t)\dd p
+                              \le\pol(R,|t|)H .
+\]
+\end{lemma}
+\begin{proof}
+We first justify for either polynomial $a_0=1$ or
+\[
+  a_0(u)=\big((u\cdot e)^2-1.02^2\big)
+                 \big((u\cdot e)^2-1/8\big)^2,\qquad |e|=1 ,
+\]
+the comparison
+\begin{equation}\label{remove}
+  \big|\EE_0\big[(W_{a_0}-c_{a_0})|F_{p,t}|^2\big]\big|
+                           \le X(p,t)+\pol(R,|t|)H
+                     \qquad(|p|\le R).
+\end{equation}
+As in \cite[Section 4]{opposition} take $P\ge|g_{p,t}|$ to
+be a constant times the sum of translates of a fixed positive
+bandlimited majorant at $t$ and $t-2p$. One can take the
+convolution of $(1+|w|)^{-64}$ with a nonnegative Schwartz
+function positive at zero and of Fourier support $B_{1/2}$.
+This majorizes a positive multiple of $(1+|w|)^{-64}$.
+The integral of $P$ and sup norm of its transform are
+uniformly bounded. Sampling \eqref{samp} holds by truncating
+the weight inside the convolution and passing to the limit
+using the cell bounds.
+
+Write $M=\EE_0 N_P |F_{p,t}|^2$. Expanding one occurrence
+of $F_{p,t}$ to give the extra mark $y$ and using Cauchy
+at that mark yields for affine linear $Y$
+\[
+   \left|\EE_0\big[Y|F_{p,t}|^2\big]\right|^2
+                      \le M\int P(y)\EE_y|Y|^2\dd\eta(y).
+\]
+All expressions use at most four indices. The integral is
+$\le\pol(R,|t|)H$ both for $Y=N_P-\rho\int P$ and for
+$Y=W_{a_0}-c_{a_0}$ by \eqref{samp} and \eqref{short},
+summing dyadically from each translated center. The first
+application gives $M\le C X(p,t)+\pol(R,|t|)H$. The
+second gives \eqref{remove} by the scalar Young inequality.
+
+For $p\ne0$ take $e=p/|p|$. The nonconstant polynomial has
+$c_{a_0}=18.468$ and maximum at most $45$ on the sphere of
+radius two. On its positive set $|v^\circ\cdot e|>1.02$.
+Call those $v\in I$ good. Two-mark positivity and
+\eqref{remove} give
+\begin{align*}
+ X(p,t)&\le 3\int_{\mathrm{good}}\EE_v |F_{p,t}|^2\dd\eta(v)
+                                             +\pol(R,|t|)H,\\
+ \int_I\EE_v |F_{p,t}|^2\dd\eta(v)&\le
+                                 4321 X(p,t)+\pol(R,|t|)H .
+\end{align*}
+For $.88R<|p|\le R$, $R\ge64$, take $j=2\lceil R/8\rceil$
+and $s=\operatorname{sign}(v\cdot p)$. For good $v$ we have
+$|p-sjv|\le.88R$ by
+\[
+             |p-sjv|^2\le |p|^2-2j(1.02)|p|+4.01j^2,
+                    \qquad 1/4\le j/R\le9/32 .
+\]
+Use \eqref{slide} to replace $F_{p,t}$ in the first marked
+integral by the shifted field, with factor two on the square.
+Integrate in $p$ over the annulus. For each sign and $v$ the
+new domain is contained in $B_{.88R}$, and it can be enlarged
+to that ball by positivity. Apply the second estimate to get,
+with $J(R,t)=\int_{|p|\le R}X(p,t)\dd p$,
+\[
+ J(R,t)\le(1+12\cdot4321)J(.88R,t)+\pol(R,|t|)H .
+\]
+Iteration down to $R\le64$ gives polynomial growth, since
+the multiplier of the smaller integral is absolute.
+\end{proof}
+
+\section{Removing the root}
+
+\begin{proof}[Proof of Theorem~\ref{prop}]
+Take a fixed nonnegative Schwartz $P$ of integral one with
+Fourier support in $B_{1/2}$. Put $F=F_{p,0}$. By stationarity
+\[
+             \EE N_P |F|^2
+                      =\rho\int P(y)X(p,-y)\dd y .
+\]
+Indeed after shifting the root to $y$ the field on the right
+has physical test $g_{p,0}(\cdot+y)=g_{p,-y}$. To remove the
+weight, expand one factor $F$ to make its site the root and
+apply Cauchy at that site:
+\begin{align*}
+ |\EE\big[(N_P-\rho)|F|^2\big]|
+   &\le\rho\int |g_{p,0}(y)|
+       \Big(\EE_0|N_{P(\cdot+y)}-\rho|^2 X(p,-y)\Big)^{1/2}\dd y\\
+   &\ll \rho\sqrt{\Sq}\int |g_{p,0}(y)|\sqrt{X(p,-y)}\dd y .
+\end{align*}
+We used \eqref{samp} on the translated majorant. Both bounds
+are integrable in $p$ over $B_R$ with cost $\rho\pol(R)H$.
+For the second use Lemma~\ref{growth} and Cauchy in $p$, with
+\[
+        \sup_{|p|\le R}|g_{p,0}(y)|
+                        \ll_L (1+R)^L(1+|y|)^{-L}
+\]
+for arbitrarily large fixed $L$.
+
+Consequently
+\[
+    \int_{|p|\le R}\EE |F_{p,0}|^2\dd p\le\pol(R)H .
+\]
+By \eqref{var} and \eqref{window}, the integrand is
+\[
+       4\rho\int|\mh b(\xi-p)|^2\sin^2(\pi|\xi|^2)\dd S(\xi).
+\]
+On enlarging the $p$ ball to $B_{R+1}$, every $\xi\in B_R$
+contributes the full integral of $|\mh b|^2$, which is positive.
+Use $\rho\ge1/32$ and positivity of $\mh f$ on
+$|\xi|^2\le3/2$ to obtain \eqref{ineq}. For the tail use
+Schwartz decay with the double zeros of $\mh f$ and sum on
+dyadic annuli.
+\end{proof}
+
+\section{Schwartz estimates for the pair law}\label{schwartz}
+
+We give details of the improvement to the signed estimate of
+\cite{quadratic}. Its proof now needs only the polynomial
+seminorm bounds of the mixed interpolation theorem
+\cite{index}, without exponential estimates on the columns.
+By \eqref{ineq} and \eqref{samp}, if $\mh g|_\Sigma=0$ then
+for a fixed large $l$,
+\begin{equation}\label{new}
+ V_r(N_g-\rho\int g)\ll
+                           (1+r)^{16}\|\mh g\|_l^2 H .
+\end{equation}
+In fact the mean value theorem near the spheres bounds
+$|\mh g(\xi)|$ by
+$C_l\|\mh g\|_l(1+|\xi|)^{-l}\sh(\xi)$.
+One more consequence, by Taylor expansion twice, is
+\begin{equation}\label{new2}
+      \left|\int b\dd S\right|\ll\|b\|_l H
+        \quad\text{if $b$ vanishes doubly on $\Sigma$}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{smooth}]
+Average over rotations. Put
+\[
+     A=d\eta,\qquad A_*=|x|^2\eta_*,\qquad
+     Z(dx,dy)=d(x-y)\mathcal T(dx,dy),\qquad
+                       D=Q^{1/4}H^{3/4}.
+\]
+In $A$ the letter $d$ denotes multiplication by the signed
+error function. Here $\mathcal T$ is the rooted triangle
+measure including repetitions.
+We explain precisely the changes to
+\cite[Lemmas 4--7]{quadratic}, using its product cancellation
+unchanged.
+
+\begin{enumerate}
+\item For $h$ supported on $B_R$, $R\ge2$, of angular order
+zero or two, the estimate on $N_{\mh h}-\eta_*(\mh h)$ has
+cost in $V_r$ bounded by $(1+r)^{16}\pol(R)\|h\|_l^2 H$.
+Indeed take $h(\xi)=P(\xi)u(|\xi|)$ with $P$ homogeneous
+harmonic of degree $a=0,2$ and use a fixed basis for $P$.
+Correct by the function
+\[
+      i^a P(w)\sum_{2\le s\le R^2}u(\sqrt s)
+                                   B_s^{(16+2a)}(|w|),
+\]
+using the reciprocal value columns of \cite{index}.
+Its transform agrees with $h$ on $\Sigma$, its physical
+samples at squared radii $4,6,\ldots$ vanish and every
+needed seminorm is polynomially bounded for normalized $h$.
+Apply the physical estimate of \cite[Section 2]{quadratic}
+to this correction off zero and \eqref{new} to the remainder.
+As there, for the remainder the reference count is its integral
+times $1/16$ by Poisson summation, and
+$|\rho-1/16|\ll\sqrt H$ by the band identity.
+Thus the estimate on products $h_1\otimes h_2$ in
+\cite[Lemma 5]{quadratic} becomes
+\[
+ \big|(\mh Z-\mh A\otimes\mh\eta_*-\mh\eta_*\otimes\mh A)
+                      (h_1\otimes h_2)\big|
+          \le\pol(R)\|h_1\|_l\|h_2\|_l D.
+\]
+We allow $l$ to increase by a fixed amount when needed.
+
+\item For $K(\xi,\zeta)$ supported in $|\xi|,|\zeta|,
+|\xi+\zeta|\le R$ and vanishing when $\xi+\zeta\in\Sigma$,
+one now has
+\[
+   \left|\mh Z(K)-\tfrac1{16}\mh A(K(\cdot,-\cdot))\right|
+                           \le\pol(R)\|K\|_l\sqrt{QH}.
+\]
+Indeed for $v=x-y$ the probe in the other variable has
+transform $\int e^{-2\pi i v\cdot\xi}K(\xi,\theta-\xi)\dd\xi$.
+The needed seminorms, including derivatives through order nine
+in $v$, have polynomial cost times any fixed inverse power of
+$1+|v|$, by integration by parts. Use \eqref{new}, including
+parameter evaluation, in the proof of
+\cite[Lemma 6]{quadratic}.
+
+\item Therefore the frequency localization of
+\cite[Lemma 7]{quadratic} gives, with a common real $a_0$,
+\begin{equation}\label{smooth1}
+                |(A-a_0 A_*)(g)|\ll\|g\|_l D
+\end{equation}
+whenever $g$ is radial Schwartz with $\mh g$ vanishing
+doubly on $\Sigma$. To detail the summation, the low-frequency
+argument removes a multiple of $\Delta\delta_0$ in
+$\mh A$, which fixes $a_0$. On $|\,|\xi|^2-s\,|\le1/4$,
+$s=2,3,\ldots$, take the local piece of $\mh g$ divided by
+$(|\xi|^2-s)^2$, a radial bump at zero in $\zeta$ of width
+$1/(100(1+\sqrt s))$, and the multiplier
+\[
+                    (|\xi|^2+|\zeta|^2-s)^2-4(\xi\cdot\zeta)^2.
+\]
+It uses just the two angular orders and vanishes on the
+relevant sum sphere. Taylor division and the scaled cutoffs
+cost at most $\pol(s)$ and finitely many derivatives on
+the given shell. On gaps the multiplier is unnecessary.
+All resulting costs from the preceding two steps are
+polynomial, so an increased fixed Schwartz seminorm makes
+the series convergent. The indicator argument for the first
+physical column at squared length four in
+\cite[Section 6]{quadratic} gives $a_0=\lambda+O(D)$.
+\end{enumerate}
+
+For general radial $\phi$ let
+\[
+           g=\sum_{n\ge1}\phi(\sqrt{2n})A_n^{(16)}
+\]
+using the physical columns of \cite{index}. This is a continuous
+linear operator on radial Schwartz space with $\mh g$
+vanishing doubly on $\Sigma$. Each seminorm is controlled by
+a fixed higher one on $\phi$. On $|x|\ge2$,
+\[
+   |\phi(x)-g(x)|\ll\|\phi\|_l(1+|x|)^{-k}|d(x)|
+\]
+by the matching samples. Hence $A_*(\phi-g)=0$ and
+$|A(\phi-g)|\ll\|\phi\|_l Q$. Apply \eqref{smooth1} to $g$
+to obtain \eqref{signed}.
+
+Now $|\rho-1/16|+H+\lambda\ll Q+(1-16\rho)_+$ by
+\cite[Theorem 1]{quadratic}. By \eqref{new2} and Poisson
+summation,
+\[
+  (\eta-\eta_*)(g)=(\rho-1/16)\mh g(0)+\int\mh g\dd S
+           = O\big(\|\phi\|_l (Q+(1-16\rho)_+)\big).
+\]
+For $b=\phi-g$ let $b^{[1]}$ denote the radial derivative
+in the squared variable, again a continuous operator on radial
+Schwartz space by even Taylor expansion at zero. Since
+$\eta_*(b)=b(0)$,
+\[
+        (\eta-\eta_*)(b)=A(b^{[1]})+O(\|\phi\|_l Q)
+\]
+by Taylor expansion at every positive even shell.
+Apply \eqref{signed} and the preceding estimates. This proves
+\eqref{pair}, with the Fourier version by continuity of the
+Fourier transform.
+\end{proof}
+
+\begin{remark}
+To obtain bounds polynomial in the fixed shell index for the
+mean signed shift and population change at squared radius
+$2n$, use in Theorem~\ref{smooth} a fixed smooth cutoff of
+$|x|^2-2n$ equal to one for absolute value at most $1/2$ and
+vanishing at absolute values at least one. Its seminorms grow
+at most polynomially, and the difference from using the whole
+band has mass at most $4(1+\sqrt{2n+1})^k Q$.
+\end{remark}
+
+\section{Charging physical defects to the spectrum}\label{converse}
+
+A converse estimate follows by sampling the nonnegative
+physical kernel $K$ from \cite[Section 2]{visible}.
+It satisfies
+\[
+ K(0)=0,\qquad K(x)\ge0\quad(|x|\ge2),\qquad
+          \mh K(\xi)=-256\sin(\pi|\xi|^2)B(2|\xi|^2).
+\]
+Here $K(x)$ vanishes off the origin on the allowed set exactly
+at even squared lengths, and the positive factor is
+\[
+      B(s)=\int_0^\infty
+         \frac{i\,\vartheta_2(-1/2+it)^4}
+                      {|\vartheta_3(-1/2+it)^4|^4}
+                                e^{-\pi s t}\dd t.
+\]
+Use the nome $e^{\pi i z}$.
+
+\begin{prop}\label{visible}
+Already at fourth order,
+\begin{equation}\label{contr}
+                \int K(x)^2\dd\eta(x)
+             \ \le\ \EE_0|N_K|^2\ \ll\ \Sq .
+\end{equation}
+In particular for every fixed $r,\delta>0$ the mass of pairs
+$|x|\le r$, $|d(x)|\ge\delta$ is $O_{r,\delta}(\Sq)$.
+\end{prop}
+\begin{proof}
+For $t$ small the theta quotient is $O(t^6 e^{-\pi/(4t)})$.
+Indeed $z=-1/2+it$ is sent to $z/(2z+1)$ of height $1/(4t)$
+by a matrix congruent to the identity modulo two. The absolute
+values of the two theta fourth powers transform with the same
+factor $|2z+1|^2$ \cite[Section 2]{index}. At large height
+the numerator decays as $e^{-\pi/(4t)}$ in the transformed
+variable and the denominator stays bounded below.
+At large $t$ the original quotient is $O(e^{-\pi t})$.
+Hence
+\[
+       B(2r^2)\ll e^{-\pi\sqrt{2}r}
+\]
+by $1/(4t)+2r^2t\ge\sqrt2 r$ at the lower end and Gaussian
+decay in $r$ at the upper end.
+By \cite[Proposition 4 and its proof]{tails},
+\[
+    \mh f(\xi)\gg (1+|\xi|)^{-8}
+                    e^{-2\pi|\xi|}\sin^2(\pi|\xi|^2)
+                                  \quad(|\xi|\ge\sqrt2).
+\]
+Together with the double zeros and positivity elsewhere this
+bounds $(1+|\xi|)^{18}|\mh K|^2/\mh f$ off $\Sigma$.
+Apply \eqref{samp} at the root using $\mh K(0)=0$.
+In the square of the count all off-diagonal terms are
+nonnegative on the triangle measure, so retaining the diagonal
+gives the first inequality of \eqref{contr}.
+The last assertion follows by compactness.
+\end{proof}
+
+\begin{cor}\label{compare}
+Now assume $\rho\ge1/16$ and either an actual packing or the
+additional local moment extensions of \cite[Corollary 2]{lift}.
+Fix $k=200$. There are fixed $r_0,\delta>0$ such that
+\begin{equation}\label{joint}
+  \eta\{|x|\le r_0,\ |d(x)|\ge\delta\}\ \asymp\
+       Q\ \asymp\ \Sq\ \asymp\ \EE_0|N_K|^2
+                           \ \asymp\ \int K^2\dd\eta .
+\end{equation}
+Also $|16\rho-1|$ and the mean of $|d|$ on any fixed ball
+are bounded by constants times $\Sq$. Both $Q$ and $\Sq$
+can be measured on fixed finite balls up to any prescribed
+relative error, uniformly over these data.
+\end{cor}
+\begin{proof}
+By \cite[Theorem 1]{finite} and dyadic summation,
+$Q\ll\int_{|x|\le R_0}d(x)^2\dd\eta(x)$ for a fixed $R_0$.
+The right side is bounded by the mean absolute deviation on
+that ball, controlled by the first quantity in \eqref{joint}
+by \cite{descend,lift}. That quantity is controlled by
+$\int K^2\dd\eta$. Now use \eqref{contr} and $\Sq\ll Q$
+from the quadratic comparison. The other assertions follow
+from the same estimates. The physical tail beyond $T\ge1$
+is $O(T^{-20}Q)$ by the growth bound of \cite{finite}.
+The spectral tail is $O_L(T^{-L}\Sq)$ for each $L$ by
+Theorem~\ref{prop}.
+\end{proof}
+
+The comparison constants in \eqref{joint} are not evaluated.
+In particular the density estimate still permits an excess
+proportional to the amount of definite off-shell mass.
+The point of the comparison is that this mass cannot be
+put entirely into a tail in either space.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{band} Project draft on the modular pair,
+\path{followup/solo16/modular.pdf}, Theorem 3.
+All remaining drafts are in \path{followup/general16/}.
+\bibitem{index} An index formula for mixed Fourier interpolation,
+\path{defect/interpolate/full/even/indexshell.pdf}.
+\bibitem{visible} Intervals of visible frequencies,
+\path{visible/visible.pdf}.
+\bibitem{opposition} Quantitative opposition at four-point
+level, \path{uniqueness/lines/shear/arc/quant/opposition.pdf}.
+\bibitem{tails} Exponential estimates for mixed Fourier
+interpolation, \path{uniqueness/lines/shear/arc/quant/tails.pdf}.
+\bibitem{quadratic} A quadratic estimate for the density of
+sphere packings in dimension sixteen,
+\path{uniqueness/lines/shear/arc/quant/quadratic.pdf}.
+\bibitem{finite} A finite-range quadratic comparison,
+\path{uniqueness/lines/shear/arc/quant/finite/finite.pdf}.
+\bibitem{descend} Absolute distance errors from one marked
+contact star, \path{uniqueness/lines/shear/arc/quant/finite/descend/descend.pdf}.
+\bibitem{lift} Rigidity by conditioning a bounded number
+of contacts, \path{uniqueness/lines/shear/arc/quant/finite/descend/lift/lift.pdf}.
+\end{thebibliography}
+\end{document}

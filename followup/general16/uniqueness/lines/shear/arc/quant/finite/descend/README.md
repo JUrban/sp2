@@ -12,3 +12,5 @@ The argument applies also to formal fourth-order packing data with one more ineq
 * Apply the [finite quadratic comparison](../finite.pdf) to absorb the small deviations. For actual packings shorter sufficient cutoffs for the sharp density conclusion alone were already known.
 
 All proofs here are mathematical drafts needing independent review. This argument leaves open what fourth-order moment positivity on its own forces, and how to pay for substantial off-shell deviations.
+
+See [the conditioning theorem](lift/README.md) for a way to remove the extra assumption using local moment extensions involving at most 128 sites.

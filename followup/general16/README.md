@@ -2,6 +2,10 @@
 
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
+**[Obstructions through six points](uniqueness/torus/README.md)** · [Eight-page proof](uniqueness/torus/holes.pdf). The Euclidean $k$-point bounds of Cohn, de Laat and Salmon exceed the Barnes–Wall target by at least 60.18% for three points, 20.13% at four and five and 0.1129% at six. A single graph on 256 labels suffices. General squares of pair counts already beat that witness on its finite graph with four points, leaving the stronger Euclidean problem open. [Arithmetic check](uniqueness/torus/audit.py)
+
+**[Two exact lengths in a densest packing](fock/selection/springs/README.md)** · [Ground states for the sign problem](localize/signed/relative/ground/README.md) · [Repeating a nonperiodic interface](localize/signed/relative/wall/README.md). Local optimality gives finite-dimensional tests on actual configurations. The bound for arbitrary packings is still [0.022327639050894](tapered/README.md).
+
 **[Exact local proofs and infinite measures](localize/signed/relative/README.md)** · [Finite total disagreement](localize/signed/relative/finite/README.md). Positivity against all measures with finite integrated disagreement is equivalent to an exact local bound with a linear stability term. One walk suffices to test it. A negative charge for an isolated defect or any atomic measure would yield a denser periodic packing. The sign is unresolved.
 
 **[Review guide to the new moment arguments](uniqueness/lines/REVIEW.md)** · [Low frequency obstruction](uniqueness/lines/shear/arc/quant/spectral/odd/odd.pdf) · [Conditioning a bounded number of contacts](uniqueness/lines/shear/arc/quant/finite/descend/lift/lift.pdf). At four sites, physical and Fourier errors must be comparable in any hypothetical improvement over Barnes–Wall. At up to 128 sites, absolute errors are controlled by definite deviations in one fixed ball. [Both errors have uniform tail estimates](uniqueness/lines/shear/arc/quant/spectral/README.md). These are research drafts awaiting independent review. There is still no argument excluding the simultaneous errors.
@@ -12,7 +16,7 @@
 
 **[What each moment level sees](uniqueness/AFTER9.md)** · [Universal triangle counts](uniqueness/lines/shear/README.md). Every center of every periodic even optimum has all of Barnes–Wall's triangle counts. Four points distinguish the lattice property. The partial Fourier argument extends to formal moments.
 
-**[What the Euclidean moment hierarchy detects](uniqueness/lines/README.md)** · [Ten-page proof](uniqueness/lines/lines.pdf). No excess-density pair obstruction agreeing with Barnes–Wall to radius four can extend to the triangle test. At four points the sharp density holds under a bounded-range restriction to even shells without any prescribed multiplicities. There is also a linear estimate for approximate data. The unrestricted question is open.
+**[What the Euclidean moment hierarchy detects](uniqueness/lines/README.md)** · [Ten-page proof](uniqueness/lines/lines.pdf). No excess-density pair obstruction agreeing with Barnes–Wall to radius four can extend to the triangle test. At four points the sharp density holds under a bounded-range restriction to even shells without any prescribed multiplicities. There is also a linear estimate for approximate data. The unrestricted marked test is obstructed through six points. The general upper bound remains open.
 
 **[Contact deficits and missing periods](sparsegrid/kiss/torus/README.md)** gives a sharp averaged criterion on all 256 phases, with a price for missing periods. The local variant applies on approximate grids in varying orientations and permits some pairs at squared distance five.
 

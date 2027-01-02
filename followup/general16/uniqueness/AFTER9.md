@@ -1,5 +1,7 @@
 # Which level sees what?
 
+**January 2 update.** A [shorter and stronger construction](torus/README.md) now obstructs the Cohn–de Laat–Salmon bounds through six points. The stronger test using arbitrary squares of pair counts remains open in Euclidean space.
+
 January 1, 2027, after the ninth memo and the follow-up on higher moments.
 
 **The unrestricted gap remains about 52 percent in this project.** No result here forces an arbitrary packing of high density to lie on a particular grid. Even the full reciprocal-grid problem remains open. On the grid the numbers eleven, nine and eight refer to different statements about a fixed list, changing lists and stability. The [full-grid estimate](../sparsegrid/marked/README.md) is a factor 1.029653 upper bound, conditional on being near the grid. It allows all 256 phases.

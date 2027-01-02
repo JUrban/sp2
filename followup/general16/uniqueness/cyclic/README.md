@@ -1,5 +1,7 @@
 # A uniform gap for the three-point bound in dimension 16
 
+**January 2 update.** A [shorter and stronger construction](../torus/README.md) now obstructs the Cohn–de Laat–Salmon bounds through six points. The stronger test using arbitrary squares of pair counts remains open in Euclidean space.
+
 [13-page proof with all input data](triples.pdf) · [LaTeX](triples.tex) · [Original plan](plan.md)
 
 ## Result

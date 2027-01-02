@@ -1,5 +1,7 @@
 # What exact pair data force at the next two levels
 
+**January 2 update.** A [shorter and stronger construction](../torus/README.md) now obstructs the Cohn–de Laat–Salmon bounds through six points. The stronger test using arbitrary squares of pair counts remains open in Euclidean space.
+
 [Ten-page proof](lines.pdf) · [LaTeX](lines.tex) · [Plan](plan.md) · [Arithmetic](check.py)
 
 In the units of this project the minimum distance is two. The objects in this paper are **moment data**. They have the permutation symmetries and separation of packing tuples, with positivity of linear counts at a marked site, then of linear counts at two marked sites. They need not arise from configurations. No bound on a determinant of an actual set of neighbors is assumed.

@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Excluding localized changes at a nonzero critical coefficient},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}INFINITE DISPLACEMENT TAILS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bnd}{\mathcal B}
+\newcommand{\cnt}[1]{|#1|_\ga}
+\newcommand{\ce}{\lambda_{\rm e}}
+\newcommand{\csp}{\lambda_{\rm hi}}
+\newcommand{\rd}{\mathfrak r}
+\newcommand{\rg}{\alpha_0}
+\newcommand{\gma}{\gamma_0}
+\newcommand{\del}{\delta}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_{\ell}}
+\newcommand{\subg}{\mathsf B}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Excluding localized changes at a nonzero\\[2pt]critical coefficient\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN EXTERIOR ESTIMATE AND A STRICT INEQUALITY \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+In dimension sixteen suppose the mismatch of a packing with the known even optima is summable, possibly modulo a lattice of common periods. The comparison can initially use a different model and orientation at every site. With at least two unbounded directions, we prove that the position errors relative to a single placement at infinity are $O(\exp(-c R^{\gamma_d}))$ with $\gamma_d\ge2$ depending on the number $d$ of unbounded directions. This improves an earlier exponent using a sixth moment. It permits a strict two-copy test on these packings for a signed pair interaction. Infinitely many positions and all site weights are allowed to change.
+
+The estimate on displacements is unconditional within this class. The strict loss result applies at any \emph{nonzero} coefficient for which the corresponding global periodic inequality is true. We do not decide if this includes any positive coefficient.
+
+\section{Setup}
+
+The separation is two. References are the periodic packings $X$ of number density $1/16$ with even squared distances, in any position or orientation. These include Barnes--Wall and nonlattices. At every site the contact vectors form an antipodal spherical seven-design of radius two \cite{mod,shear}. In particular a contact $x,x+v$ forces the full line $x+\Z v$.
+
+For a packing $P$ of covering radius at most six and a site $p$, put
+\[
+ e_p=\min\left(1,\min_{X\ \mathrm{reference},\ 0\in X}
+   \ \sup_{|z|\le r}|\dist(z,P-p)-\dist(z,X)|\right)
+\]
+for a sufficiently large fixed $r$. Take a subgroup $\ga$ of periods of $P$, possibly zero, of rank $k\le14$. Put $E=\operatorname{span}\ga$, $d=16-k$, $x_\perp=\Pi_{E^\perp}x$ and $\rd(x)=|x_\perp|$. Use one representative of each orbit for sums over quotients. Our hypothesis is
+\begin{equation}\label{summable}
+                   \sum_{p\in P/\ga} e_p<\infty .
+\end{equation}
+This includes all backgrounds replaced on a finite set of orbits when the covering bound holds, but does not impose exact agreement anywhere.
+
+\newpage
+\begin{theorem}\label{fast}
+Under \eqref{summable} there is a reference $X$ with periods $\ga$ and, after omitting finitely many orbits on both sides, a $\ga$-equivariant bijection
+\begin{equation}\label{map}
+      x\in X\longmapsto x+u_x\in P,\qquad
+                  |u_x|\le C\exp(-c\,\rd(x)^{\gamma_d}),\qquad
+           \gamma_d=\frac{\log 4}{\log((d+4)/(d+1))}.
+\end{equation}
+In particular $\gamma_2=2$ and $\gamma_{16}>8.5$.
+\end{theorem}
+
+Let $A_0\subset P$ and $D_0\subset X$ be the two finite lists of unmatched orbits, with all their translates included. Write $\Delta=\cnt{A_0}-\cnt{D_0}$ for the net increase in site count, where $\cnt{A}=\#(A/\ga)$. The earlier exterior theorem \cite[Theorem 1]{ext} supplies \eqref{map} with an unspecified positive exponent, the unique $X$, and the identity of $-16\Delta$ with the relative volume of \cite{rel}. We improve the rate for every $d\ge2$ simultaneously. When $d=16$ the exponent four was already available.
+
+\subsection*{The weighted statement}
+
+As in \cite{hard}, set $K(x)=-C(x)$ for $|x|\ge2$ and $K(x)=0$ for $|x|<2$, using the signed cardinal function of \cite{card}. Thus $K\ge0$. Use a coefficient $-\infty<\lambda\le4$. Given nonnegative $\ga$-periodic weights $b$ with $b-1\in\ell^2(P/\ga)$ put
+\begin{equation}\label{gain}
+  G_\lambda(P;b)=\Delta-\sum_{p\in P/\ga}(b_p-1)^2
+    +\lambda\sum_{p\in P/\ga}\sum_{q\in P} b_p b_q K(p-q).
+\end{equation}
+The optimized gain is $\G_\lambda(P)=\sup_b G_\lambda(P;b)$. Write $\bnd_\lambda$ for the following assertion about all periodic packings $Y$ with all nonnegative periodic weights $w$, using a common cell of volume $V$.
+\begin{equation}\label{bulk}
+ \sum_{p\ \mathrm{in\ cell}}\Big(
+       2 w_p-w_p^2+\lambda w_p\sum_{q\in Y} w_q K(p-q)\Big)
+                                      \le V/16 .
+\end{equation}
+
+\begin{theorem}\label{strict}
+Suppose \eqref{summable} holds and $P\ne X$. If $\lambda\ne0$ and $\G_\lambda(P)\ge0$, there is a periodic packing with weights giving a strict violation of \eqref{bulk}.
+\end{theorem}
+
+Consequently at a nonzero critical coefficient, these packings have strictly negative gain. The critical coefficient is the greatest $\lambda$ satisfying $\bnd_\lambda$ and exists by \cite{hard}. Its sign decides ordinary optimality and is unknown. At zero, a strictly positive $\Delta$ already gives an ordinary periodic improvement by \cite{ext}. Theorem~\ref{strict} does not exclude $\Delta=0$ at zero.
+
+\newpage
+\section{Choosing contact lines by a sixth moment}
+
+\begin{proof}[Proof of Theorem~\ref{fast}]
+Start with the estimate from \cite{ext}, $|u_x|\le C\exp(-c\,\rd(x)^\beta)$ for some $\beta>0$ outside a fixed core. Write
+\[
+  U(R)=\sup_{\rd(x)\ge R}|u_x|,\qquad
+  m=d-1,\qquad b=\sqrt{(m+2)/(m+5)}.
+\]
+We have $b^{\gamma_d}=1/2$. Fix $\rd(x)\ge R$ with large $R$, put $z=x_\perp/\rd(x)$ and let $T$ be the $m$-plane in $E^\perp$ orthogonal to $z$. Take $w=u_x/|u_x|$ if $u_x\ne0$, arbitrary unit otherwise. For a uniform contact $v$ at $x$ put $S=|\Pi_T v|^2$ and $Z=(v\cdot z)^2$. The design property gives
+\begin{align*}
+ 90\EE[(v\cdot w)^2 S^2]&=m(m+2)+4(m+2)|\Pi_T w|^2,\\
+ 90\EE[(v\cdot w)^2 SZ]&=m+2|\Pi_T w|^2+2m(w\cdot z)^2.
+\end{align*}
+Indeed the spherical moment for three distinct coordinate squares is $2^6/(16\cdot18\cdot20)=1/90$, multiplied by $3$ or $15$ when two or all three coordinates agree. Odd terms vanish.
+
+Put $a=(m+2)(1-1/R)/3$. Since $m\ge1$, the second right side is at most $3m$. Some contact therefore satisfies
+\[
+             (v\cdot w)^2 S(S-aZ)\ge\frac{m(m+2)}{90R}.
+\]
+It has $|v\cdot w|\gg R^{-1/2}$ and $|v_\perp|\gg R^{-1/2}$, by boundedness of all factors and $|v_\perp|^2\ge S$. Its entire projected line stays at distance at least
+\[
+        \rd(x)\sqrt{S/(S+Z)}\ge R\sqrt{a/(1+a)}
+                                     \ge b(R-1)
+\]
+from the transverse origin. This choice approaches the limiting cone while the losses remain polynomial in $R$.
+
+Write $u_j=u_{x+jv}$ and $\delta_j=u_{j+1}-u_j$. The line avoids all unmatched sites of $X$ for large $R$. We have $u_j\to0$ at both ends and $2v\cdot\delta_j\ge-|\delta_j|^2$ by separation. Summing from zero to one end or from the other end to zero gives
+\[
+              2|v\cdot u_x|\le\sum_{j\in\Z}|\delta_j|^2 .
+\]
+Each unit interval in the projection along $v_\perp/|v_\perp|$ has $O(\sqrt R)$ line sites. Take $B$ with $B\beta>\gamma_d$. The line sites of transverse radius at most $R^B$ therefore contribute $O(R^{B+1/2} U(b(R-1))^2)$ to $\sum_j|u_j|^2$. The remaining sum is $O(\exp(-c' R^{B\beta}))$ by the initial decay and the same count in successive balls.
+\newpage
+Using $\sum|\delta_j|^2\le4\sum|u_j|^2$ and the projection on $w$, we conclude that, for
+\[
+                       F(R)=\max\{U(R),\exp(-R^{\gamma_d})\},
+\]
+one has
+\begin{equation}\label{recur}
+                    F(R)\le C R^{B+1} F(b(R-1))^2 .
+\end{equation}
+The added term on the left is itself bounded by the square on the right because $2b^{\gamma_d}=1$.
+
+Take $R_0$ large and $R_j=R_{j-1}/b+1$, so $R_j\asymp R_0 b^{-j}$ with constants independent of large $R_0$. Iteration yields
+\[
+ \frac{-\log F(R_j)}{2^j}\ge
+     -\log F(R_0)-\sum_{i\ge1}2^{-i}\log(CR_i^{B+1}).
+\]
+The sum is $O(1+\log R_0)$ and the first term grows at least as a positive power. Choose $R_0$ making the difference positive. Since $2^j=b^{-j\gamma_d}$, monotonicity between the successive radii gives the result.
+\end{proof}
+
+\subsection*{Decay needed for the interaction}
+
+The remaining proof only needs \eqref{map} with \emph{some} exponent greater than one. In particular it works without the covering or summable mismatch hypotheses if we start with such a match. The estimates even allow $k=15$ with this direct assumption of a common reference on the two ends. We do not obtain that assumption from summable mismatch in codimension one.
+
+In what follows write $a_0=\pi\sqrt6$, $r'=|z|$. For $r'$ large we use
+\begin{equation}\label{kernel}
+  K(z)\asymp\sin^2(\pi |z|^2/2)(r')^{-15/2}\ed^{-a_0 r'},\qquad
+       |\nabla K(z)|\ll (r')^{-13/2}\ed^{-a_0 r'}.
+\end{equation}
+The first bound is \cite[Section 4]{hard}. For the derivative, write $K(z)$ as the squared sine times the Laplace integral there. That integral is comparable to $(r')^{-15/2}\ed^{-a_0 r'}$. The radial derivative inserts a factor $-\pi r' t$ and is bounded by the same order, by the substitution $t=\sqrt6 u/r'$ and Gaussian estimate in that section with one more power of $u$. The derivative of the sine factor costs $O(r')$. On bounded sets $K$ is Lipschitz including at distance two.
+
+\newpage
+\section{Truncating positions without truncating weights}
+
+The interaction in \eqref{gain} is absolutely summable even at unit weights. Unmatched sites cost finitely many uniformly bounded rows, using symmetry to interchange endpoints on the quotient. On matched points use $K(x-y)=0$ for $x,y\in X$, the Lipschitz estimate with exponential decay, and $\sum_{x\ \mathrm{matched}\bmod\ga}|u_x|<\infty$. More generally, moving a set of bounded weights on sites of uniform local count by bounded distances changes the interaction by at most a constant times the sum of the displacement lengths on the quotient. The constant may depend on the indicated bounds. Indeed for any pair the change is at most the sum of its displacement lengths times $C\ed^{-c|p-q|}$, and all such exponential rows are bounded.
+
+\begin{lemma}
+The supremum defining $\G_\lambda$ is attained. One can choose maximizing weights $b$ with
+\begin{equation}\label{weights}
+                        \lambda (b_p-1)\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+When $\lambda\le0$, clipping weights at one never decreases the gain. On the compact product $[0,1]^{P/\ga}$ the interaction is continuous by absolute summability and the negative square cost is upper semicontinuous, allowing value $-\infty$. Unit weights have finite gain. When $\lambda>0$, write $b=\ones+h$. The image-summed matrix $K_P$ has norm $\le45/256$ on $\ell^2(P/\ga)$ by \cite[Section 3]{hard}, and $K_P\ones$ is summable. Completing the square gives
+\[
+        h=\lambda (I-\lambda K_P)^{-1}K_P\ones\ \ge0
+\]
+by the positive inverse series. This proves the assertion.
+\end{proof}
+
+Fix maximizing $b$. For large $R$ take
+\begin{align*}
+ D_R&=D_0\cup\{x\in X\setminus D_0:\rd(x)\le R/5\},\\
+ A_R&=A_0\cup\{x+u_x:x\in D_R\setminus D_0\},\qquad Y_R=X\setminus D_R.
+\end{align*}
+In this notation $D_0,A_0$ denote the original unmatched sets. The parameter $R$ in $D_R,A_R$ will always be large. Keep the weights on $A_R$ and replace the outside matched positions by the original reference sites, carrying along the weights. This may lose separation by $O(\exp(-cR^{\gamma_d}))$ and changes \eqref{gain} by at most that order for a possibly smaller $c$. Here and below a different exponent greater than one can be used if stipulated in the initial match. No collision occurs. A site may be both deleted and reinserted in $D_R,A_R$.
+
+\newpage
+Optimize the old weights on $Y_R$, with the added weights still fixed. Write
+\[
+     L(x)=\sum_{p\in A_R} b_p K(x-p),\qquad H(t)=(1+\lambda t)_+^2-1 .
+\]
+The optimum old weight is $(1+\lambda L(x))_+$. The single-copy gain is
+\begin{align}
+ G_R={}&-\cnt{D_R}+\sum_{p\in A_R/\ga}(2b_p-b_p^2)
+      +\lambda\sum_{p\in A_R/\ga}\sum_{q\in A_R} b_p b_q K(p-q)\notag\\
+    &+\sum_{x\in Y_R/\ga}H(L(x))
+         \ \ge\ \G_\lambda(P)-O(\exp(-cR^{\gamma_d})).           \label{single}
+\end{align}
+This calculation remains valid at the slightly relaxed separation because it uses only $K(X-X)=0$. There is no estimate on the rate at which the weights approach one in \eqref{single}. Resetting them to one outside the truncation could give a much larger error.
+
+\section{Interaction at the accuracy of one exponential}\label{inter}
+
+Suppose there are infinitely many nonzero displacements modulo $\ga$. The finite case of Theorem~\ref{strict} follows already from \cite[Theorem 1 and Section 3]{hard}, by canceling common positions and optimizing the remaining old weights. In the infinite case choose one fixed site $p=x_0+u_{x_0}$ with
+\[
+                 0<|u_{x_0}|<1,\qquad b_p>0 .
+\]
+This is possible since $b-1\in\ell^2(P/\ga)$ and the displacements tend to zero. Use $R$ sufficiently large that $p\in A_R$.
+
+Let $e$ be a unit vector perpendicular to $E$. Use two copies of the truncated change, with the second shifted by $\ell=Re+O(1)$ in the period lattice $\Lambda$ of $X$. The two copies have disjoint transverse cores for large $R$. Denote translation by a subscript $\ell$, so $L_\ell(x)=L(x-\ell)$. Set $Z=X\setminus(D_R\cup(D_R+\ell))$. Keep both copies of the added weights and optimize the old weights on $Z$. Use a pairing for $\ga$-periodic signed point measures supported on finitely many orbits,
+\[
+   \pair{\sigma}{\tau}
+      =\sum_{x\bmod\ga}\sum_{y}
+              \sigma(\{x\})\tau(\{y\})K(x-y-\ell).
+\]
+Write $B_R=\sum_{p\in A_R}b_p\delta_p$, $M_R=\sum_{x\in D_R}\delta_x$, and $\nu_R=B_R-M_R$. By expansion the double gain $G_R^{(2)}$ satisfies
+\begin{align}
+ G_R^{(2)}-2G_R
+ ={}&2\lambda\pair{\nu_R}{\nu_R}
+   -\lambda^2\sum_{x\in D_R/\ga}(L(x+\ell)^2+L(x-\ell)^2)\notag\\
+   &+\sum_{x\in Z/\ga}\big[H(L(x)+L_\ell(x))-H(L(x))-H(L_\ell(x))\big].
+                                                       \label{two}
+\end{align}
+
+Here $\pair{M_R}{M_R}=0$. The two mixed terms in the pairing are the linear parts of the cost of the missing old sites. Indeed $L(x\pm\ell)=O(R^C\exp(-3a_0R/5))$ on $D_R$ by \eqref{kernel}, since the distance to the opposite additions is at least $3R/5-O(1)$ and local counts are uniformly bounded. Thus $H$ is on its quadratic branch there. The square sum in \eqref{two} is $O(R^C\exp(-6a_0R/5))$ since $\cnt{D_R}=O(R^d)$. Different polynomial exponents are denoted by $C$.
+
+\newpage
+\subsection*{Middle term}
+
+Each bracket on the last line of \eqref{two} is nonnegative by convexity. In the middle third
+\[
+             Z^*=\{x\in X:R/3\le (x-p)\cdot e\le 2R/3\}
+\]
+all old sites remain and both fields tend uniformly to zero by the distance to either core and the exponential tails. Hence each bracket there equals $2\lambda^2 L(x)L_\ell(x)$.
+
+The recurrence and tube calculation in \cite[Section 5]{hard} uses just the one site $p$ and its translates. We give the details to verify independence of $R$ in the constants. The phase $\theta=|x_0-p|^2/2\bmod1$ is nonzero. Put
+\[
+          \chi(h)=(x_0-p)\cdot h\bmod1\qquad (h\in\Lambda)
+\]
+and take $4\eps<\|\theta\|_{\R/\Z}$. The returns $\|\chi(h)\|_{\R/\Z}<\eps$ are relatively dense in $\R^{16}$ for $h\in\Lambda$, and in $E$ for $h\in\ga$, by compactness of the respective character closures. Take $\ell=Re+O(1)$ among the former returns.
+
+In the product sum over $Z^*/\ga$ keep only the orbits of $p$ and $p+\ell$ in the two fields. Unfolding the first orbit gives
+\[
+  \sum_{x\in Z^*/\ga} L(x)L_\ell(x)
+     \ \ge\ b_p^2\sum_{x\in Z^*}\sum_{\gamma\in\ga}K(x-p)K(x-p-\ell-\gamma).
+\]
+Use returns $h$ with $x=x_0+h\in Z^*$ at distance $\le\sqrt R$ from the line $p+\R e$, and returns $\gamma$ with $|\gamma|\le\sqrt R$. There are $\gg R^{17/2}$ and $\gg R^{k/2}$ choices respectively by relative denseness. Both phases $\theta+\chi(h)$ and $\theta+\chi(h)-\chi(\ell)-\chi(\gamma)$ stay away from zero, using even period norms. The distances sum to $R+O(1)$ and are comparable to $R$. By \eqref{kernel},
+\begin{equation}\label{lower}
+            \sum_{x\in Z^*/\ga}L(x)L_\ell(x)
+                     \gg R^{(k-13)/2}\ed^{-a_0R}.
+\end{equation}
+
+\newpage
+\subsection*{Cancellation at the ends}
+
+The signed pairing in \eqref{two} is the delicate term. Bounding its components individually by their absolute interactions would lose the exponential scale. Split
+\[
+   \nu_R=\sigma_R+\omega_R,\qquad
+   \omega_R=\sum_{x\in D_R\setminus D_0}(b_{x+u_x}-1)\delta_x .
+\]
+Then $\lambda\omega_R\ge0$ by \eqref{weights}. The pairing of $\omega_R$ with itself vanishes, and in either order its pairing with $\sigma_R$ reduces to its pairing with $B_R$ since $\omega_R$ is supported on $X$. Consequently
+\begin{equation}\label{sign}
+            \lambda\pair{\nu_R}{\nu_R}
+                           \ge\lambda\pair{\sigma_R}{\sigma_R}.
+\end{equation}
+This step avoids any decay condition on the weight errors beyond their common bound and sign.
+
+The measure $\sigma_R$ consists of the unmatched core terms and weighted differences $b_{x+u_x}(\delta_{x+u_x}-\delta_x)$ for matched labels in $D_R$. Index these groups of terms by their base points $x$ (with multiplicity if needed). For the unmatched terms the base point is the actual location. Put $h_x=|u_x|$ for the differences and $h_x=1$ for unmatched terms. Then
+\begin{equation}\label{sumtail}
+         \sum_{x\bmod\ga} \ed^{a_0\rd(x)}h_x^{1/4}=O(1)
+\end{equation}
+uniformly in $R$ by \eqref{map}.
+
+For two such groups separated after the shift by $s=|x-y-\ell|\ge 3R/5-O(1)$, the absolute contribution is
+\begin{align}
+  &\ll s^{-15/2}\ed^{-a_0s}\min(1,s h_x,s h_y)
+     \ \le\ s^{-7}\ed^{-a_0s} (h_xh_y)^{1/4}.                \label{power}
+\end{align}
+Indeed use the absolute bound in \eqref{kernel} and, independently, the derivative bound on each available difference, using only boundedness for the other. The increments are uniformly bounded, so the exponential changes by only a constant factor. The minimum is at most the weighted geometric mean with weights $1/2,1/4,1/4$.
+
+Take representatives with bounded parallel components, and write $y=y_0+\gamma$ with $\gamma\in\ga$. We have
+\[
+ |x-y_0-\ell-\gamma|
+      \ge \sqrt{R^2+|\gamma|^2}-\rd(x)-\rd(y_0)-O(1).
+\]
+Using $\sum_{\gamma\in\ga}\exp[-a_0(\sqrt{R^2+|\gamma|^2}-R)]\ll R^{k/2}$ by the Gaussian and exponential comparison in \cite{hard}, equations \eqref{sumtail} and \eqref{power} give
+\begin{equation}\label{end}
+      |\pair{\sigma_R}{\sigma_R}|\ll R^{k/2-7}\ed^{-a_0R}.
+\end{equation}
+
+\newpage
+\section{The periodic improvement}
+
+\begin{proof}[Proof of Theorem~\ref{strict}]
+In the infinite case combine \eqref{single}, \eqref{two}, \eqref{lower}, \eqref{sign} and \eqref{end}. At fixed $\lambda\ne0$, for all sufficiently large $R$ we obtain
+\[
+           G_R^{(2)}\ \ge\ 2\G_\lambda(P)+c_1 R^{(k-13)/2}\ed^{-a_0R},
+                              \qquad c_1>0 .
+\]
+The end bound \eqref{end} is smaller by a factor $O(R^{-1/2})$. The single-copy truncation error and the squared fields at deleted sites are exponentially smaller. We must keep this precision when restoring periodicity and exact separation.
+
+Complete a basis of $\ga$ by $d$ elements of $\Lambda$ to a real basis. Multiply the last $d$ vectors by $\lceil R^2\rceil$ and take the generated period lattice. Its cell volume $V_R$ is $O(R^{2d})$, and copies of the double core have mutual transverse distances at least $c_2 R^2$ for some fixed $c_2>0$. Repeat this double change, using both copies of the added weights and optimizing the old weights after repetition. The excess in \eqref{bulk} before restoring separation is
+\begin{equation}\label{pererr}
+                       G_R^{(2)}+O(\exp(-c_3 R^2)).
+\end{equation}
+For details, use the expression \eqref{single} for the combined change, once on the quotient by $\ga$ and once with the new periods. At any added site interactions with additional copies are exponentially small in $R^2$ by the distance and a uniform local count. In the old sum restrict to a transverse ball about the first core of radius $c_4R^2$ with $c_4$ sufficiently small that such balls about different double copies are disjoint. The old patterns coincide there. The added fields differ by $O(\exp(-c_5 R^2))$ and $H$ is Lipschitz on the common bounded range. Outside these balls $|H(L)|\ll L$ for the relevant fields. Summing first from each added site bounds both omitted sums by exponentially small tails times the polynomial count of additions. This proves \eqref{pererr} with a possibly smaller exponent constant.
+
+Finally dilate all positions and periods by $1+C\exp(-cR^{\gamma_d})$ with suitable constants, keeping the weights fixed. This restores separation. It changes the tested excess by at most $O(V_R\exp(-cR^{\gamma_d}))$, by bounded weights and the Lipschitz estimate with exponential decay, summing an additional distance factor per pair. This error too is negligible compared with the positive term. Thus $\G_\lambda(P)\ge0$ gives a strict periodic improvement.
+\end{proof}
+
+\subsection*{Scope}
+
+This rules out equality on every nontrivial localized change in the stated class at a nonzero valid coefficient. In particular a competing critical packing having zero relative weighted gain cannot have finite total mismatch in this setting. The result allows neither a conclusion that such a competitor must have positive density of mismatches, nor a sign conclusion at zero coefficient.
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{ext} Defects of finite total mismatch, \path{localize/signed/relative/finite/exterior.pdf}.
+\bibitem{rel} Relative volume and defect measures, \path{localize/signed/relative/relative.pdf}.
+\bibitem{hard} Two distant changes and the critical coefficient, \path{../hard.pdf}.
+\bibitem{mod} Banded modular bounds, \path{followup/solo16/modular.pdf}.
+\bibitem{shear} A universal triangle law, \path{uniqueness/lines/shear/shear.pdf}.
+\bibitem{card} Signed partition of unity, \path{defect/cardinal/cardinal.pdf}.
+\end{thebibliography}
+\end{document}

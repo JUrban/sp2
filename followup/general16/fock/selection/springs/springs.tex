@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Two lengths in a densest sphere packing},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad OPTIMAL CONFIGURATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}TWO LENGTHS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\mis}{D}
+\newcommand{\trn}{\mathcal D}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\NF}{\mathcal N}
+\newcommand{\Models}{\mathcal R}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\VK}{\mathcal V}
+\newcommand{\qp}{Q^{\circ}}
+\newcommand{\cut}{\chi}
+\newcommand{\sphi}{\varphi}
+\newcommand{\prc}{\mathfrak c}
+\newcommand{\vis}{\mathcal K}
+\newcommand{\xf}{\mathrm{far}}
+\newcommand{\xn}{\mathrm{near}}
+\newcommand{\buf}{\mathrm{buf}}
+
+\newcommand{\Reg}{\mathcal G}
+\newcommand{\spc}{\Omega'}
+\newcommand{\Ent}{\mathcal I}
+\newcommand{\Rad}{\mathcal M}
+\newcommand{\Bal}{\mathsf B}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\dd}{\,d}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\angl}{\operatorname{angle}}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\occ}{\mathfrak d}
+\newcommand{\sig}{\sigma}
+\newcommand{\radm}{m}
+\newcommand{\av}{\mathsf a}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\vel}{v}
+\newcommand{\edge}{e}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ch}{\mathsf h}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Two lengths in a densest sphere packing}\\[5pt]
+{\large\color{ink}Convex reconstruction and rigidity on actual contacts}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+In every dimension and for any one prescribed $R\ge3$, one
+can select a densest packing of unit balls in which the distance
+rows at $2$ and $R$ have full rank on every finite set of
+movable centers. Every finite patch is the unique solution
+of a convex quadratic problem with upper length bounds.
+In dimension sixteen one can take just the two even squared
+lengths four and ten. With a sequence of additional lengths
+decreasing to two we can make each component of the actual
+contact graph with an edge infinite and infinitesimally
+jammed against all finitely supported motions. A version
+using periodic approximations carries a bounded nonzero
+global equilibrium stress on contacts. Isolated sites are
+allowed in the contact conclusions. The results constrain
+a possible improvement over Barnes--Wall without yielding
+a new upper bound on the density.
+\end{abstract}
+
+\section{Statements}\label{statements}
+
+Write $\rho_d$ for the supremal upper number density
+of sets $P\subset\R^d$ of minimum distance two, $d\ge1$.
+We say $P$ has uniform optimal density if
+\begin{equation}\label{uniform}
+        \#(P\cap C)=\rho_d |C|+O_d(l^{d-1})
+\end{equation}
+in every cube $C$ of side $l\ge1$. A packing is completely
+saturated if no finite replacement increases its count.
+See \cite{fkk,kup} for saturation and notions of denseness
+and \cite{css} for stresses in periodic jamming. Our
+earlier selection argument \cite{selection} retained
+forests of contacts in a limit, with a separate rank
+argument requiring walls. Here we retain the rank in the
+infinite packing using a second length. All the selection
+and rigidity arguments used here are given below.
+
+For a finite set $S\subset P$ keep $P\setminus S$ fixed.
+For a pair $e=\{p,q\}$ meeting $S$, define its row
+on velocities supported in $S$ by
+\[
+             D_e v=(p-q)\cdot(v_p-v_q).
+\]
+Write $r_e=|p-q|$. We count unordered pairs. A contact
+has $r_e=2$. In all optimization problems concerning a
+finite patch only the pairs meeting $S$ are included.
+
+\begin{theorem}\label{two}
+For every $d$ and every $R\ge3$ there exists a completely
+saturated packing with uniform optimal density such that
+for every finite $S\subset P$ the following hold.
+\begin{enumerate}
+\item The rows at $r_e\in\{2,R\}$ have rank $d|S|$.
+\item With unknown positions $y_p$ for $p\in S$, set
+$y_q=q$ outside $S$. The actual positions are the unique
+minimizer of
+\begin{equation}\label{convex}
+ \begin{split}
+ \text{minimize}\quad &\sum_{r_e<R}|y_p-y_q|^2\\
+ \text{subject to}\quad
+        & |y_p-y_q|\le r_e\qquad (r_e=2\ \text{or}\ R).
+ \end{split}
+\end{equation}
+The edge lists are fixed from the original packing. No
+lower distance constraints are used. Uniqueness holds
+even with extra Euclidean coordinates, the fixed exterior
+lying in the original space.
+\item There are symmetric conductances $c_e$, allowed to
+depend on $S$, with
+\begin{equation}\label{cond}
+  \sum_{q\ne p,\ |p-q|\le R} c_{\{p,q\}}(p-q)=0
+                   \quad(p\in S),\qquad
+  c_e\in
+  \begin{cases}
+     [1,\infty),&r_e=2,\\
+     \{1\},&2<r_e<R,\\
+     [0,1],&r_e=R .
+  \end{cases}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For example, if any packing beats Barnes--Wall in dimension
+sixteen, one with that property has the rank and reconstruction
+conclusions with $R=\sqrt{10}$. No condition is imposed on
+the arithmetic of distances different from $2$ and $R$.
+
+\begin{theorem}\label{jam}
+For any $d$, $R\ge3$ and integer $j_0\ge1$, there exists
+a completely saturated packing satisfying \eqref{uniform}
+and the following properties.
+\begin{enumerate}
+\item Every finitely supported velocity with
+$D_e v\ge0$ on contacts vanishes at every site incident to
+a contact. Every component of the contact graph containing
+an edge is infinite.
+\item The full rank assertion of Theorem~\ref{two} holds
+using the set of squared lengths
+\begin{equation}\label{levels}
+         \{4,R^2\}\ \cup\
+              \{4+16^{-j}:j\ge j_0\}.
+\end{equation}
+There is again unique convex reconstruction with a finite
+list of upper constraints and a positive weighted sum
+of the terms in \eqref{convex}.
+\end{enumerate}
+If $R>3$, one can instead select a packing with uniform
+optimal density, both numbered conclusions, and a
+\emph{single} bounded equilibrium stress $0\le w_e\le1$
+on actual contacts, with $w_e=1$ on at least one edge:
+\begin{equation}\label{global}
+                  \sum_{q:\,|p-q|=2} w_{\{p,q\}}(p-q)=0
+                                   \qquad(p\in P).
+\end{equation}
+For this last selection we do not assert complete saturation.
+\end{theorem}
+
+In the first selection of Theorem~\ref{jam} the assertion
+on contacts is conditional at each site. In the last
+selection at least one infinite component is guaranteed.
+We do not claim a positive density of sites in such components
+or a global stress positive on all their edges.
+
+\section{Two secondary scores}\label{scores}
+
+For $s\ge4$ use the continuous functions
+\begin{align}
+  f(s)&=\min(s-R^2,0),\notag\\
+  F(s)&=f(s)+\sum_{j\ge j_0}8^j\min(s-4-16^{-j},0).          \label{scoresf}
+\end{align}
+All terms vanish above $R^2$. The series converges uniformly
+since each added term is bounded in absolute value by
+$2^{-j}$. Both functions are nondecreasing. Away from
+$s=4$ the second is locally Lipschitz. At the endpoint
+it satisfies
+\begin{equation}\label{cusp}
+                F(4+h)-F(4)\ge c h^{1/4}
+                       \qquad (h>0\ \text{sufficiently small}).
+\end{equation}
+Indeed, for the least $j\ge j_0$ with $16^{-j}\le h$
+one gains at least $2^{-j}$.
+
+For either choice $G=f,F$, take as secondary score the
+sum of $G(r_e^2)$ over all unordered pairs. Under a finite
+change take differences only, canceling the unchanged
+terms. Each site has at most $O_{d,R}(1)$ possible
+contributions by separation.
+
+\begin{lemma}\label{lex}
+For either score there is a completely saturated packing
+of uniform optimal density for which no finite change
+preserving count and separation increases the secondary score.
+\end{lemma}
+\begin{proof}
+Use stationary probability laws on separated sets, i.e.,
+laws invariant under all translations. Local convergence
+on bounded sets with matching sites up to arbitrarily small
+errors and a boundary margin makes the space compact,
+including the empty set. This follows by diagonal selection
+over increasing balls and the uniform count bound. Both
+mean population and mean secondary score per unit volume
+are continuous on stationary laws. For the latter, use
+a continuous compactly supported weight of integral one
+on the first vertex, sum over all second vertices different
+from it, and divide by two. Separation gives continuity and
+boundedness. The expectation is independent of the weight
+by stationarity.
+
+The largest intensity is $\rho_d$. Indeed the number of
+centers in any cube of side $l$ is at most
+$\rho_d(l+2)^d$, by periodic repetition with a guard.
+This proves one direction by taking expectations.
+Conversely there are arbitrarily large cubes of densities
+approaching $\rho_d$, by subdividing large balls and allowing
+a negligible boundary layer. Periodic copies with guards
+and a uniform random translate give the reverse inequality.
+Maximize intensity first and then maximize the mean
+secondary score on this compact maximizing set.
+
+In almost every sample no finite change improves the two
+objectives in this order. Here are details regarding exact
+tangencies. If such a change exists on a set of positive
+probability it can be selected on an event of positive
+probability inside a fixed ball, with fixed old and new
+counts and a fixed positive score gain in the tied case.
+To see measurability, exhaust by rational radii with an
+empty rational margin on both sides of the cutting sphere,
+before and after the edit. Allow complete replacement of
+the inside. For specified counts, margin and weak lower
+bound on the gain, feasibility and gain are closed conditions
+on the sample and an ordered tuple of new positions in the
+smaller ball. These spaces are compact. For a measurable
+choice take nested finite closed coverings of the tuple
+space with diameters tending to zero, at each step choosing
+the first piece still meeting the fiber and the preceding
+choices. Each nonemptiness test is a compact projection.
+A countable union of the tests includes all strict
+improvements.
+
+Perform the selected edits at translates of the ball
+centered on a grid with independent uniform offset and
+spacing much larger than the ball diameter plus $2R$.
+The new law is stationary. Edits do not interact, so
+the change of intensity and mean score is that of one
+ball in expectation divided by the grid cell volume.
+This follows also by averaging over large cubes, ignoring
+the grid cells meeting a boundary strip. It contradicts
+the maximizing choice.
+
+Finally complete saturation implies \eqref{uniform}.
+For a lower bound clear a cube and install a sample of
+an optimal stationary law in the concentric cube of side
+$l-4$ for $l>4$. Its count can be at least
+$\rho_d(l-4)^d$ and there is no conflict with the exterior.
+Use the earlier repetition bound for the upper estimate.
+\end{proof}
+
+
+\section{Rank and reconstruction}\label{rigid}
+
+We isolate two properties of a selected packing.
+\begin{enumerate}
+\item[(i)] The graph of pairs of length strictly less than
+$R$ has no finite component.
+\item[(ii)] No straight motion of finitely many sites
+with $D_e v\ge0$ at contacts increases the secondary score
+at any sufficiently small positive time.
+\end{enumerate}
+In (ii) the length squared at time $s$ is
+\begin{equation}\label{move}
+             r_e^2+2sD_e v+s^2|v_p-v_q|^2 .
+\end{equation}
+Thus all such motions are feasible for sufficiently small
+positive times. The condition in (ii) means that for each
+velocity there is a positive time interval on which the
+increase is impossible.
+
+For \Lem{lex} property (ii) is immediate. To see (i),
+suppose a nonempty finite set is separated from its
+complement by distances at least three. Choose a unit
+vector $u$ and a site $p$ of the set maximizing $p\cdot u$.
+Translate the whole set by $-u$ and add $p+u$. The distance
+to every translated site is at least two by projection on
+$u$. Every new position is at least two from every unchanged
+site by the original margin. This contradicts complete
+saturation.
+
+\paragraph{The cusp.}
+For $G=F$ consider any finitely supported velocity with
+$D_e v\ge0$ on contacts. If a contact has $v_p\ne v_q$,
+then by \eqref{move} and \eqref{cusp} its contribution
+increases by at least $c_v s^{1/2}$ at small positive times.
+The other contacts do not decrease, and the loss on all
+noncontacts is $O_v(s)$ by local Lipschitz continuity on
+a finite list of relevant pairs. This contradicts (ii).
+Consequently $v$ is constant on every contact component.
+If a finite component has an edge, give its sites the
+velocities $v_p=p$ and the other sites zero. This opens a
+contact and is impossible. The velocity is therefore zero
+on all contact components containing an edge.
+This proves part 1 of Theorem~\ref{jam} under (ii).
+
+\paragraph{Full rank.}
+Use the thresholds in $\mathcal B=\{R^2\}$ for $G=f$ and
+$\mathcal B=\{R^2\}\cup\{4+16^{-j}:j\ge j_0\}$ for $G=F$.
+Suppose $D_e v=0$ at $r_e^2\in\{4\}\cup\mathcal B$.
+Both signs of a sufficiently small motion are feasible.
+In the cusp case the contact endpoints are fixed as above.
+All other affected pairs stay in the same open linear piece
+of $G$ or, if starting at a threshold, move to its right
+or remain there. This uses only finitely many pairs
+outside the contacts. Thus on a short interval about time
+zero the changed score is a quadratic. Its quadratic
+coefficient is at least
+\[
+                    \sum_{r_e<R}|v_p-v_q|^2 .
+\]
+For $G=f$ this includes contacts, since $f$ is linear
+from $4$ to $R^2$. For $G=F$ contact terms are constant.
+If $v$ is nonzero this coefficient is positive by (i) and
+finite support. One of the two signs now gives a strict
+increase, contrary to (ii). Hence the indicated rows have
+full column rank.
+
+\paragraph{The first-order cone.}
+Fix $S$. For $G=F$ keep only the terms through a sufficiently
+large index $m$ so that every omitted threshold is strictly
+below the squared lengths of all noncontacts meeting $S$.
+Only the lengths near two require consideration. For
+$G=f$ keep the one term. Write the resulting finite sum as
+\[
+          G_m(z)=\sum_{b\in\mathcal B_m}a_b\min(z-b,0).
+\]
+In the cusp case the omitted terms stay constant for
+every small motion from (ii), since the velocities vanish
+on contact components. Thus in either case the directional
+derivative of this finite score is nonpositive on the
+cone of (ii).
+
+For all pairs meeting $S$ of length at most $R$ set
+\[
+     h_e=\sum_{b>r_e^2}a_b,\qquad
+     j_e=\sum_{b=r_e^2}a_b .
+\]
+With the sums over $\mathcal B_m$, we have $h_e\ge1$
+at $r_e<R$, and $h_e=0$ at $r_e=R$.
+Dividing the derivative by two gives
+\begin{equation}\label{directional}
+      \min_{0\le z_e\le j_e}
+             \sum_e(h_e+z_e)D_e v\le0
+             \qquad(D_e v\ge0\text{ on contacts}).
+\end{equation}
+The compact convex set of rows on the left must intersect
+the cone generated by $-D_e$ at contacts. Otherwise strict
+separation from that closed polyhedral cone gives a
+velocity with nonnegative contact derivatives and the
+minimum strictly positive. Consequently there are
+$\lambda_e\ge0$, vanishing except at contacts, such that
+\begin{equation}\label{equil}
+       c_e=h_e+z_e+\lambda_e,\qquad
+                       \sum_e c_e D_e=0
+\end{equation}
+on the variables of $S$. This gives \eqref{cond} for $G=f$.
+
+\paragraph{Convex reconstruction.}
+Minimize $\sum h_e|y_p-y_q|^2$ with the exterior fixed,
+subject to the upper length bounds at contacts and
+thresholds of $\mathcal B_m$. On such an edge
+$|y_p-y_q|^2-r_e^2\le0$. Therefore, with $y_p=p+v_p$,
+\begin{align}
+  \sum h_e\big(|y_p-y_q|^2-r_e^2\big)
+        &\ge\sum c_e\big(|y_p-y_q|^2-r_e^2\big)\notag\\
+        &=\sum c_e|v_p-v_q|^2
+                      \ge\sum_{r_e<R}|v_p-v_q|^2.            \label{strong}
+\end{align}
+The identity uses \eqref{equil} and stays valid in any
+higher ambient dimension by extending the original positions
+with zero coordinates. Property (i) makes the last expression
+strictly positive for every nonzero $v$. All omitted
+thresholds are inactive on the original edge list.
+This proves the reconstruction, and finishes
+Theorem~\ref{two} and the completely saturated selection
+in Theorem~\ref{jam}.
+
+\begin{cor}\label{rank}
+For every finite nonempty $S$ of sites incident to actual
+contacts in the cusp selection, the contact rows alone
+have rank $d|S|$ and support strictly positive balancing
+weights on all contacts meeting $S$. In particular such
+an $S$ has at least $d|S|+1$ incident contacts and each
+nonisolated site has at least $d+1$ contacts.
+\end{cor}
+\begin{proof}
+The polar cone of the cone generated by the contact rows
+is zero by part 1, so the rows positively span the full
+space. Express the negative sum of all rows as a
+nonnegative combination, then add one to all coefficients.
+\end{proof}
+
+
+\section{Retaining a nonzero stress on actual contacts}\label{stress}
+
+Suppose $R>3$ and use the cusp score $F$ of \eqref{scoresf}.
+Choose $L\to\infty$ and $\epsilon\downarrow0$. On a cubic
+torus of variable side $l$ in $[L/2,2L]$, with arbitrary
+population $m$ and minimum distance two, maximize
+\begin{equation}\label{penalty}
+              \frac{m+\epsilon\sum_e F(r_e^2)}{l^d}
+                            -\log^2(l/L) .
+\end{equation}
+Only pairs of length at most $R$ matter. Take $L$ large
+so there is at most one relevant period shift for any
+pair. The maximum exists by compactness, since the number
+of sites is bounded and the score is continuous across the
+cutoff. The score per unit volume is uniformly bounded in
+absolute value. The number density is bounded by $\rho_d$,
+and taking $l=L$ with a sample inside a cube of side
+$L-2$ permits number density tending to $\rho_d$. Thus
+for maximizers
+\[
+           l/L\longrightarrow1,\qquad
+       \frac{m+\epsilon\sum F}{l^d}\longrightarrow\rho_d ,
+\]
+so the side is interior eventually.
+
+At each such maximum there are no exact contacts.
+A uniform dilation by $1+s$ would give an increase of order
+at least $s^{1/4}$ from any contact, with positive
+coefficient for this fixed torus. All other score terms
+are nondecreasing. All smooth losses are $O(s)$ with
+constants allowed to depend on the torus. Thus only
+finitely many breakpoints of $F$ are relevant for first
+variations.
+
+Give each site an arbitrary velocity $v_p$ in addition
+to dilating the torus and sites at rate $a$ per unit
+length. For a relevant edge let $x_e$ be the displacement
+$p-q$ including its period shift, so that
+$r_e^2$ has derivative $2(x_e\cdot(v_p-v_q)+a r_e^2)$.
+Use $h_e,j_e$ as in Section~\ref{rigid}. The directional
+derivative of \eqref{penalty}, multiplied by $l^d$, is
+the minimum over $h_e\le c_e\le h_e+j_e$ of
+\begin{equation}\label{diff}
+  2\epsilon\sum_e c_e\big(x_e\cdot(v_p-v_q)+a r_e^2\big)
+        -a\left[d\Big(m+\epsilon\sum_e F(r_e^2)\Big)
+                         +2l^d\log(l/L)\right] .
+\end{equation}
+It is nonpositive on all $v,a$, hence the compact convex
+set of linear functionals in \eqref{diff} contains zero by
+separation. We obtain a nonnegative equilibrium stress
+$\epsilon c_e$ throughout the periodic packing, and
+\begin{equation}\label{pressure}
+          \frac{2\epsilon}{l^d}\sum_e c_e r_e^2
+                         \longrightarrow d\rho_d>0 .
+\end{equation}
+There are $O_{d,R}(l^d)$ edges and $r_e\le R$. Therefore
+$\max_e\epsilon c_e$ is bounded below. On the other hand
+$\epsilon c_e$ tends to zero uniformly on $r_e\ge2+\eta$
+for any fixed $\eta>0$. Divide the stresses by their
+maximum and translate an endpoint of a maximizing edge
+to zero. After passing to a subsequence take a local limit
+of the periodic packings lifted to $\R^d$, including all
+the normalized edge weights. This can be done by diagonal
+selection since the degrees and weights are bounded.
+All surviving weights are on true contacts, balance passes
+to the limit at every site, and a weight one survives.
+
+We verify that the same limit has the other properties.
+For every fixed cube size, in all sufficiently late
+periodic packings no finite change inside such a cube
+can improve the count. Otherwise repeat this edit in
+every period cell. The corresponding change in the score
+sum per repeat is bounded in terms of just this size, $R$
+and $d$, so the count improvement dominates as
+$\epsilon\to0$. Consequently the lower bound in the proof
+of \Lem{lex} holds on every fixed cube for all sufficiently
+late packings. Allowing an extra unit margin before taking
+limits gives \eqref{uniform} simultaneously for every
+cube of the limiting packing. If some finite component of
+the graph of distances below $R$ remained, the corresponding
+finite set in late samples would be separated by more than
+three from the rest since $R>3$. The insertion argument
+from Section~\ref{rigid} contradicts local optimality in
+count. Thus (i) holds.
+
+To see (ii), suppose a straight motion permitted there
+gives a strict improvement for some sufficiently small
+fixed positive time. At each limiting contact where the
+relative velocity is nonzero, the new distance is strictly
+above two by \eqref{move}. At the other contacts the relative
+position does not change. All remaining relevant distances
+keep strict slack by taking the time small enough. Apply
+the same displacements to the matched finite set in a
+late sample. Separation holds there as well and the gain
+persists by continuity, contradicting \eqref{penalty}
+at fixed $l$ and $m$. Sections~\ref{rigid} and \ref{stress}
+therefore give all the assertions of Theorem~\ref{jam}.
+
+\section{One use of the rank}\label{algebra}
+
+In either theorem choose $R^2$ rational. For a finite
+set of movable sites, let $K$ be the field generated over
+$\Q$ by coordinates of the exterior endpoints of the
+active rows, namely those at the prescribed distances.
+The coordinates of all movable sites are algebraic over
+$K$. Indeed, a square nonsingular submatrix gives a system
+of squared-length equations with nonsingular Jacobian
+and coefficients in $K$. For completeness, if the
+extension generated by the interior coordinates had
+positive transcendence degree, differentiate with respect
+to one element of a transcendence basis over $K$, keeping
+the others fixed. This derivation extends through the
+remaining finite algebraic extension since characteristic
+zero makes each minimal polynomial separable. The
+differentiated equations and nonsingular Jacobian force
+it to vanish on all generators, a contradiction.
+
+For a cube of side $l$, this leaves at most $O_{d,R}(l^{d-1})$
+algebraically independent coordinates. The convex
+reconstruction adds uniqueness for the specified short
+edge data. The arithmetic statement does not force any
+other distance to be rational, and in particular does not
+give the even-distance hypothesis in dimension sixteen.
+The merit of using the second length is that full rank
+can be enforced without periodicity or artificial walls.
+Requiring only actual contacts would leave open the problem
+of isolated sites. Even full rank alone would still require
+a density argument.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{fkk} G. Fejes T\'oth, G. Kuperberg and W. Kuperberg,
+\emph{Highly saturated packings and reduced coverings},
+\arx{math/9511225}.
+\bibitem{kup} G. Kuperberg, \emph{Notions of denseness},
+\arx{math/9908003}.
+\bibitem{css} R. Connelly, J. D. Shen and A. D. Smith,
+\emph{Ball packings with periodic constraints}, \arx{1301.0664}.
+\bibitem{selection} Project draft on selection by contact
+forests, \path{followup/general16/fock/selection/selection.pdf}.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,8 @@
 
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
+**[From a stationary defect to an ordinary periodic test](localize/signed/relative/wall/flux/entropy/README.md)** · [Small powers of displacements](localize/signed/relative/wall/flux/entropy/entropy.pdf) · [Repeating the defect](localize/signed/relative/wall/flux/entropy/section/section.pdf). In every codimension a finite positive moment of the local mismatch suffices. A negative relative volume would imply a periodic improvement. The sign is open.
+
 **[From local fits to one crystal on a box](localize/signed/relative/wall/flux/box/README.md)** · [Sharp threshold exponent](localize/signed/relative/wall/flux/box/sharp/strong.pdf) · [Interfaces](localize/signed/relative/wall/flux/README.md) · [Contact pressure in any optimal hull](forces/layers/README.md). These geometric estimates need no grid hypothesis. Small integrated mismatch gives a quantitative fit to one placement. High density has yet to imply small mismatch.
 
 **[A general transfer from density gaps to finite tests](uniqueness/torus/mixture/tilt/README.md)** · [Eight-page proof](uniqueness/torus/mixture/tilt/thin/thick/thick.pdf). For the two families below, fixed positive tolerances on two finite balls suffice to prove exact sharpness and stability. The proof does not give the radii, tolerances or required moment order. The unrestricted bound remains [0.022327639050894](tapered/README.md).

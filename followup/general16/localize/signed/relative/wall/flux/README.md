@@ -1,5 +1,7 @@
 # A single crystal at each end
 
+**[Repeating defects of higher codimension](entropy/README.md)** now works under a finite transverse moment of any positive order. The proof uses a separate estimate for small powers of displacements.
+
 **[One crystal on a single large box](box/README.md)** uses the fluxes in a different way to remove the logarithm in the deterministic problem too. It gives a quantitative result at the sharp exponent.
 
 [Seven-page proof](flux.pdf) · [LaTeX](flux.tex) · [Plan](plan.md) · [Periodization details](../wall.pdf) · [Sign question](../../README.md)

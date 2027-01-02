@@ -24,3 +24,5 @@ Equality at nonzero mass occurs exactly on multiples of the periodic optima with
 ### What is still missing
 
 The stronger free energy conjecture is the case $\alpha=1-c,\ t=0$. On a packing, $C$ is nonpositive at every off-diagonal distance, whereas $tM$ is positive on some distance bands for any $t>0$. This proof supplies no small explicit value for $t$ and no new upper bound on ordinary sphere packings. The general theorem remains open. See also the [nonlinear reformulation](../level/README.md) and [variational conditions](../free/README.md).
+
+**[A necessary transition if positive cost is needed](critical/README.md)** uses the [varying-orientation bound](turn/README.md). Every bounded number of changed sites on any reference would miss the critical value by a strict margin. At that value some different ground state would have the same mass density as Barnes–Wall.

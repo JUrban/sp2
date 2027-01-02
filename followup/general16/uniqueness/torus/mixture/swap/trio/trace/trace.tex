@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Tracing a spectral component at two marks},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPECTRAL TRACE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\nstar}{n_*}
+\newcommand{\even}{\mathsf E}
+\newcommand{\odd}{\mathsf O}
+\newcommand{\sgn}{\mathsf S}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\Int}{\int}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\wh}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Nm}{\mathsf N}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Op}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\BW}{\rho_{\rm BW}}
+\newcommand{\rhost}{\rho_*}
+\newcommand{\oh}{\tfrac12}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\modu}{\operatorname{mod}}
+\newcommand{\SP}{\operatorname{supp}}
+\newcommand{\HHt}{\mathsf H}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\ang}{\operatorname{ang}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Tracing a spectral component at two marks\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}SPHERE PACKING \quad / \quad THE UNION OF TWO SHELL CONDITIONS}
+
+\medskip
+\noindent
+Two families of distances and frequencies arise in dimension sixteen from the Barnes--Wall packing and from formal point counts defeating the usual bounds through six points. In positive fourth moments on their union, marking a pair of distance exclusive to one family forces the frequencies of both remaining slots to lie in the same family. We prove here the direction left open by the earlier comparison of forced sites. The proof uses an identity between the spectral values at different sites, followed by a positive square that tests an entire sphere of frequencies.
+
+\section{Setup}
+
+Work in $\R^{16}$ with minimum separation $\sqrt3$, Fourier kernel $e(-x\cdot h)$ and $e(t)=\exp(2\pi\ii t)$. Use the stationary moments $\Gamma_j$, $j\le4$, of \cite[Section 1]{swap}. These are the ordinary moments including repeated sites formed from symmetric nonnegative factorial moment measures on separated tuples. The two positivity requirements are
+\[
+           \EE |F|^2\ge0,\qquad
+           \EE\sum_{x,y} f(x,y)|G_{x,y}|^2\ge0 ,
+\]
+where $F$ has degree at most two in the site counts, $f\ge0$ and $G_{x,y}$ is affine linear in the counts with the marks held fixed. One can use bounded Borel tests on bounded sets, and by the growth argument of \cite[Section 2]{swap} also Schwartz tests. The notation $\EE$ indicates evaluation by the moments. There is no assumption of a probability space of configurations. We use simultaneous inversion symmetry, available by averaging in the application to a density bound.
+
+Assume that the pair measure per unit volume $\gamma$ and its transform are supported on the union of the following families, in the respective columns:
+\begin{equation}\label{sources}
+\begin{array}{c|cc}
+     & |x-y|^2 & |h|^2\\\hline
+ \sA &\Z &\Z\\
+ \sB &\tfrac32\Z &\tfrac43\Z .
+\end{array}
+\end{equation}
+A site pair is \emph{of type} $\sA$ or $\sB$ if its squared distance is exclusive to that family. Use the same convention for frequencies. The common squared distances are multiples of three and the common squared frequencies multiples of four.
+
+\begin{theorem}\label{main}
+At almost every pair of marks $x,y$ of type $\sA$ for $\Gamma_2$, the ordinary one-site and two-site conditional counts have integral squared frequencies in each individual slot.
+\end{theorem}
+
+The real restriction at these marks and both restrictions at a pair of type $\sB$ were proved in \cite[Theorems 1 and 4]{swap}. More precisely, every tuple through four points containing a type $\sA$ pair has all squared distances integral. The analogous statement holds for type $\sB$. The same disintegration argument gives spectral support in the union for each individual frequency, with
+\begin{equation}\label{slots}
+             (e(3|h|^2)-1)\wh D=0
+\end{equation}
+for the partial transform in any one free slot, including with two or three sites marked. In all statements about shells, the simple multiplier identities exclude derivatives normal to a nonzero sphere. Restrictions to any of the stated sets of shells can be made with smooth masks. At zero we use the constant value of a mask near zero.
+
+\section{Moving the center of the test}
+
+For each $r\in(4/3)\Z_{>0}\setminus\Z$ choose a real radial Schwartz function $g$ with $\wh g$ compactly supported, equal to one on a neighborhood of the sphere $|h|^2=r$ and zero on neighborhoods of all other spectral shells of \eqref{sources}. Use
+\[
+                   L_g(x)=\sum_w g(w-x).
+\]
+In this section take three marks which contain some pair of type $\sA$.
+
+\begin{lemma}\label{center}
+For almost every such triple, the conditional first moment of $L_g$ at any one of the three sites is the same as at either of the others.
+\end{lemma}
+\begin{proof}
+Translate one of the marks to zero and call another one $v$. Let $D$ be the conditional count measure in the remaining slot $w$ given the three marks. It is nonnegative and tempered \cite[Section 2]{swap}. Its support has $|w|^2,|w-v|^2\in\Z$, so $2w\cdot v\in\Z$ as well.
+
+Consider
+\[
+                  V(\dd w)=D(\dd w)-D(\dd(w-8v)).
+\]
+By the shift comparison \cite[Lemma 2]{swap}, $V$ has squared frequencies in $(4/3)\Z$ with the corresponding multiplier identity. It is supported at integral squared lengths. We claim its coefficients on squared lengths $0,1,2$ vanish. For $D$ itself there is one atom at zero and the next two lengths are forbidden. For the other measure we need this assertion centered at $-8v$.
+
+Indeed with only the first two marks $0,v$, the site $-8v$ is forced with conditional weight one by \cite[Theorem 1]{swap}. The moment identity there for a forced atom shows, after disintegration over the third mark, that $D(\{-8v\})=1$. At two marks the ball of radius $\sqrt3$ about that atom contains no other mass of the one-site count, by the same forced-atom identity and separation. This exclusion transfers to $D$ at three marks by absolute continuity of each triple marginal on bounded sets, as in \cite[Section 2]{swap}. This proves the claim.
+
+Take any bounded weight on a bounded set of the marked triples of the indicated kind and integrate $V$ there against $\Gamma_3$. The resulting measure is translation bounded. This follows by translation boundedness of $\Gamma_4$ on products of cells with independent shifts, since the mark-dependent translations used here stay bounded. Its radial part is zero by the weight-eight argument for the common component in \cite[Section 5]{trio}. We recall the short computation. Pair the averaged measure with $e(z|w|^2)$, $\Im z>0$. This gives a form of weight eight for $\Gamma_0(3)$ by integrality in the physical variable and the period three after inversion, since the transformed Gaussian in this convention uses $|h|^2/4$. The shifts by one and the conjugate by inversion of shifts by three generate this group up to sign. Translation boundedness gives the bound $O(1+(\Im z)^{-8})$, enough at every cusp. The form vanishes to order at least three, greater than $8[\mathrm{SL}_2(\Z):\Gamma_0(3)]/12=8/3$, so it is zero. Its coefficients are all the radial masses. In particular the averaged measure pairs to zero with $g$. Using arbitrary such weights on the marks gives
+\[
+               \int g(w)\dd D(w)=\int g(w+8v)\dd D(w)
+\]
+almost everywhere.
+
+It remains to replace $-8v$ by $v$. The partial transform of $D$ is invariant under translation by $2v$. On the shell in question $3|h|^2$ is not divisible by three. The integers
+\[
+       3|h+2jv|^2=3|h|^2+12j h\cdot v+12j^2|v|^2
+\]
+on the support belong to $3\Z\cup4\Z$ for every $j\in\Z$. The linear coefficient is integral. By Chinese remaindering on $j$ they all belong to $4\Z$, since at zero the value is nonzero modulo three. Thus $3h\cdot v\in\Z$. In multiplier form $e(3h\cdot v)$ fixes $\wh g\wh D$ by applying \eqref{slots} at $h$ and $h+2v$ and dividing locally near the integral values. Consequently $g(w+8v)$ and $g(w-v)$ have the same integral against $D$. This proves the lemma.
+\end{proof}
+
+\section{An orthogonality with one extra count}
+
+Use a nonnegative real radial Schwartz function $b$ with integral one and $\wh b$ supported in a sufficiently small ball about zero. One may square the transform of a real radial smooth bump and normalize. Write $N=\sum_z b(z)$. In any moment with up to three other slots the insertion of $N$ is independent of translating $b$. Indeed the allowed individual frequency near zero is just zero. After testing in the other variables, convolution with $b$ is a bounded polynomial, by translation boundedness of the original measures. Thus it is constant. The same insertion works for all such $b$ by the same reasoning.
+
+Use a superscript $N$ on the ordinary moment measures obtained by this insertion. They are stationary, inversion symmetric and nonnegative. They have the same coincidence rules, separation and translation bounds through three slots. Choosing nonnegative $b$ makes each affine square with a single site marked positive for these measures by the original two-mark square.
+
+\begin{lemma}\label{orth}
+For a positive integer $s$ not divisible by three and any smooth compactly supported $\phi$,
+\[
+    \EE\, N\sum_{x,y}\phi(x)\ind_{|y-x|^2=s}L_g(x)=0 .
+\]
+\end{lemma}
+\begin{proof}
+We explain which parts of \cite{trio} work after the insertion. The triangle law $\Gamma_3^N$ obeys the individual physical restrictions, frequency restrictions and multiplier identities of that paper. It has no triangle of both exceptional types. At a type $\sB$ edge its remaining individual frequency has squared norm in $(4/3)\Z$ by \cite[Theorem 4]{swap} applied before insertion, since the other slot now gets weight $b$. These are all the support inputs to the frequency triangle proof \cite[Sections 1--3]{trio}. In particular the reflection identity at a type $\sB$ edge uses the physical and spectral multipliers there and symmetry of the triangle. Thus every frequency triangle is still entirely in the first or entirely in the second family.
+
+We can consequently form the same rooted Hilbert space and orthogonal projections as in \cite[Section 4]{trio}, now for the inserted moments. If their intensity is zero the assertion is immediate by the coincidence rules and the marked square, so normalize by their intensity otherwise. For clarity write $X(f)=\sum_y f(y-x)$ in the space at a typical site $x$. Its squared norm is the inserted rooted second moment of the count. Small-cell norms are bounded by one by idempotence and the rooted affine square. Take the closed spans of
+\begin{enumerate}
+\item counts whose smooth compact Fourier tests are off the squared frequencies $(4/3)\Z$,
+\item counts with smooth compact physical tests off integral squared lengths.
+\end{enumerate}
+These spans are orthogonal by the type $\sB$ mark condition. The projections of $X$ on them have the first and second supports respectively in \eqref{sources}, by the frequency and physical triangle properties. The remaining projection has real integral squared lengths and spectral squared lengths in $(4/3)\Z$. Its radial profile is supported on multiples of three by the level-three calculation of \cite[Section 5]{trio}. In that calculation one subtracts the appropriate multiple of the profile of $\sqrt{3/2}\,D_{16}^+$ to match the mass at zero, then applies the vanishing argument in Lemma~\ref{center}. The calculation applies after pairing the projection with any fixed vector, since the small-cell bound gives translation boundedness.
+
+Thus the rooted shell count at $s$ belongs to the first span alone, and $X(g)$ is orthogonal to that span by its spectral support. Taking their inner product gives the assertion.
+\end{proof}
+
+\section{The positive trace}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use the following equality in moments with two arbitrary marks $x,y$:
+\begin{equation}\label{positive}
+     \sum_z b(z)L_g(z)
+               \quad=\quad
+         \int_{\R^{16}} b(u)|L_g(u)|^2\dd u .
+\end{equation}
+The equality is after evaluating by the conditional moments, not a polynomial identity on arbitrary sets. To check it, write both sides as counts in $z,w$. Their two Fourier kernels at $(k,h)$ are
+\[
+           \wh b(k+h)\wh g(h),\qquad
+           \wh b(k+h)\wh g(k)\wh g(h)
+\]
+respectively. They agree on a neighborhood of all pairs of allowed individual frequencies if $\supp\wh b$ is sufficiently small. In fact when $\wh g(h)$ is nonzero on the shells, $|h|^2=r$ and then $k$ must lie close enough to the same shell for $\wh g(k)=1$. This proves \eqref{positive}. The radius of the support of $\wh b$ can depend on $r$.
+
+Choose $s,\phi$ as in Lemma~\ref{orth}, with $\phi$ nonnegative. Insert \eqref{positive} after marking $x,y$ with weight $\phi(x)\ind_{|y-x|^2=s}$. By Lemma~\ref{center} at $x,y,z$, we may replace $L_g(z)$ on the left by $L_g(x)$, since $xy$ is of type $\sA$. The resulting left side is zero by Lemma~\ref{orth}. We obtain
+\[
+  \EE\sum_{x,y}\phi(x)\ind_{|y-x|^2=s}
+                   \int b(u)|L_g(u)|^2\dd u=0 .
+\]
+All integrals here are justified by the cell bounds of \cite[Section 2]{swap}. At almost every marked pair in this shell the conditional second moment of $L_g(u)$ is a continuous nonnegative function of $u$ by the marked square and the conditional cell bounds. The weight $b$ is positive on a dense set since it is a nonzero analytic function. Thus the conditional square vanishes for all $u$ at almost every such pair, by exhausting the first mark with compact tests.
+
+Cauchy--Schwarz pairs $L_g(u)$ to zero with every affine count at the marks. Equivalently convolution with $g$ in either conditional site variable gives zero, and this holds also for the one-site count. This excludes the entire shell $r$. Taking all $r$ and $s$ proves the assertion.
+\end{proof}
+
+\section{Density of the physical tests}
+
+Return to the original rooted Hilbert space, with no insertion and with positive intensity. Use $X(f)$ as before. Let $\mathcal A$ be the closed span of counts with either a smooth compact test supported off the squared lengths $(3/2)\Z$ or a smooth compact Fourier test supported off the squared frequencies $(4/3)\Z$. Similarly let $\mathcal B$ use tests supported off the integral shells in either variable.
+
+\begin{cor}\label{dense}
+The rooted space is the orthogonal sum $\mathcal A\oplus\mathcal B$. The projection of the site count on either space has the corresponding two supports in \eqref{sources}. Moreover $\mathcal A$ is already spanned densely by its physical tests.
+\end{cor}
+\begin{proof}
+Orthogonality follows in the two physical variables from \cite[Theorem 1]{swap}, in the two spectral variables from \cite[Theorem 1]{trio}, and in the two mixed cases from \cite[Theorem 4]{swap} and Theorem~\ref{main}. This gives the two support restrictions on each projection. A vector orthogonal to both spans pairs with the site count to give a distribution supported on common squared lengths $3\Z$ with transform supported on common squared frequencies $4\Z$. The corresponding multipliers have periods $2/3$ and $1/2$ in the convention of \cite[Lemma 5]{swap}. The product $1/3$ is between zero and four and not integral. That lemma gives zero.
+
+Finally a vector in $\mathcal A$ orthogonal to its physical tests gives a distribution with squared lengths still in $3\Z$ and squared frequencies integral. The periods have product $4/3$, so the same argument applies. The multiplier identities used here follow as in \cite[Section 4]{trio}, pairing first with a dense set and using scalar division on each shell.
+\end{proof}
+
+The last assertion is useful for passing from a linear count after marking one site to unmarked counts of pairs. For example, on a small cell at the anchor a bound on the rooted squared error controls the squared error of the pair count by the coincidence rule. An extension to fourth moments still requires positivity for any components used in the upper bound.
+
+\begin{thebibliography}{W}\raggedright
+\bibitem[S]{swap} \emph{Exchanging coordinates with four-point positivity}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/swap.pdf}.
+\bibitem[T]{trio} \emph{Separation of frequency triangles}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/trio/trio.pdf}.
+\end{thebibliography}
+\end{document}

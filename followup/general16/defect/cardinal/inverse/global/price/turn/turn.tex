@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp weighted bounds in varying orientations},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}VARYING ORIENTATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\bd}{\mathbf d}
+\newcommand{\cell}{\mathrm{cell}}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\whh}{\widehat}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Sharp weighted bounds in varying orientations\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN ISOLATION THEOREM IN DIMENSION SIXTEEN\quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+The local energy estimate of \cite{full} works when every contact vector in a deformed reference changes by at most a small absolute constant. It could not be applied directly to a pattern turning by a small angle per unit distance. We prove that it suffices to match an optimum in each large fixed ball, allowing both the reference and the orientation of the match to vary. There is no assumed global correspondence, and the periods may be arbitrarily large. This will give a way to distinguish a competing ground state from the known optima.
+
+\section{Statement}
+
+Call a periodic set in $\R^{16}$ with minimum spacing at least two, density $1/16$, and all squared distances even a \emph{reference}. We use all isometric images. Write $C$ for the radial signed cardinal function of \cite{card}, $c=45/128$. For a periodic discrete set $Y$, real weights $b_p$ on $Y$ with common periods of volume $V$, write
+\[
+  m=\sum_{p\ \mathrm{per\ cell}}b_p,\qquad
+  E=c\sum_{p\ \mathrm{per\ cell}}b_p^2+
+       \sum_{p\ \mathrm{per\ cell}}\sum_{q\in Y\setminus\{p\}}
+                                           b_p b_q C(q-p).
+\]
+Say $Y$ matches at $(R,\epsilon)$ if for every $a\in\R^{16}$ there is a reference $X_a$ with
+\[
+   \sup_{p\in Y\cap B_R(a)}\dist(p,X_a)\le\epsilon,\qquad
+   \sup_{x\in X_a\cap B_R(a)}\dist(x,Y)\le\epsilon .
+\]
+
+\begin{theorem}\label{main}
+There are absolute $R,\epsilon>0$ such that if $Y$ has spacing at least $1$ and matches at $(R,\epsilon)$ then
+\begin{equation}\label{target}
+                   \boxed{\qquad E\ \ge\ 16c m^2/V .\qquad}
+\end{equation}
+For nonzero weights equality forces $Y$ to be a reference with constant weights. Any fixed positive lower bound on spacing can replace one, by reducing $\epsilon$.
+\end{theorem}
+The proof gives a quadratic error term in \eqref{coercive}. Without the matching hypothesis the corresponding conjecture for nonnegative weights would imply general packing optimality, by $C\le0$ at distances at least two. This extension is open.
+
+\newpage
+\section{From matches to a single labeling}\label{labels}
+
+Up to isometry there is a finite list of rooted references, by periodicity and \cite[Section 3]{mod}. They cover space by balls of radius two and the contacts span at each site \cite{card,shear}. We also use the connected contact paths in \cite{full}. Constants may depend on the entire finite list. We take $R$ sufficiently large and $\epsilon$ sufficiently small throughout.
+
+\begin{lemma}\label{global}
+There is a reference $X$ and a bijection $x\mapsto z_x$ of $X$ onto $Y$. It extends to a map of the ambient spaces with both Lipschitz constants at most $1+O(\epsilon)$. On any fixed radius, $z$ on the labels agrees up to $O(\epsilon)$ with an isometry, with constant depending on the radius. After passing to subperiods one has
+\[
+                 z_{x+\ell}=z_x+A\ell\qquad (\ell\in\Lambda)
+\]
+for a period lattice $\Lambda$ of $X$, an invertible linear $A$, and periods $A\Lambda$ of the weighted set.
+\end{lemma}
+
+\begin{proof}
+Choose an observation radius $l$ large enough that any exact isometry of two rooted reference patches through that radius extends to an isometry of the entire references. To see this, take a radius capturing an affine basis, leaving finitely many rooted isometries on the finite list, and enlarge to exclude all nonextending ones. Keep $l$ off the set of possible distances. On two rooted patches up to $l$, a sufficiently accurate approximate isometry matching their points determines an exact isometry inducing the same match. Indeed a sequence of exceptions with errors tending to zero has a limit by compactness, with the point matching constant on a subsequence. The exact isometry is unique by spanning. The affine basis gives an $O(\epsilon)$ bound on the change of an approximate isometry with errors $O(\epsilon)$ on this fixed patch.
+
+Take matching charts on balls of radius $R$ about integer grid points with $R$ much larger than $l+40$. The correspondence between sites and labels inside each ball with margin two is unique in the chosen chart by spacing. Adjacent grid charts have a common patch of radius $l$ about a common matched site, since every ball of radius three contains a site. Their labels on this patch correspond by the preceding exact isometry. They then correspond on the entire inner overlap with margin five. Indeed extrapolating the inferred isometry over this bounded distance costs $O_R(\epsilon)$, still much less than the spacing.
+
+\newpage
+Around each grid square the identifications compose to the identity by the common spanning patch. All grid loops are generated by squares and backtracks, by commuting coordinate steps. This identifies the label systems with one $X$. To label a site $p$ use a nearest grid point. A chart used near that point yields the same label $x_p$ by short paths in the overlaps. In particular every ball of radius ten has a local identification in which all labels agree with the physical positions up to a single isometry and errors $O(\epsilon)$.
+
+We give a global inversion argument, since a local bijection of point sets alone might be many-to-one. Let $T_i$ be the physical-to-label isometry at grid point $i$, with values in the common reference coordinates. On balls of radius ten the relevant $T_i$ differ by $O(\epsilon)$, also in linear part. Use a smooth partition of unity subordinate to radius-four balls at the grid points, with uniformly bounded derivatives. The weighted average $\Phi$ of the $T_i$ then has derivative within $O(\epsilon)$ of an orthogonal matrix everywhere, by subtracting one $T_i$ before differentiating. It sends each $p$ within $O(\epsilon)$ of $x_p$. Add disjoint smooth corrections supported in radius-$1/4$ balls around the $p$, of size $O(\epsilon)$ also in first derivative, so that $\Phi(p)=x_p$.
+
+This map is globally invertible. Every piecewise smooth path starting at an image lifts uniquely from any chosen preimage by local inversion. The inverse derivative bound makes the lift Cauchy at a finite endpoint, so it continues for the entire path. This proves surjectivity. For injectivity, the image of a path between two preimages of the same point is a loop. Contract it linearly while fixing its endpoints. The lifts vary continuously since the local inverse charts along each compact lifted path also work in succession for nearby paths. The endpoint stays in a discrete fiber and hence is fixed. The contracted path has a constant lift. This proves injectivity and gives both global Lipschitz bounds.
+
+If $x\in X$ and $\Phi(p)=x$ for a point $p$ of space, use a nearest grid chart at $p$. In that chart $x$ is within $O(\epsilon)$ of $T_i(p)$, so has a matched site near $p$ with the same label. By injectivity that site is $p$. Thus the inverse restricts to the desired bijection of labels. It agrees locally with isometries to the asserted accuracy, first on bounded small balls and then on every fixed larger ball by a bounded chain of overlapping charts.
+
+\newpage
+A period of $Y$ acts on all labels by one isometry of $X$. In fact, use the patch argument for a chart and the corresponding translated chart, allowing an arbitrary displaced grid. The two charts agree up to the exact identification throughout the inner overlap. These identifications agree for neighboring charts by spanning, hence globally. The linear parts of the isometries of $X$ form a finite group because one can reduce the image of a root modulo periods and then use the images of an affine basis. Thus some finite-index subgroup of the weighted periods acts by translations on $X$. Its image is a full lattice by injectivity and discreteness. This gives $\Lambda$ and $A$.
+\end{proof}
+
+\subsection*{Interpolation on the labels}
+Fix for each reference a periodic triangulation with exactly those vertices. One construction starts with the parallelotopes of a period lattice based at one label and the triangulation by sorting their unit coordinates. Insert each remaining site by subdividing the smallest face containing it in its relative interior and all incident simplices, coning to the new site in that face. To work periodically, first take a large multiple of the periods so translates of an insertion by those periods have disjoint stars. This is possible since the maximal simplex diameter never increases. There are finitely many insertions modulo the enlarged periods. We may enlarge period cells again to use the triangulation and the periods of Lemma~\ref{global} together. Indeed both lattices have finite index in the full translation group of $X$.
+
+Interpolate $z_x$ affinely on this mesh and denote the result by $z$. Its mean gradient is $A$, since $z(u)-Au$ is periodic. All simplices have bounded diameter, bounded inverse edge matrix and positive lower volume bound by finiteness of the types. On a ball of any fixed large radius the gradients on all incident simplices are $O(\epsilon)$ from a common orthogonal matrix by Lemma~\ref{global}. Their determinant signs therefore agree globally. We can make them positive by an overall orthogonal transformation. Thus
+\begin{equation}\label{gradient}
+                 \dist(Dz,\SO(16))\ll\epsilon
+                            \quad\text{almost everywhere}.
+\end{equation}
+We will use this interpolation for measuring gradients. Distortion of distances between labels already follows from the map in Lemma~\ref{global}.
+
+\newpage
+\section{A periodic rigidity estimate}
+
+We need the mechanism of geometric rigidity \cite{fjm,cdm} for fourth powers. We include the short argument for affine-plus-periodic maps with bounded gradient, to make the uniformity in period shapes transparent. Write $\|\cdot\|_p$ for the norms with respect to normalized volume on the period torus.
+
+\begin{lemma}\label{lp}
+If $z(u)-Au$ is periodic and Lipschitz and $Dz$ is bounded by an absolute constant, then for $p=2,4$,
+\begin{equation}\label{Lp}
+          \|Dz-A\|_p\ll \|\dist(Dz,\SO(16))\|_p .
+\end{equation}
+The constant is uniform in the period lattice.
+\end{lemma}
+\begin{proof}
+Put $H=Dz-\cof Dz$. On the bounded range in question $|H|\ll\dist(Dz,\SO(16))$. The row divergences of the cofactor vanish. For smooth maps this follows by pairing equal mixed derivatives with opposite signs in the alternating formula. The identity passes to Lipschitz maps by mollification. Thus $\Delta z=\divg H$ row by row. The components of $Dz-A$ are sums of the components of $H$ with Fourier multipliers $\xi_i\xi_j/|\xi|^2$ off zero, and zero at zero. This proves \eqref{Lp} for $p=2$.
+
+For $p=4$, fix a direction $e$ not orthogonal to any nonzero reciprocal vector. On a real trigonometric polynomial $f$ of mean zero the multiplier $-i\,\mathrm{sign}(e\cdot\xi)$ gives a real polynomial $g$. Then $f+ig$ has all frequencies in the positive half-space, so the real part of the mean of $(f+ig)^4$ gives
+\[
+           \|f\|_4^4+\|g\|_4^4=6\int f^2g^2\le6\|f\|_4^2\|g\|_4^2
+\]
+using normalized volume. The bound also applies with a factor two after removing a mean. Averaging the multipliers against $e_i$ on the unit sphere gives a fixed nonzero constant times the multiplier $-i\xi_i/|\xi|$ by rotational symmetry. The excluded directions have measure zero. Compose two of these bounded operators and pass to $L^4$ by density.
+\end{proof}
+

@@ -1,0 +1,506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Exponential estimates for mixed Fourier interpolation},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}MIXED FOURIER TAILS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\wb}{\widetilde}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Exponential estimates for mixed Fourier interpolation}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+We estimate the Fourier tails of the mixed interpolation basis
+in dimensions 16 and 20, including their dependence on the
+sample index. The reciprocal columns at squared frequency $n$
+cost $e^{2\pi\sqrt n}$ and the physical columns at squared
+length $2n$ cost $e^{\pi\sqrt{2n}}$, up to polynomial factors,
+when the Fourier weight is $e^{2\pi r}$. In particular the
+squared-radius derivatives of the band function on all physical
+shells admit an interpolant with double reciprocal zeros and
+the indicated exponential decay. This gives test functions for
+a quantitative comparison on the whole space.
+\end{abstract}
+
+\section{Statement}
+
+Use the Fourier convention $e^{-2\pi i x\cdot\xi}$. In this
+note functions are radial and derivatives on the shells are in
+the squared radius. Take
+\[
+      d=16+4\epsilon,\qquad \epsilon\in\{0,1\},\qquad \nu=d/2 .
+\]
+From \cite[Theorem 1]{index} the independent Schwartz samples are
+\[
+      g(\sqrt{2n})\quad(n\ge1+\epsilon),\qquad
+       \mh g(\sqrt n),\quad\mh g^{[1]}(\sqrt n)
+                                    \quad(n\ge2).
+\]
+Here $[j]$ denotes the $j$-th derivative in the squared variable.
+Write $A_n,B_n,C_n$ for the three columns of the inverse, each
+having the indicated unit sample and all other samples zero.
+They have polynomial growth in every Schwartz seminorm. We write
+$\pol$ for an upper bound by a fixed positive power of one plus
+the sum of the indicated nonnegative arguments, times a fixed
+constant. The power and constant may depend on the derivative
+order. We will not require explicit constants.
+
+\begin{theorem}\label{tails}
+For each integer $j\ge0$ and all $r\ge0$,
+\begin{align}
+ |\mh A_n^{[j]}(r)| &\le
+        \pol(n,r)\min(1,e^{\pi\sqrt{2n}-2\pi r}),\label{at}\\
+ |\mh B_n^{[j]}(r)|+|\mh C_n^{[j]}(r)| &\le
+        \pol(n,r)\min(1,e^{2\pi\sqrt n-2\pi r}).\label{bt}
+\end{align}
+\end{theorem}
+
+We give the weight argument in detail. It uses the generating
+function and its continuation from \cite[Sections 2--6]{index},
+also treated for $d=16$ in \cite{mixed}. Two effects matter.
+A term near the moving pole of the straight integral can cost
+the reciprocal square root of the modulus of the modular
+parameter. Each additional Gaussian from a crossed arc has
+a lower bound on its height in the appropriate cusp coordinate.
+
+\section{The straight integral}
+
+Put $q=e^{\pi i z}$ for $z$ in the upper half-plane and let
+$a,b,c$ be the fourth powers of $\vartheta_2,\vartheta_3,\vartheta_4$
+there. Take the logarithm branch real on the imaginary axis. Use
+\begin{align*}
+ h&=c^2/(ab),\qquad \ell=\log(a/b),\qquad
+      B=-2-(a+b)\ell/c,\qquad J=c/(a^2b^2),\\
+ m&=(a+b)^\epsilon,\qquad \D=abc^2m/(4\pi),\qquad
+            H=h(z),\quad R=|H|,\quad T=2+|z|+1/\Im z .
+\end{align*}
+Here $B$ has no subscript. For $r\ge\sqrt2$ put $s=r^2$ and
+\begin{equation}\label{straight}
+ L_z(s)=4\sin^2(\pi s)\int_0^\infty
+      \frac{\D(z)J(iy)}{m(iy)}
+        \frac{B(iy)-B(z)}{h(iy)-H}\,e^{-\pi s y}\dd y .
+\end{equation}
+At these radii no subtractions at infinity are needed.
+We first suppose $H$ is off the positive real axis.
+
+\begin{lemma}\label{weight}
+For each $j\ge0$,
+\[
+   e^{2\pi r}|\partial_s^j L_z(s)|
+               \le\pol(T,r)\max(1,R^{-1/2})\qquad(r\ge\sqrt2).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $x=h(iy)$ and $u=\log(x/R)$. Here are the estimates from
+\cite[Section 4]{index} used below:
+\begin{align}
+ |\D(z)|&\le\pol(T)\min(R,1/R),&
+ |\D(z)B(z)|&\le\pol(T)\min(\sqrt R,1/R),\notag\\
+ |\log R|&\le\pol(T),&
+ \frac{dy}{du}&=\frac1{\pi(a(iy)+b(iy))} .\label{sizes}
+\end{align}
+Indeed $\D/h$ and $\D h$ are theta polynomials,
+$((a+b)/c)^2=1+4/h$, and the logarithms are polynomially
+bounded by integration of their theta derivatives. At the ends,
+inversion and the theta series give
+\begin{align*}
+ y\le1:\qquad &x\asymp e^{-2\pi/y},\quad
+      J(iy)/m(iy)\asymp y^{6+2\epsilon}\sqrt x,\quad
+      B(iy)=O(x),\\
+ y\ge1:\qquad &x\asymp e^{\pi y},\qquad
+      J(iy)/m(iy)\asymp x^2,\qquad B(iy)=O(1+y).
+\end{align*}
+The upper estimates for these functions hold also for their
+first $u$ derivatives. For example $B(iy)=x M_0(x)$ with
+$M_0$ analytic near zero, and $dy/du=O(y^2)$ at small $y$.
+The first two $u$ derivatives of $y$ are bounded.
+
+When $|u|\ge1$, $|x-H|\gg x+R$. For $y\le1$ the integrand
+before the Gaussian is bounded by
+\[
+                \pol(T)\left(\sqrt x+
+                            \frac{\sqrt{Rx}}{x+R}\right).
+\]
+For the weighted Gaussian use
+\[
+                     e^{2\pi r-\pi r^2 y}\le e^{\pi/y}
+                                   \ll 1/\sqrt x .
+\]
+The product is bounded by $\pol(T)(1+R^{-1/2})$. The
+$s$ derivatives only introduce bounded factors here.
+For $y\ge1$ the integrand before the Gaussian is at most
+$\pol(T)(1+y)e^{\pi y}$. The integral of this times
+$(1+y)^j e^{2\pi r-\pi r^2 y}$ is polynomially bounded for
+$r\ge\sqrt2$.
+
+For $|u|\le1$ put $H=R e^{i\theta}$, $0<|\theta|\le\pi$.
+The integral there, omitting the sine factor, becomes
+\[
+ \int_{-1}^1\frac{P(u,s)}{1-e^{i\theta-u}}\dd u,\qquad
+ P(u,s)=\frac{J(iy)\D(z)}{x m(iy)}
+           (B(iy)-B(z))\frac{dy}{du}e^{-\pi s y}.
+\]
+Here $x\asymp R$ and $y+y^{-1}\le\pol(T)$. All factors of
+$P$ together before the Gaussian and their first derivative
+as a product in $u$ are polynomially bounded in $T$, by
+\eqref{sizes} and the endpoint estimates. For the weighted
+Gaussian and its fixed $s$ derivatives and one $u$ derivative
+we may use $\pol(T,r)\max(1,R^{-1/2})$, by the same inequality
+as above. Thus subtracting $\partial_s^j P(0,s)$ from
+$\partial_s^j P(u,s)$ costs at most this bound after weighting
+and integration, since $|u/(1-e^{i\theta-u})|$ is uniformly
+bounded. The integral of the bare kernel is uniformly bounded
+as well. Subtract $1/(u-i\theta)$, whose integral has modulus
+at most $\pi$, leaving a bounded function by removability.
+This proves the lemma including the differentiated sine factor.
+\end{proof}
+
+\section{Heights at both cusps}
+
+Let $\GG$ be the image in $\operatorname{PSL}_2(\Z)$ of
+determinant-one integral matrices with even upper-right entry.
+For $\gamma\in\GG$ write its entries as $a',b',c',d'$.
+We use two heights
+\[
+                        y=\Im z,\qquad v=\Im\zeta,\quad
+                               \zeta=-1/z .
+\]
+In this section $y$ no longer denotes the integration variable.
+
+\begin{lemma}\label{heights}
+For $0<y\le1$, respectively $0<v\le1$, we have
+\[
+           R^{-1/2}\ll e^{\pi/y},\qquad
+           R^{-1/2}\ll e^{\pi/(4v)}
+\]
+in the respective cases. In the Gaussian corrections of
+\cite[Section 3]{index}, each nonzero summand with argument
+$\gamma z$ has
+\[
+               \Im(\gamma z)\ge y,\qquad \Im(\gamma z)\ge4v.
+\]
+\end{lemma}
+
+\begin{proof}
+The modular function $h$ for $\GG$ has a single simple zero
+at the cusp zero, with coordinate $e^{2\pi i(-1/z)}$, and
+a pole at infinity. Thus away from a neighborhood of zero in
+the compact quotient, $R^{-1/2}$ stays bounded.
+Otherwise it is bounded by an absolute multiple of
+$\exp(\pi\Im(-1/(\gamma z)))$ for a suitable $\gamma\in\GG$,
+by the expansion there. For every such $\gamma$,
+\[
+           \Im(-1/(\gamma z))
+             =\frac y{|a'z+b'|^2}=\frac v{|b'\zeta-a'|^2} .
+\]
+Since $a'$ is odd, this is at most $1/y$. If $b'\ne0$ it
+is at most $1/(4v)$ since $b'$ is even. For $b'=0$ it is
+$v$, which gives the estimate up to an absolute constant
+when $v\le1$.
+
+For a nonzero correction, $\Re(\gamma z)=0$ as a curve in
+its input separates $z$ from $i$. The coefficient includes
+the integer $n_\gamma$ in
+$\ell(\gamma z)=\pm\ell(z)+2\pi i n_\gamma$.
+If $b'=0$ this integer vanishes, since $\gamma$ is a power
+of $z\mapsto z/(1-z)$, which sends $\ell$ to $-\ell$.
+Thus take $b'\ne0$. In the $z$ plane, if $c'=0$ then
+$\Im(\gamma z)=y$. Otherwise the curve is a semicircle
+with endpoints $-b'/a',-d'/c'$ and diameter $1/|a'c'|$.
+The point $i$ is outside it, so $z$ lies inside and
+$|c'z+d'|\le1/|a'|\le1$. This gives the first lower bound.
+
+In the $\zeta$ plane the same curve is a semicircle with
+endpoints $a'/b',c'/d'$ and diameter $1/|b'd'|$, since $d'$
+is odd. Again $i$ is outside. Hence
+$|d'\zeta-c'|\le1/|b'|\le1/2$, which proves the other bound
+by $\Im(\gamma z)=v/|d'\zeta-c'|^2$.
+\end{proof}
+
+\section{Extracting the weighted columns}
+
+\begin{proof}[Proof of Theorem~\ref{tails}]
+For clarity, we recall the two expansions of
+\cite[Section 6]{index}, writing $E_z(r)=e^{\pi i z r^2}$ and
+using tildes on the columns before solving for the first
+physical sample:
+\begin{align}
+  (-i\zeta)^{-\nu}\mh F_{-1/\zeta}
+         &=\sum_{n\ge1}e^{2\pi i n\zeta}\mh{\wb A}_n,\label{aa}\\
+  E_z-\mh F_z&=\sum_{n\ge2}e^{\pi i n z}
+                (\mh{\wb B}_n+\pi i z\,\mh{\wb C}_n).\label{bc}
+\end{align}
+For $r\ge\sqrt2$ and $H$ off the positive real axis,
+$\mh F_z$ is $L_z(r^2)$ plus the corrections
+\[
+  4\sin^2(\pi r^2)
+  \sum_{\gamma\ne1}\delta_\gamma(z)n_\gamma
+             (c'z+d')^{-\nu} E_{\gamma z}(r),\qquad
+  \delta_\gamma(z)=\ones_{\{\Re(\gamma z)>0\}}-
+                                      \ones_{\{\Re(\gamma i)>0\}} .
+\]
+The number of terms, their coefficients and $|\gamma z|$ on
+the nonzero terms are bounded by $\pol(T)$ by
+\cite[Section 3]{index}. All bounds obtained off the arcs
+extend to the holomorphic continuation by continuity.
+
+For \eqref{bc} take $\Im z=y=1/\sqrt n$, $\Re z$ in a
+fixed bounded interval spanning two periods. To separate
+$\mh{\wb C}_n$ difference at $z+2$ and $z$, then subtract
+the linear term to get the series for $\mh{\wb B}_n$.
+The factors from these operations and $T$ are polynomial
+in $n$. After weighting by $e^{2\pi r}$ each Gaussian, including
+$E_z$, costs at most
+\[
+      \exp(2\pi r-\pi y r^2)\le e^{\pi/y}
+\]
+by Lemma~\ref{heights}, apart from polynomials for the
+derivatives. The straight integral has the same bound up to
+$\pol(n,r)$ by Lemmas~\ref{weight} and \ref{heights}.
+Coefficient extraction costs a further $e^{\pi n y}$,
+proving the exponential part of \eqref{bt}.
+
+For \eqref{aa} take $v=1/\sqrt{8n}$ in a strip of one period
+in $\zeta$. Again all algebraic factors and $T$ cost only
+polynomials in $n$. The corresponding weighted Gaussian bound is
+\[
+                \exp(2\pi r-4\pi v r^2)\le e^{\pi/(4v)}
+\]
+and the straight integral has the same exponential cost.
+Coefficient extraction costs $e^{2\pi n v}$, giving precisely
+$e^{\pi\sqrt{2n}}$ after multiplication.
+
+In dimension sixteen these are the desired columns.
+In dimension twenty there is one linear relation on the
+enlarged data, with nonzero coefficient at the first physical
+sample and remaining coefficients polynomially bounded, by
+\cite[Section 6]{index}. Each desired column is therefore
+the corresponding raw column plus a polynomially bounded
+multiple of $\wb A_1$. This preserves the estimates.
+Finally the polynomial bounds without exponentials,
+also for $r\le\sqrt2$, follow from the known Schwartz
+seminorm estimates. Near zero use the even Taylor expansion
+on a line for derivatives in the squared variable.
+\end{proof}
+
+\section{Physical derivatives and spectral comparison}
+
+Let $f$ be the band function in dimension sixteen, normalized
+by $f(0)=1$, so $\mh f(0)=16$. It vanishes on the physical
+shells of squared radius $2n$, $n\ge2$, and has nonnegative
+transform vanishing doubly precisely on the spheres of squared
+radius $n\ge2$ \cite{band,reverse}. In particular $f$ is a
+constant multiple of $A_1$ in dimension sixteen by uniqueness.
+
+\begin{prop}\label{fixed}
+For each fixed $n$ and each $j\ge0$, in either dimension,
+\[
+    |A_n^{[j]}(r)|\le C_{n,j}(1+r)^{C_{n,j}}e^{-\pi r},
+      \qquad |\mh A_n(r)|\le C_n \mh f(r).
+\]
+In the second comparison $\mh f$ always denotes the radial
+profile computed in dimension sixteen. More precisely at
+$r\ge\sqrt2$ one has
+\[
+  |\mh A_n(r)|\le C_n(1+r)^{-2\epsilon}\mh f(r)
+\]
+with $\epsilon$ as in Section 1.
+\end{prop}
+
+\begin{proof}
+It suffices to treat the raw columns.
+For a fixed coefficient of \eqref{aa}, take the expansion at
+$Q'=e^{2\pi i\zeta}=0$ before continuing across any arc.
+As in \cite[Section 6]{index}, there is a seed $K_n(t)$ such
+that
+\begin{equation}\label{laplace}
+    \mh{\wb A}_n(\sqrt s)=4\sin^2(\pi s)
+                   \int_0^\infty K_n(t)e^{-\pi s t}\dd t
+                           \qquad(s>1).
+\end{equation}
+It is the $Q'^n$ coefficient of the seed in \eqref{straight}
+with $y=t$, $z=-1/\zeta$, including the prefactor
+$(-i\zeta)^{-\nu}$. For $t$ small, with $x=h(it)$,
+the divided difference in that seed is of the analytic
+function $x M_0(x)$ at $x,H$ since $B(z)=H M_0(H)$ at this
+cusp. Here
+\[
+  M_0(x)=2\int_0^1\frac{u^2}{4+(1-u^2)x}\dd u .
+\]
+The remaining normalized prefactor in $z$ is analytic in $Q'$
+near zero. Thus
+\[
+              |K_n(t)|\ll_n t^{6+2\epsilon}e^{-\pi/t}
+                                      \quad(0<t\le1).
+\]
+At infinity the Laurent expansion from \cite[Section 2]{index}
+gives
+\[
+       K_n(t)=\sum_{k=0,1}(u_k t+v_k)e^{\pi k t}
+                          +O_n((1+t)e^{-\pi t})
+\]
+with constants depending on $n$. These estimates follow by
+taking coefficients on a fixed sufficiently small circle, using
+the divided difference at the lower end and the geometric
+expansion of $1/(h(it)-H)$ at the upper end.
+
+The formula for $\mh f$ at $s>1$ has the same sine factor
+and a positive constant times $J(it) M_0(h(it))$ in place of
+$K_n$ \cite[Section 2]{reverse}. This seed is comparable to
+$t^6 e^{-\pi/t}$ for $0<t\le1$. In particular
+\begin{equation}\label{flow}
+ \mh f(r)\gg(1+r)^{-8}e^{-2\pi r}\sin^2(\pi r^2),
+                                        \qquad r\ge\sqrt2 .
+\end{equation}
+Integrate on $[1/r,1/r+1/r^2]$ for large $r$.
+On $0<t\le2/r$, comparison to the positive seed gives the
+claimed extra factor $O_n(r^{-2\epsilon})$. On
+$2/r\le t\le1$ the exponent $\pi(1/t+r^2t)$ is at least
+$5\pi r/2$, and on $t\ge1$ there is Gaussian decay in $r$.
+Use the double zeros and positivity off them on compact sets.
+This proves the spectral assertions.
+
+For the physical assertion, split \eqref{laplace} at one
+and expand $4\sin^2(\pi s)=2-e^{2\pi i s}-e^{-2\pi i s}$.
+The inverse Fourier transform of each Gaussian of parameter
+$\lambda+it$, $\lambda=0,2,-2$, has absolute value
+\[
+        |\lambda+it|^{-\nu}
+          \exp\left(-\frac{\pi r^2t}{\lambda^2+t^2}\right).
+\]
+Each squared-radius derivative costs at most an additional
+factor $\pi/|\lambda+it|$. For $t\le1$ it suffices to bound,
+up to powers of $t$, the exponential with rate
+\[
+       1/t+r^2t/(4+t^2)\ \ge\ r-1/4 .
+\]
+This follows by writing $1/t=(1/t+t/4)-t/4$ and applying the
+arithmetic-geometric mean inequality. To handle arbitrary
+negative powers of $t$, split at $1/(2+2r)$ and on the
+smaller interval keep half of $1/t$ for integrability.
+For $t\ge1$ use the remainder of the Laurent expansion after
+subtracting the displayed principal terms. On $[1,2]$ its
+inverse transform decays like a Gaussian. On $[2,\infty)$
+use
+\[
+      t+r^2 t/(4+t^2)\ \ge\ t+r^2/(2t)\ \ge\ t/2+r .
+\]
+All these integrations and squared-radius derivatives converge
+by absolute bounds in each Schwartz seminorm.
+
+It remains to restore the principal terms analytically.
+After multiplication by the sine square they are combinations of
+\[
+      e^{-\pi(s-k)}
+           \frac{\sin^2(\pi(s-k))}{(s-k)^j},\qquad
+                          j=1,2,\quad k=0,1.
+\]
+The quotient is an integral of $e^{\pi i\lambda(s-k)}$
+over $-2\le\lambda\le2$ against a finite measure. For $j=2$
+use the square of the integral representation of the sinc
+function. For $j=1$ multiply the sinc by a sine. Thus their
+inverses and all squared-radius derivatives have Gaussian
+decay. This completes the proof.
+\end{proof}
+
+\begin{cor}\label{inter}
+In dimension sixteen let $a_n$ for $n\ge1$ be real or
+complex numbers satisfying
+\[
+                        |a_n|\le \pol(n)e^{-\pi\sqrt{2n}} .
+\]
+There is a radial Schwartz $\Phi$ with $\Phi(\sqrt{2n})=a_n$,
+$\mh\Phi^{[j]}(\sqrt n)=0$ for $j=0,1$ and $n\ge2$, and
+\[
+                |\mh\Phi^{[j]}(r)|\le\pol(r)e^{-2\pi r}
+                                    \qquad(j\ge0).
+\]
+This includes any fixed physical column's derivative samples,
+and in particular those of $f$.
+\end{cor}
+\begin{proof}
+Take $\Phi=\sum a_n A_n$. The series converges in Schwartz
+space. For $\sqrt{2n}\le2r$ use the weighted bound
+\eqref{at} and sum polynomially many terms. For the other
+indices sum the polynomial bound against $e^{-\pi\sqrt{2n}}$,
+grouping by the integer part of $\sqrt{2n}-2r$.
+\end{proof}
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{band} Project draft on the modular pair,
+\path{followup/solo16/modular.pdf}, Theorem 3.
+The following drafts are in \path{followup/general16/}.
+\bibitem{mixed} Fourier interpolation from unequal shell data in dimension sixteen,
+\path{defect/interpolate/full/mixed.pdf}.
+\bibitem{index} An index formula for mixed Fourier interpolation,
+\path{defect/interpolate/full/even/indexshell.pdf},
+especially Sections 2--6.
+\bibitem{reverse} Reversing the forbidden distance bands in dimension sixteen,
+\path{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\end{thebibliography}
+\end{document}

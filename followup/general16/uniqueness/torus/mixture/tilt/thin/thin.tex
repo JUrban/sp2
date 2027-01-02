@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Thinning by local density and the two shell errors},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THINNING BY LOCAL DENSITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\nstar}{n_*}
+\newcommand{\even}{\mathsf E}
+\newcommand{\odd}{\mathsf O}
+\newcommand{\sgn}{\mathsf S}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\Int}{\int}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\wh}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Nm}{\mathsf N}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Op}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\BW}{\rho_{\rm BW}}
+\newcommand{\rhost}{\rho_*}
+\newcommand{\oh}{\tfrac12}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\modu}{\operatorname{mod}}
+\newcommand{\SP}{\operatorname{supp}}
+\newcommand{\HHt}{\mathsf H}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\DA}{\mathcal D}
+\newcommand{\dB}{d_B}
+\newcommand{\en}{\mathcal E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\spect}{\mathcal S}
+\newcommand{\Del}{\Delta}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Thinning by local density and the two shell errors\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}SPHERE PACKING \quad / \quad A FINITE COMPARISON WITHOUT A SPECTRAL GAP}
+
+\medskip
+\noindent
+Two families of shell data in dimension sixteen come from the Barnes--Wall packing and from an obstruction to bounds with six points. The departures of a packing from their union, in physical and frequency space, have a joint cost. We prove that above the Barnes--Wall density the cost on two fixed balls controls both the density excess and the entire weighted mean square departure from the Barnes--Wall shells alone. Low frequencies are allowed arbitrarily close to zero. The result holds at some finite order of a hierarchy of positive moments. The proof removes sites according to the density near them, which keeps the auxiliary data stationary. The possible density jump across a transition is controlled by choosing the threshold using a measure of fluctuations.
+
+\section{Statement}
+
+Use minimum distance $\sqrt3$ in $\R^{16}$ and Fourier kernel $e(-x\cdot h)$ with $e(t)=\exp(2\pi\ii t)$. Set
+\[
+ c_A=\frac{7+\sqrt{145}}{32},\qquad
+ c_B=\frac{4096}{6561}=\frac{(4/3)^8}{16},\qquad c_A<c_B .
+\]
+In this scale Barnes--Wall has number density $c_B$. The two families of squared lengths are
+\[
+  \begin{array}{c|cc}
+     & |x-y|^2 & |h|^2\\\hline
+ \sA &\Z &\Z\\
+ \sB &\tfrac32\Z &\tfrac43\Z .
+  \end{array}
+\]
+Let $\gamma$ be the ordinary stationary pair measure per unit volume including the diagonal, with number density $\rho=\gamma(\{0\})$. Its Fourier transform is a nonnegative measure. Define
+\begin{gather*}
+ d(v)=\dist(|v|^2,\Z\cup\tfrac32\Z),\qquad 
+ d'(h)=\dist(|h|^2,\Z\cup\tfrac43\Z),\qquad 
+ \dB(v)=\dist(|v|^2,\tfrac32\Z),\\
+ \en_R=\int_{|v|\le R}d(v)^2\dd\gamma(v)
+             +\int_{|h|\le R}d'(h)^2\dd\wh\gamma(h),\qquad 
+ A_L=\int_{|v|\le L}\dB(v)^2\dd\gamma(v).
+\end{gather*}
+Thus frequency mass near zero costs just the fourth power of the frequency norm. There is no charge for a mass at zero.
+
+We use the stationary moments through order $k$ of \cite[Section 1]{tilt}. These consist of nonnegative symmetric factorial moment measures on distinct separated sites. Ordinary moments include repetitions by grouping equal indices first. Require $\EE 1=1$ and
+\begin{equation}\label{positivity}
+       \EE\sum_{x_1,\ldots,x_r} f(x_1,\ldots,x_r)
+                           |F_{x_1,\ldots,x_r}|^2\ge0
+                       \qquad(r+2\deg F\le k)
+\end{equation}
+for nonnegative weights $f$ on the marks, where $F$ is a polynomial in site counts given the marks. All joint weights are allowed, first bounded Borel on bounded sets. The case $r=0$ is included. These assumptions hold for stationary packings, including a uniform translate of a periodic packing.
+
+\begin{theorem}\label{main}
+There are absolute finite $R,C,k$ such that at order $k$, for $\rho\ge c_B/2$ and all $L\ge1$,
+\begin{equation}\label{result}
+  |\rho-c_B|+(1+L)^{-180}A_L
+       \le C\big(\en_R+(c_B-\rho)_+\big).
+\end{equation}
+\end{theorem}
+
+In particular with $\rho\ge c_B$, the mean squared distances from the second family of shells alone, with weight $(1+|v|)^{-200}$, are bounded by a constant times $\en_R$. The constants and finite order are existential. This strengthens the finite estimate of \cite{tilt} by removing the gap at the origin and the variance charge there. It does not show $\rho\le c_B$ for general packings. We have no bound forcing the right side to be small enough.
+
+\section{Inputs and normalization}
+
+Write $\Delta=(c_B-\rho)_+$ and
+\[
+       Q=\int(1+|v|)^{-200}\dB(v)^2\dd\gamma(v).
+\]
+Use the modular band function $f$ of \cite{quad}, normalized by $f(0)=1$ in the original scale of separation two. Put $F(v)=f(2v/\sqrt3)$. Thus $\wh F$ is nonnegative, smooth, radial and $\wh F(0)=1/c_B$. Put
+\[
+       \spect=\int\wh F\dd(\wh\gamma-\rho^2\delta_0).
+\]
+The residual measure is nonnegative by the variance inequality. We use the following inputs at order four for $\rho\ge c_B/2$:
+\begin{align}
+  |\rho-c_B|+\spect+(1+L)^{-180}A_L&\ll A_{L_0}+\Delta\qquad(L\ge1),\label{finite}\\
+  \int\wh F\dd\wh\gamma-\rho &\ll Q^{1/4}(Q+\spect)^{3/4} .\label{signed}
+\end{align}
+The first is \cite[Theorem 1]{finite} for some fixed finite $L_0$. The second is the signed comparison \cite[Theorem 2]{quad}, dropping the nonnegative contact stretch. Here and below a one-sided estimate with $\ll$ means an upper bound when the left side may be signed. To see the normalization, the rooted measure is the pushforward of $\gamma/\rho$ by $v\mapsto 2v/\sqrt3$ in those papers. The frequency error there is $\spect/\rho$ and the signed density term is $\rho/c_B-1$. Their sum times $\rho$ is the left side of \eqref{signed}. The weighted costs differ by bounded positive factors. The upper bound on $\rho$ needed for this change follows from the count bound on small cells.
+
+Choose a nonnegative radial Schwartz function $w$ with integral one and
+\begin{equation}\label{w}
+       \supp\wh w\subset\{|h|<1/2\},\qquad
+                       |\wh w|^2\le c_B\wh F .
+\end{equation}
+For example, square the transform of a real radial smooth bump, normalize and spread the resulting weight by a sufficiently large factor. Before scaling, $1-|\wh w|^2$ is strictly positive off zero, with positive definite quadratic term there by the second moments. The bound follows since $c_B\wh F(h)=1+O(|h|^2)$ at zero. Denote the local density count by
+\[
+                      T_u=\sum_z w(z-u),\qquad T=T_0 .
+\]
+Thus $\EE T=\rho$, $\EE T^2=\int|\wh w|^2\dd\wh\gamma$. In particular \eqref{signed} gives the one-sided estimate
+\begin{equation}\label{mean}
+              \EE T^2-c_B\EE T \ll Q^{1/4}(Q+\spect)^{3/4} .
+\end{equation}
+It is important that a negative density change does not add a separate positive error in \eqref{mean}.
+
+\section{Polynomial thinning}
+
+We explain the use of scalar polynomial inequalities and independent decisions with formal moments. In all applications the available order tends to infinity and every operation with fixed polynomials uses only a fixed finite order. The small-cell bounds of \cite[Section 2]{tilt} hold at all required orders. Indeed the count $X_U$ on a cell of diameter below separation is idempotent inside the moments. At fixed marks the square of $1-X_U$ bounds the mean count by one, and Cauchy--Schwarz handles the last two slots. These bounds justify the rapidly decreasing weights and exhaustion by compact sets.
+
+Choose a fixed $B>c_B$ sufficiently large. The counts $T_u$ are in $[0,B]$ in the following sense. In any square with marks, products of real polynomials nonnegative on that interval at any of the $T_u$ may be inserted while retaining positivity, with some finite increase in required order. The locations $u$ may depend on marks. To prove this first insert a product of factors $T_u$ and $B-T_u$. The former just adds a mark. For the latter use a partition into small cells translated by $u$, writing $b_U=\sup_{z\in U}w(z-u)$, with $\sum b_U\le B$ uniformly. Then
+\[
+  B-T_u=(B-\textstyle\sum b_U)+
+         \sum_U b_U(1-X_U)^2+
+         \sum_U\sum_{z\in U}(b_U-w(z-u)).
+\]
+This is an identity under the counts. Expanding any fixed product leaves nonnegative mark weights and squares. The sums converge by the cell bounds. A real polynomial nonnegative on $[0,B]$ is a sum of squares times products of the factors $t,B-t$. Indeed factor over the reals. Interior roots have even multiplicity, positive irreducible quadratics are sums of squares, and a linear factor of fixed sign can be oriented as a nonnegative linear combination of the endpoint factors. This proves the assertion. It gives the usual absolute bounds for polynomials of $T_u$ inside a square. For polynomials of several such counts a finite bound follows also by expanding in monomials and using the single-variable bounds successively.
+
+Let $p$ be a polynomial with $0\le p\le1$ on $[0,B]$. Define new moments by retaining each distinct site $x$ with weight $p(T_x)$, using the original count in $T_x$. More precisely insert the product of those factors over the distinct sites in a factorial moment. Repeated sites in ordinary moments still count once. Write primes for the new moments.
+
+\begin{lemma}\label{thin}
+For each fixed $p$, sufficiently many original moments give stationary thinned moments satisfying all the order-four conditions of \eqref{positivity}. In particular $0\le\gamma'\le\gamma$. With
+\[
+                 J_p=\sum_z w(z)p(T_z)
+\]
+we have $\rho'=\EE J_p$ and $\EE' T^2\ge\EE J_p^2$.
+\end{lemma}
+\begin{proof}
+Stationarity follows by translating all sites and the arguments of the local counts together. The polynomial positivity just proved gives nonnegative thinned factorial measures dominated by the originals. To check a square, use formal Bernoulli variables $I_z$ with means $p(T_z)$, independent for different $z$, with the multiplication rule $I_z^2=I_z$. This means just the polynomial substitution on multilinear monomials. Require the marked sites present by extracting their retention factors and setting their variables to one. In the expression inside the square, expand the remaining variables as
+\[
+                   I_z=p(T_z)+(I_z-p(T_z)).
+\]
+After collecting the distinct sets of centered variables, cross terms for different sets vanish under the substitution. Each diagonal term is a square multiplied by
+$\prod_{z\in S}p(T_z)(1-p(T_z))$ for its set $S$, and by the factors for the marks. Summing over such sets is a further sum over distinct marks, with the factor $1/|S|!$ for ordered indices. The coefficients of the squares are polynomials in the counts, with joint weights and coincidences handled as in the original moment expressions. Thus all terms are nonnegative by the preceding argument. These expansions use bounded degrees depending only on the tested order and $\deg p$. They apply first to compact tests by expansion in the site indices, with rapidly decreasing tails from $w$ controlled by the cell bounds. The stated second moment inequality follows also from the explicit extra term $\EE\sum_z w(z)^2p(T_z)(1-p(T_z))$.
+\end{proof}
+
+\section{A sequence with negligible joint cost}
+
+It suffices by \eqref{finite} to bound $A_{L_0}$ by a constant times $\en_R+\Delta$ at some finite $R$ and order. Suppose this is impossible. Take a sequence of stationary data of orders tending to infinity with $\rho\ge c_B/2$ and
+\begin{equation}\label{bad}
+             q=A_{L_0}>0,\qquad
+             \en_{R_n}+\Delta=o(q),\qquad R_n\longrightarrow\infty .
+\end{equation}
+We suppress sequence indices except where needed. Then $q\to0$. Indeed $q$ is bounded, and on any convergent subsequence of the first four moment measures both support restrictions hold in the limit. Use the independent cell bounds for vague compactness and convergence on Schwartz tests, also giving distributional convergence of the nonnegative transforms. The square tests and ordinary coincidence rules persist. By the sharp union theorem \cite[Theorem 1]{sharp} the limiting intensity is $c_B$ and all squared distances are in $(3/2)\Z$. Test against a continuous compact majorant of $\dB^2\ind_{|v|\le L_0}$ vanishing on these shells. This gives the claim.
+
+The estimates \eqref{finite} and \eqref{w} now give
+\begin{align}
+  |\rho-c_B|+\spect &\ll q, &
+  A_L&\ll(1+L)^{180}q,\label{bound}\\
+  V=\EE(T-c_B)^2&\ll q, &
+  \int |h|^2|\wh w(h)|^2\dd\wh\gamma(h)&=o(q).\label{slow}
+\end{align}
+For the last assertion the integral with $|h|^4$ is $o(q)$ by \eqref{bad} and the support of $\wh w$. Remove the mass at zero and use Cauchy--Schwarz with $\EE(T-\rho)^2=O(q)$. Conversely
+\begin{equation}\label{lower}
+                         \liminf V/q>0 .
+\end{equation}
+Indeed use the rare-edge estimate \cite[Lemma 4 and Section 4]{tilt} with $L=L_0$ and this $w$. It gives $A_{L_0}\le C(V+\en_R)$ for fixed finite $C,R$. It is here that strict separation $c_A<c_B$ first enters.
+
+\begin{lemma}\label{sample}
+We have
+\begin{align}
+  \EE\sum_z w(z)(T_z-T)^2&=o(q),\label{move}\\
+  \EE\sum_z w(z)(T_z-c_B)^2&=O(q).\label{move2}
+\end{align}
+For any fixed polynomial $p$ with $p(c_B)=1$ and $p'(c_B)=0$, and any fixed polynomial $P$,
+\begin{equation}\label{flat}
+              \EE P(T)\big(J_p-Tp(T)\big)=o(q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For deterministic $u$ the second moment of $T_u-T$ is bounded by $|u|^2 o(q)$ by \eqref{slow} and the Fourier formula. Derivatives in $u$ of orders one through nine have second moments $o(q)$ uniformly by the same calculation with frequency factors. We give the sampling detail to use these estimates when $u$ is a site. In a unit cube $D$ use the Sobolev evaluation bound with nine derivatives on a slightly larger cube $D^+$. With a site $z$ marked in $D$, apply this bound to the smooth field $u\mapsto T_u-T$ in the Hilbert space of linear counts at this mark. More precisely the bound is on the squared norm at $u=z$ by a constant times the integral of the squared norms of the derivatives up to order nine on $D^+$. Smoothness follows from the uniform cell estimates at a mark. Integrate over those marks. Each resulting square with the number of marks in $D$ as factor is bounded by a fixed multiple of its unmarked square by partitioning $D$ into small cells and using $(1-X_U)^2$. Thus
+\[
+            \EE\sum_{z\in D}(T_z-T)^2
+                  \le (1+\sup_{u\in D}|u|^2)o(q)
+\]
+uniformly in $D$. Summing with the decreasing weight gives \eqref{move}. The same argument for $T_u-c_B$ gives \eqref{move2}, or use \eqref{move} and the small-cell bound with $(T-c_B)^2$.
+
+For \eqref{flat}, $p(a)-p(b)$ is $a-b$ times a sum of terms with a factor $a-c_B$ or $b-c_B$ because the divided difference vanishes at $(c_B,c_B)$. Set $a=T_z,b=T$. Apply Cauchy--Schwarz with the mark $z$ and weight $w(z)$, using \eqref{move} for the first factor and \eqref{move2} or $\EE T(T-c_B)^2\le BV$ for the second. Remaining fixed polynomial factors cost bounded constants by Section 3.
+\end{proof}
+
+\section{The density seen from an exceptional pair}
+
+\begin{lemma}\label{rare}
+Let $H$ be a fixed nonnegative smooth compact function of two sites supported off $|x-y|^2\in(3/2)\Z$. For any polynomial $p$ with $0\le p\le1$ on $[0,B]$,
+\begin{equation}\label{rarebd}
+         \limsup_n q^{-1}\EE\sum_{x,y}H(x,y)p(T_x)
+                         \le C_H\max_{[0,c_A]} p ,
+\end{equation}
+where $C_H$ is independent of $p$.
+\end{lemma}
+\begin{proof}
+Write $M=\sum_{x,y}H(x,y)$. By \eqref{bound}, $m=\EE M\le C_H q$ since $\dB$ is bounded below on the support. Pass to any subsequence on which $m/q$ converges. If its limit is zero the assertion follows by polynomial positivity. Otherwise normalize by $m$ and retain the two distinguished marks as in the proof of \cite[Lemma 4]{tilt}. We give the additional details needed for higher moments.
+
+The normalized laws have subsequential limits on compact tests of every fixed order. They retain the cell bounds and all marked squares, and have ordinary coincidence rules including the distinguished marks. Every physical pair obeys the union restriction by \eqref{bad} and the cell estimates with that pair marked. Each individual frequency of a free site has the corresponding restriction, including its multiplier identity. Indeed for any Schwartz count $L_f$ whose compactly supported transform is off the frequency shells or a multiple of $e(3|h|^2)-1$, 
+\[
+            \EE M |L_f|^2\le C_H'\EE |L_f|^2=o(q).
+\]
+Use the cell argument of \cite[Section 3]{tilt}. After the normalization this count is null. Pairing with any fixed number of further counts is allowed by Cauchy--Schwarz since the available order tends to infinity. The same holds with arbitrary test weights on the distinguished pair.
+
+Consequently $xy$ is of type $\sA$, and all the free sites have mutually integral squared distances. For the latter, as in \cite[Lemma 4]{tilt}, mark two additional sites $z,t$. The forced sites $z-8(x-z),t-8(y-t)$ would have a forbidden mutual distance if $zt$ had nonintegral squared length. The resulting restriction on each pair passes to every order by the cell bounds.
+
+Write $\ell_i$ for the normalized limit of the $i$th moment of $T$, with $\ell_0=1$. In any moment of the limiting data, each weight $w$ in such an insertion may be translated independently. This follows by the gap and bounded polynomial argument in \cite{tilt}. It also holds with the weight centered at the distinguished site $x$. To see this last assertion, condition on the marks before using the gap, or approximate translations depending on $x$ on the compact set of marks by step functions, using the cell bounds. Thus the limits of the moments of $T_x$ in \eqref{rarebd} use the same $\ell_i$.
+
+Insert $T^i$ into the limiting free moments and forget the distinguished marks. These are nonnegative moments and satisfy the marked squares since the inserted sites are further marks. All free-slot support restrictions persist. Average over expanding balls of common translations and take a stationary subsequential limit of the moments through four, by the uniform cell bounds. The zeroth moment is $\ell_i$ and the intensity $\ell_{i+1}$, the latter by evaluating $T$ before and after averaging. If $\ell_i>0$ the strict branch of the union theorem \cite[Lemma 3]{tilt} gives $\ell_{i+1}\le c_A \ell_i$ after normalization. When $\ell_i=0$ the same conclusion follows from $0\le \ell_{i+1}\le B \ell_i$ by polynomial positivity. Thus $\ell_i\le c_A^i$.
+
+The $\ell_i$ are moments of a probability measure on $[0,B]$. In fact the functional on polynomials has value one at one and is positive on all polynomials nonnegative on that interval by Section 3, hence bounded in the uniform norm and represented by a measure. The power bound confines its support to $[0,c_A]$. This proves \eqref{rarebd} on the subsequence and hence in general.
+\end{proof}
+
+\section{Selecting the threshold}
+
+Return to the original laws before conditioning. After a subsequence there is a finite measure $\zeta$ on $[0,B]$ such that
+\begin{equation}\label{zeta}
+      q^{-1}\EE (T-c_B)^2 P(T)
+                           \longrightarrow \int P\dd\zeta
+\end{equation}
+for every polynomial $P$. Indeed use boundedness from \eqref{slow} and polynomial positivity, then a diagonal subsequence on monomials and uniform approximation. By \eqref{lower} the measure has positive mass.
+
+Choose $c_A<s<c_B$ with $\zeta(\{s\})=0$. There is a sequence of real polynomials
+\begin{equation}\label{p}
+                p_j(t)=1-(t-c_B)^2 b_j(t)^2
+\end{equation}
+with the following properties on $[0,B]$:
+\begin{enumerate}
+\item $0\le p_j\le1$ and the $b_j$ are uniformly bounded,
+\item $p_j\to0$ uniformly on $[0,c_A]$ and $p_j\to\ind_{t>s}$ pointwise off $s$,
+\item $b_j\to0$ near $c_B$, uniformly in a fixed neighborhood.
+\end{enumerate}
+To construct them take continuous cutoffs $\theta_j$ equal to one below $s-\epsilon_j$, zero above $s+\epsilon_j$, with $0\le\theta_j\le1$ and $\epsilon_j\downarrow0$ sufficiently small. Approximate $\theta_j(t)/(c_B-t)$, extended by zero, uniformly by polynomials with errors tending to zero. Divide each approximation by one plus $B$ times its error bound. This ensures $|(t-c_B)b_j(t)|\le1$ and gives all three properties.
+
+Thin with $p_j$ from Lemma~\ref{thin}, keeping $j$ fixed while taking $n\to\infty$. Use primes for the quantities of the resulting law. We claim
+\begin{align}
+  |\rho'-c_B|+\spect'&=O(q),\label{reg}\\
+       \lim_{j\to\infty}\limsup_n Q'/q&=0 ,\label{little}
+\end{align}
+where the constant in \eqref{reg} can be taken independent of $j$ for all sufficiently large $n$ depending on $j$.
+
+Indeed $0\le\rho-\rho'=\EE\sum_z w(z)(1-p_j(T_z))\ll q$ by \eqref{move2} and the uniform bound on $b_j$. In particular $\rho'\ge c_B/2$ eventually. We have $A'_{L}\le A_L$ by Lemma~\ref{thin}. Thus \eqref{finite} gives \eqref{reg}. For any fixed $L$ use a test $H$ as in \cite[Section 3]{tilt} to get
+\[
+  A'_L\le C_L\left(\en_{R_n}+
+         \EE\sum_{x,y} H(x,y)p_j(T_x)p_j(T_y)\right)
+       \le C_L\left(\en_{R_n}+\EE\sum_{x,y}H(x,y)p_j(T_x)\right).
+\]
+Here the joint cost is used only on the physical side, with the original $\gamma$ dominating $\gamma'$. For example take a smooth cutoff equal to one near all exclusive $\sA$ shells up to $L$ and supported off the second family, times an integral-one weight at the first site. On the remaining set $\dB^2$ is bounded by a constant times $d^2$. The last inequality uses polynomial positivity with the two sites marked. By \eqref{rarebd}, the successive limits give zero for $A'_L/q$. The part of $Q'$ at distances above $L$ is $O(L^{-20}q)$ by dyadic summation using $A'_{r}\le A_r$ and \eqref{bound}. This proves \eqref{little}.
+
+\section{Contradiction}
+
+On the thinned law apply \eqref{mean}, \eqref{reg} and \eqref{little}. We obtain
+\begin{equation}\label{up}
+         \limsup_{j\to\infty}\limsup_n
+           q^{-1}\big(\EE' T^2-c_B\EE' T\big)\le0 .
+\end{equation}
+Write $p=p_j$. On the other hand
+\begin{align*}
+    \EE'T^2&\ge\EE J_p^2
+       \ge\EE (Tp(T))^2+2\EE \,Tp(T)\big(J_p-Tp(T)\big)\\
+       &=\EE (Tp(T))^2+o_j(q),\\
+    \EE'T&=\EE T p(T)+o_j(q).
+\end{align*}
+The second inequality uses a square of counts of fixed finite degree. The errors follow from \eqref{flat} and are little-oh as $n\to\infty$ for each fixed $j$. For clarity set
+\[
+        D_j(t)=\frac{(tp_j(t))^2-c_Btp_j(t)-c_B(t-c_B)}
+                                  {(t-c_B)^2} .
+\]
+This is a polynomial by \eqref{p}. More explicitly,
+\[
+                 D_j(t)=1-t b_j(t)^2\big(t(1+p_j(t))-c_B\big).
+\]
+It is bounded uniformly in $j$. Since $\EE(T-c_B)=\rho-c_B\ge-o(q)$, \eqref{zeta} gives
+\[
+     \liminf_n q^{-1}\big(\EE'T^2-c_B\EE'T\big)
+                                   \ge\int D_j\dd\zeta .
+\]
+For $t<s$ the integrand tends to $c_B/(c_B-t)\ge1$. For $t>s$ it tends to one, including at $c_B$ by the choice of $b_j$. The threshold has zero $\zeta$ mass. Dominated convergence therefore gives a lower bound $\zeta([0,B])>0$ in the limit. This contradicts \eqref{up}, proving Theorem~\ref{main}.
+
+\section*{What remains}
+
+The two families on the right of \eqref{result} can both be present in formal data. The result says that admitting the extra family costs at most a constant factor in one direction of a comparison of errors, provided both variables are used. Nothing forces the joint error to vanish. The proof also gives no small absolute constant. Its use of the higher moments is finite by contradiction and makes no numerical prediction about the first successful level.
+
+\begin{thebibliography}{W}\raggedright
+\bibitem[F]{finite} \emph{A finite-range quadratic comparison}, companion draft,
+\texttt{general16/uniqueness/lines/shear/arc/quant/finite/finite.pdf}.
+\bibitem[Q]{quad} \emph{A quadratic estimate for the density of sphere packings in dimension sixteen}, companion draft,
+\texttt{general16/uniqueness/lines/shear/arc/quant/quadratic.pdf}.
+\bibitem[T]{tilt} \emph{Finite penalties for the two shell conditions}, companion draft, \texttt{general16/uniqueness/torus/mixture/tilt/tilt.pdf}.
+\bibitem[U]{sharp} \emph{A sharp fourth-order bound on two families of shells}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/trio/trace/split/sharp/sharp.pdf}.
+\end{thebibliography}
+\end{document}

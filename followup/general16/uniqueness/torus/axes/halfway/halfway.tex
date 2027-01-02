@@ -1,0 +1,595 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An obstruction for oriented midpoints},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}ORIENTED MIDPOINTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\HHarm}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PiP}{\Pi_+}
+\newcommand{\Bs}{\mathsf S}
+\newcommand{\Bt}{\mathsf T}
+\newcommand{\ddg}{\operatorname{diag}}
+\newcommand{\C}{\mathbb C}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} An obstruction for oriented midpoints}\\[4pt]
+{\large\sffamily\color{ink} When a rotation average hides a negative square}\\[8pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 2 January 2027}
+\end{center}
+\begin{abstract}
+A numerical experiment for sphere packing in dimension sixteen
+used squares of pair counts located at the midpoint and quadratic
+in the displacement direction. We show that this whole class of
+tests, even with arbitrary radial and spatial dependence and the
+full marked conditions through six points, cannot certify the
+Barnes--Wall density. The ten-label formal law that proves this
+has a negative square of the specified kind in fixed orientation.
+Averaging over rotations makes all the required forms positive
+semidefinite. The proof reduces the sign to two weighted counts
+on eight integral and eight half-integral coordinates.
+\end{abstract}
+
+\section{The test and the example}
+Use the stationary moment problem of \cite{tenth} with minimum
+distance $\sqrt3$. All moment measures on distinct sites through
+order six are nonnegative, symmetric, translation invariant and
+supported on separated tuples. The empty mass is one. In addition
+to identifying repeated sites in products, impose all affine
+squares with zero to four marked sites, summed over distinct
+choices of the marks. Now impose $\EE|P|^2\ge0$ for arbitrary sums
+of constants, site counts and pair counts of the following two kinds:
+\begin{align}
+ &\sum_{x\ne y} f((x+y)/2,|x-y|)\,H(y-x),\qquad \deg H\le2 ,
+                                                        \label{mid}\\
+ &\sum_{x\ne y} f(x,|x-y|)\,H(y-x),\qquad \deg H\le5 .\label{end}
+\end{align}
+The weights $f$ are arbitrary bounded Borel functions of bounded
+support and $H$ is a polynomial. There is no common range bound.
+In \eqref{mid} odd terms cancel. The two locations matter because
+a modulation at a midpoint can have arbitrarily high angular
+degree when measured from an endpoint.
+
+\begin{theorem}\label{main}
+There are formal data satisfying all these conditions with density
+\[
+                        \frac{32805}{32768}=1.001129150390625
+\]
+times Barnes--Wall. One can use the ten-label example of \cite{holes}
+with uniform shift and uniform rotation. Without the rotation it
+passes the scalar midpoint tests and fails a quadratic midpoint
+square on contacts.
+\end{theorem}
+
+This is an obstruction for Euclidean tests. The data do not describe
+a packing. The fourth-order problem with arbitrary pair squares is
+open. For the endpoint alone the threshold for this example is ten,
+as proved in \cite{tenth}.
+
+\subsection*{Notation and previous computations}
+Index the sixteen coordinates by $i\in\F_2^4$. Let $\cA$ be the code
+of affine linear functions and $\cD=\cA^\perp$ the code of Boolean
+polynomials of degree at most two. The latter description follows
+by orthogonality and dimension. Set
+\[
+ B=2\Z^{16}+\cD+\{0,\ones/2\},\qquad
+ G=B^*=\{a+h/2:\ a\in\Z^{16},\ \sum a_i\text{ even},\
+                         h\in\cA\}.
+\]
+Then $2G\subset B\subset G$ and $B$ has covolume sixteen. In
+$P=G/B$ the label of $a+h/2$ is $(l,s)$ where $l$ is the linear
+part of $h$ and $s=\sum a_i i$. Its squared norm modulo two is
+$q(l,s)=l\cdot s$. Use $b$ for the polar form and
+$\chi_g(v)=(-1)^{b(g,v)}$ for the characters, also writing a lift
+for its label. Put $D=\{q=1\}$, of size $120$.
+
+The table assigns the same commuting idempotent $X_i$ to every site
+of a class $i\in P$. Distinct labels can coexist only at difference in
+$D$. Give an affinely independent allowed set of $j$ labels weight
+$p_j$ where $p_0=1$ and
+\[
+ p_{j+1}/p_j=(10-j)/d_j,\qquad
+                      (d_0,\ldots,d_5)=(256,120,56,27,16,10).
+\]
+All other monomials have weight zero after removing repetitions.
+Use a uniform shift modulo $B$. The required marked tests and
+moment conditions hold by \cite[Theorem 1]{holes}. The number density
+is $10/16$, whereas the Barnes--Wall target is $(4/3)^8/16$.
+Each rotation preserves these facts.
+
+Write $N=\sum_i X_i$. The identities $\EE (N-10)X_S=0$ through
+$|S|\le3$ allow us to replace $N$ by ten in a linear count and
+$NX_i$ by $10X_i$ in a quadratic count tested against any row
+through degree two. By \cite[Lemma 3]{tenth} the sums of
+degree-at-most-five polynomials on any odd shell of a label
+$v\in D$ are independent of $v$. Thus each \eqref{end} reduces,
+at fixed phase, to affine terms by the same identities.
+Even shells contribute only single-label terms.
+
+For each translation character $h\in P$ use the pair coordinates
+\[
+                 Z_v(h)=\sum_{i\in P}\chi_h(i)X_iX_{i+v}
+                              \qquad(v\in D).
+\]
+We use the following facts from \cite[Section 3]{tenth}. The moment
+form on the linear and quadratic rows of each $h\ne0$ is positive
+semidefinite. At $h=0$ the centered covariance of the $120$ rows
+$Z_v(0)$ divided by $256p_2$ is
+\begin{equation}\label{K}
+ K=-\tfrac{10}{7}\Pi_++\tfrac{50}{21}\Pi_-
+      =\tfrac{10}{9}\Id+\tfrac{10}{63}\WW_D-\tfrac5{252}J.
+\end{equation}
+Here $\WW_D=(\chi_v(w))_{v,w\in D}$ and $J$ is the all-one matrix.
+The projections $\Pi_+=(8\Id-\WW_D)/24$ and
+$\Pi_-=\Id-\Pi_+-J/120$ have ranks $35$ and $84$.
+For example, substituting $u=1/7,A=0,C=1/27$ in the zero block
+there gives the two displayed eigenvalues. The constant component
+is removed by centering because $N$ is fixed in the available
+moments. The linear row $N$ has zero centered contribution.
+
+\section{Fourier decomposition and residue classes}
+
+Expand the counts as Fourier series in the shift modulo $B$.
+For bounded windows this is ordinary Parseval applied to the
+finitely many label coefficients. All the moment matrices are
+finite, so the resulting series of expected squares converge
+absolutely even before positivity. For a spatial frequency
+$\xi\in G$, the rows have translation character $h=\xi\bmod B$.
+In \eqref{mid} the contribution of the squared displacement shell
+$m$ to the coefficient at $v$ is, apart from the Fourier weight,
+\begin{equation}\label{twist}
+    \sum_{\substack{y\in v\\ |y|^2=m}} e^{\pi i \xi\cdot y} H(y).
+\end{equation}
+Indeed moving the anchor to its midpoint gives the displayed
+half-phase. Only $\xi\in B$ remains to be checked, and there the
+phase is a sign. We may check the centered covariance separately
+at each frequency, since the additional squared means are
+nonnegative. On rotating a component of the law, rotate the
+frequency and displacement in all spatial weights as well.
+
+\begin{lemma}\label{twists}
+For $\xi\in B$ and $v\in D$ the following statements hold on every
+odd shell.
+\begin{enumerate}
+\item For $\xi=2g\in2G$ the scalar sum is the shell size times
+$\chi_g(v)$ and the traceless quadratic sum vanishes.
+\item For $\xi\notin2G$ the scalar sum vanishes. The quadratic sum
+also vanishes unless $|\xi|^2$ is divisible by four.
+\item In the remaining case use an orthogonal automorphism of $B$
+to arrange $\xi=2e_0+2g$, $g\in G$. For a traceless quadratic
+$H(y)=y^\T T y$ put $D_i=T_{ii}$ and
+\[
+               F_l=\tfrac14\sum_i(-1)^{l\cdot i}D_i .
+\]
+Then \eqref{twist} at $v=(l,s)$ equals
+$c_m\chi_g(v) F_l$ with $c_m$ depending only on the squared
+length. In particular $c_3\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The first item follows by the vanishing of the degree-two shell
+sum in \cite[Lemma 3]{tenth}. For the rest, consider on $\R^{16}$
+the signs $S_a$ with diagonal $(-1)^{a\cdot i}$ and the coordinate
+translations $T_c$ by $c\in\F_2^4$. All preserve $B,G$ and act
+trivially on $G/B$ and $B/2G$. For the first quotient use the
+label formula. The signs change the syndrome by the sum of indices
+in an intersection of affine hyperplanes, which vanishes. A
+translation changes the half-mask at most by complementation and
+preserves the syndrome. For the second quotient, half the difference
+of a vector of $B$ and its signed image belongs to $G$ since the
+integral part sums to an even integer on each affine hyperplane.
+For a translation use that the binary difference of a quadratic
+function under translation is affine. The full coordinate sum of
+the difference is zero and every affine mask has weight divisible
+by four, so again half the difference belongs to $G$.
+
+For any $y$ in an odd label $v$ the map
+\[
+           (a,c)\longmapsto S_aT_c y-y \pmod {2G}
+\]
+is an isomorphism onto $B/2G$. It is independent of the lift $y$
+and additive by the preceding actions, with the commutator sign
+invisible modulo $2G$. To check injectivity choose a representative
+of squared norm three. It has eight coordinates $\pm1/2$ and a
+single coordinate $\pm1$. If fixed modulo $2G$, its half-sum and
+half-difference with its image are both in $G$. Their squared norms
+sum to three, so one is zero since $G$ has minimum squared norm
+two. The unique unit coordinate then forces $c=0$, and the nine
+nonzero positions preclude a constant sign there for any $a\ne0$.
+Both groups have size $256$.
+
+The dot product modulo two on $B/2G$ is nonsingular by duality.
+Thus under conjugation by $S_a T_c$, the symmetric matrix
+\[
+       M_{\xi,v,m}=\sum_{\substack{y\in v\\ |y|^2=m}}
+                             (-1)^{\xi\cdot y} yy^\T
+\]
+transforms under one character, and the characters for all $256$
+residues of $\xi$ are distinct for fixed $v$. In particular the
+trace vanishes outside $2G$, proving the scalar assertion.
+For $\xi=2e_0$, the signs $S_a$ commute with $M_{\xi,v,m}$
+and translation by $c$ multiplies it by $(-1)^{l\cdot c}$.
+It is therefore diagonal with entries proportional to
+$(-1)^{l\cdot i}$. The factor is independent of $v$ since linear
+coordinate permutations fixing zero are transitive on
+$l\cdot s=1$. At $m=3$ the diagonal factor is $-32$. Indeed the
+two complementary half-masks each have $256$ representatives.
+At a given position the sum of coordinate squares is $64$ inside
+that mask and $32$ outside, with sign negative when the mask
+contains zero. Replacing $\xi$ by $\xi+2g$ contributes
+$\chi_g(v)$.
+
+It remains to identify all other possible characters. The $4320$
+minimal vectors of $B$ have one of three shapes, namely one entry
+$\pm2$, four entries $\pm1$ on an affine plane, or sixteen entries
+$\pm1/2$ with negative signs in $\cD$. They are equivalent under
+orthogonal automorphisms of $B$. Here are explicit generators
+sufficient for this assertion. Use affine coordinate permutations,
+sign changes by any word of $\cD$, and normalized Walsh transforms
+on two of the four binary coordinate indices, applied identically
+on each fiber. The sign changes preserve $B$ by its displayed
+formula and realize all patterns on a plane. The partial Walsh
+transform sends a doubled coordinate to a signed plane, and the
+all-half vector to a plane. To check a plane indicator, project
+its support to the untouched two indices. If this has rank zero
+one obtains a doubled coordinate. At rank one two parallel two-point
+fibers give a signed plane. At rank two each fiber is a singleton,
+and the signs on the resulting half-vector are given by a binary
+quadratic polynomial. These checks suffice because the indicators
+of affine planes span $\cD$ (use the multilinear monomials of
+degree at most two). Applying the transforms on both pairs of indices
+gives the full normalized Walsh transform.
+
+The quadratic form $|\xi|^2/2\bmod 2$ on $B/2G$ is nonsingular.
+Any one class contains at most $32$ minimal vectors since, except
+for opposites, these must be mutually orthogonal by the minimum
+of $2G$. There are at most $135$ nonzero singular classes by the
+binary quadratic count (the Walsh sum has absolute value $16$).
+Thus the $4320$ vectors represent all $135$ such classes. Each
+corresponding matrix at $m=3$ is nonzero for every $v$, by the
+transitivity just proved and the calculation at $2e_0$. These
+$135$ distinct characters fill the traceless symmetric matrices.
+The remaining characters therefore have zero matrix for every $m$.
+\end{proof}
+
+\section{A rotation average}
+
+For $\xi=2g$ it suffices to test the vector
+$(\chi_g(v))_{v\in D}$ on \eqref{K}. For $q(g)=1$ the result is
+zero. Indeed this is a Walsh column and the two squared projected
+lengths are $224/3$ and $224/5$. For a nonzero singular label it
+has no $\Pi_+$ projection by orthogonality of the full Walsh
+matrix with the $-16$ eigenspace supported on $D$. The zero label
+is constant. This proves positivity for all scalar midpoint
+expressions without averaging the orientation.
+
+Now take $\xi=2e_0+2g$ as in Lemma~\ref{twists}, and let
+$(k,t)$ be the label of $g$. In checking \eqref{K} we use a
+single effective traceless matrix $T$ at this spatial frequency:
+for each radial shell absorb $c_m$ into its matrix coefficient
+and sum. It suffices to use real symmetric matrices by separating
+real and imaginary parts. Write $w_{(l,s)}=\chi_g(l,s)F_l$.
+Direct summation gives
+\begin{equation}\label{diag}
+ \tfrac{63}{80} w^\T K w =
+ \begin{cases}
+  15\sum_i D_i^2-16D_t^2,& k=0,\\
+  7\sum_i D_i^2+7F_k^2+
+           8\sigma\sum_i(-1)^{k\cdot i}D_i^2,&k\ne0,
+ \end{cases}
+ \quad \sigma=(-1)^{k\cdot t}.
+\end{equation}
+For instance $\|w\|^2=8\sum_l F_l^2$. If $k\ne0$, its sum is
+$-8\sigma F_k$ and its Walsh form is
+$64(F_k^2+\sigma\sum_l F_lF_{k+l})$. For $k=0$ the sum is
+$32D_t$ and the Walsh form is $64\sum_l F_l^2$.
+The first row of \eqref{diag} is nonnegative by $\sum D_i=0$.
+In the second row there are eight diagonal coefficients $15$ and
+eight coefficients $-1$ besides the term $7F_k^2$. A diagonal
+matrix supported on two of the latter positions with opposite
+entries gives a strictly negative value. For example take $g$
+of squared length three and a test at $m=3$. The spatial frequency
+can be isolated in a fixed orientation by using the inverse
+Fourier transform of a bump supported near $\xi$ in the midpoint
+variable. By truncation a bounded test still gives negativity.
+
+\subsection*{Condition on the frequency direction}
+For the second row of \eqref{diag}, set $u=\xi/|\xi|$.
+With a Haar rotation $R$, first condition on $Ru$. At this
+direction and a fixed squared frequency, the effective test matrix
+in external coordinates is fixed. The remaining average is over
+the rotations and reflections of $u^\perp$ on the matrix argument
+of \eqref{diag}. There are three orthogonal summands:
+\[
+  \R(uu^\T-\Id/16),\qquad \{uv^\T+vu^\T:v\perp u\},\qquad
+                   \operatorname{Sym}_0(u^\perp).
+\]
+Here the last space consists of traceless symmetric matrices on
+$u^\perp$. They are inequivalent irreducible representations of
+$\mathrm O(15)$, the harmonics of degrees zero, one and two.
+Thus the averaged operator on each is its trace there divided by
+the dimension. In summing contributions on a fixed frequency sphere,
+the three external spaces are the same at each given $Ru$. It is
+therefore enough that each of the three traces sums to a
+nonnegative number on that sphere.
+
+The last trace is always positive. The total trace in the second
+row of \eqref{diag} is $112\cdot15/16+7=112$. The quadratic form
+is bounded above by $22\sum D_i^2$. On a unit matrix in the first
+summand this bounds the first trace by $22$. On the orthonormal
+basis $(uv^\T+vu^\T)/\sqrt2$ formed using an orthonormal basis
+$v$ of $u^\perp$, the sum of squared diagonal norms is
+$2\sum_i u_i^2(1-u_i^2)\le2$, so the second trace is at most $44$.
+
+Call the coordinates of coefficient $-1$ the first block and those
+of coefficient $15$ the second. Let $A,B'$ be the sums of squared
+coordinates of $\xi$ in these blocks respectively and $X,Y$ the
+sums of fourth powers. Put $M=A+B'$. Substituting the diagonal of
+$uu^\T-\Id/16$ and summing over the vector basis above gives the
+first two traces as $16S/(15M^2)$ and $2V/M^2$, with
+\begin{align}
+ S &= 15Y-X-M(15B'-A)/8+7(M^2+(A-B')^2)/16,\label{scalar}\\
+ V &= M(15B'-A)-(15Y-X)+7AB'/4 .\label{vector}
+\end{align}
+In particular the $7F_k^2$ contribution in the vector formula
+uses $1-((A-B')/M)^2=4AB'/M^2$.
+
+\subsection*{The two blocks on a whole shell}
+
+Put $j=|\xi|^2/4$. The coordinates of $\xi$ are integral, with
+odd positions given by the nonconstant half-mask $k\cdot i+c$
+of $g$. Since $j=1+2g_0+|g|^2$ we have
+$\sigma(-1)^{k\cdot i}=(-1)^{j-1+\xi_i}$.
+Thus the first block consists of the even coordinates for $j$
+even and of the odd ones for $j$ odd.
+
+For each nonzero singular class of $B/2G$ we may separately use
+the same normal form $2e_0+2G$, by the invariance of the rotation
+average. For each of the thirty nonconstant masks, take all vectors
+of these parities at squared norm $4j$. Exactly half satisfy the
+remaining even-sum condition on the integral part of $g$. Changing
+the sign of one odd coordinate interchanges the choices and leaves
+the trace formulas unchanged. The contribution with $k\ne0$
+therefore reduces to the following lemma. We divide the coordinates
+by two, which scales both formulas by the same positive factor.
+
+\begin{lemma}\label{positive}
+For $j\ge2$ sum \eqref{scalar} and \eqref{vector} over the squared
+norm $j$ shell of
+\[
+                        \Z^8\times(\Z+1/2)^8 ,
+\]
+using the integral block first when $j$ is even and last otherwise.
+Both sums are positive.
+\end{lemma}
+
+The minimum of the second factor has squared norm two. Thus
+Lemma~\ref{positive}, applied at every frequency, completes the
+proof of Theorem~\ref{main}. All arguments concern sums of traces
+for the centered covariance. Averages of the squared means only
+add nonnegative terms.
+
+\section{Positivity of the two trace sums}
+\begin{proof}[Proof of Lemma~\ref{positive}]
+We bound the nonspherical terms by elementary theta estimates.
+In this section $M$ is the squared norm of the variable in the last
+display. Define
+\[
+       Z=8(B'-A),\qquad
+       H=15Y-X-\tfrac76 M^2-\tfrac3{10} MZ
+                   +\tfrac7{16}\big((A-B')^2-M^2/9\big).
+\]
+These are homogeneous harmonics of degrees two and four respectively,
+by taking the Laplacian. The signs to be summed have the decompositions
+\begin{equation}\label{harm}
+   S=\tfrac79 M^2+\tfrac7{40}MZ+H,\qquad
+   V=\tfrac{56}{9}M^2+\tfrac7{10}MZ-H .
+\end{equation}
+On the unit sphere $|Z|\le8$, $|H|\le20$, for either block order.
+
+\paragraph{The main term.}
+Write $E(i)$ for the number of vectors of squared norm $i$ in
+$\Z^8$ and $O(i)$ for the same in $(\Z+1/2)^8$. With
+$\sigma_3(i)=\sum_{d\mid i}d^3$, zero at nonintegral arguments,
+for $i\ge1$ we have
+\begin{align*}
+ E(i)&=16\big(\sigma_3(i)-2\sigma_3(i/2)+16\sigma_3(i/4)\big),\\
+ O(i)&=256\big(\sigma_3(i/2)-\sigma_3(i/4)\big).
+\end{align*}
+For example, with $q_0=e^{\pi i\tau}$ the generating functions
+including the constant terms are
+\[
+ \frac{E_4(\tau/2)-2E_4(\tau)+16E_4(2\tau)}{15},
+       \qquad \frac{16}{15}\big(E_4(\tau)-E_4(2\tau)\big)
+\]
+where $E_4=1+240\sum_{i\ge1}\sigma_3(i)q_0^{2i}$ is the normalized
+weight-four Eisenstein series. To see the identities, the theta
+series and the displayed forms transform under $\Gamma(2)$ by
+Poisson summation and the transformation of $E_4$ respectively.
+In detail, for the eighth powers of the three unary theta constants
+the modular generators permute them, the action factoring through
+the six permutations modulo two. For $E_4$ the same conclusion
+about invariance under $\Gamma(2)$ follows by conjugating by the
+scaling by two or by one half. All are holomorphic at the cusps.
+The first three coefficients in $q_0$ agree, being $1,16,112$
+and $0,0,256$. A difference vanishing to order three gives, on
+multiplying the six modular transforms, a full modular form of
+weight $24$ and order at least three in $q_0^2$ from the identity
+and the unit translation alone. It vanishes by division by the
+square of the modular discriminant.
+
+In particular $E(i)\ge12i^3$ since
+$\sigma_3(i)-\sigma_3(i/2)\ge i^3$ and
+$\sigma_3(i/2)\le(3/2)(i/2)^3$. Also $O(i)\ge32i^3$ for even
+positive $i$. For $j\ge8$, at least $j/8$ even integers $i$ lie
+between $j/4$ and $3j/4$. The total shell size is consequently
+at least
+\[
+       (j/8)\cdot12\cdot32\cdot(3j^2/16)^3>j^7/4 .
+\]
+
+\paragraph{Harmonic remainder.}
+For a homogeneous harmonic $P$ of degree $l=2,4$ bounded on the
+unit sphere by $C$, the sum of $P$ on the shell of squared norm
+$j$ has absolute value at most
+\begin{equation}\label{theta}
+                2048\, C (2j)^h,\qquad h=(8+l)/2 .
+\end{equation}
+Indeed consider its theta series in $q_0$. Under the generators of
+the modular group at weight $2h$ one obtains, up to unit factors,
+theta series with half-integral shifts and additive characters.
+The shifts and characters are constant in each of the two
+eight-coordinate blocks. This follows directly by Poisson summation,
+which exchanges shifts and characters up to signs, and translation,
+which adds the shift plus the all-half vector to the character.
+In each series every nonzero vector has squared norm at least one.
+The origin has zero weight.
+
+Write $y=\Im\tau$ and take $y\ge\sqrt3/2$. For a term of squared
+norm $M\ge1$ we have
+\[
+       y^h M^{l/2} e^{-\pi y M}
+       \le (yM)^h e^{-\pi y M}
+       \le (2h/(\pi e))^h e^{-\pi y M/2}.
+\]
+The remaining Gaussian sum is bounded by the unshifted one
+by ordinary Poisson summation and is less than
+\[
+       \left(1+2\sum_{i\ge1}e^{-\pi\sqrt3\,i^2/4}\right)^{16}
+                  <(8/5)^{16}<2048.
+\]
+For the middle inequality use $i^2\ge 1+3(i-1)$.
+By reduction to the fundamental domain the resulting bound on
+$y^h$ times the absolute theta value holds throughout the upper
+half-plane. Extract the coefficient on the line $y=h/(\pi j)$
+to obtain \eqref{theta}.
+
+The sum of the last two terms in either part of \eqref{harm} is
+therefore bounded in absolute value by
+\[
+       2048\left(\tfrac7{10}\cdot 8\cdot 32+20\cdot64\right)j^6
+       <3\,000\,000\, j^6.
+\]
+The main term exceeds $(7/36)j^9$, enough for $j\ge256$.
+
+\paragraph{The finite check.}
+For $2\le j<256$ the accompanying \texttt{audit.py} uses
+integers only for the sign comparisons. Here is the full recipe.
+In doubled coordinates take $P_b=\sum_{i\equiv b\bmod 2} z^{i^2}$
+and $R_b=\sum_{i\equiv b\bmod 2}i^4 z^{i^2}$ through exponent
+$1020$, for $b=0,1$. Use $P_b^8$ and $8P_b^7R_b$ for the
+counts and fourth powers. For each split of $4j$ into block
+norms, multiply the fourth-power total of each block by the
+count of the other. The remaining terms use the product of the
+two counts. Sum \eqref{scalar} and \eqref{vector} with the block
+order determined by $j$. After division by $(4j)^2$ times the
+count, the minima are $91/480$ at $j=4$ and $28/9$ at $j=3$
+respectively. Both are positive.
+\end{proof}
+
+\paragraph{What remains.}
+The obstruction allows arbitrary Fourier resolution in the
+midpoint and arbitrary dependence on edge length. Extra harmonics
+at the midpoint, or combining it with higher harmonics from
+the endpoint, can change the conclusion. In particular one
+should keep the two angular cutoffs separate in a numerical search.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{tenth}
+Project draft, \emph{Two shells and the tenth harmonic},
+\texttt{../tenth/tenth.pdf}.
+\bibitem{holes}
+Project draft, \emph{Obstructions through six points for sphere
+packing in dimension sixteen}, \texttt{../../holes.pdf}.
+\end{thebibliography}
+\end{document}

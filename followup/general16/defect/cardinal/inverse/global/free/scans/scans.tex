@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A counterexample for the free signed energy},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE FREE ENERGY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\newcommand{\sY}{Y_a}
+\newcommand{\tc}{t_*}
+\newcommand{\Es}{\mathcal E}
+\newcommand{\rrho}{\rho_a}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}A counterexample for the free signed energy\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}A 256-WORD TEST IN DIMENSION SIXTEEN\quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+The stronger conjecture allowing arbitrary positions in the signed energy inequality is false. A periodic set from a binary code has less than $88\%$ of the conjectured energy, even with equal weights. We also bound the least coefficient of a Fourier correction strictly above $0.257$. The example has exactly thirty-two neighbors per site closer than two. The energy conjecture \emph{with} separation and the ordinary sphere packing problem remain open.
+
+\section{Statement}
+
+Use the signed cardinal function $C$ of \cite{card}, the banded modular kernel $M$ of \cite{price} normalized by $M(0)=1$, and $c=45/128$. For a periodic positive discrete measure $\mu$ with weights $b_x$, volume $V$ and mass $m$ per cell put
+\[
+  H[\mu]=\sum_{x\ \mathrm{per\ cell}}\sum_y b_x b_y H(y-x),
+               \qquad
+  \Es=C[\mu]-(1-c)\sum_{x\ \mathrm{per\ cell}}b_x^2.
+\]
+Use the entire periodic set for $y$, counting the diagonal. Recall \cite{critical}
+\[
+  \tc=\min\{t\ge0:\ \Es+tM[\mu]\ge16(c+t)m^2/V
+                      \text{ for every such }\mu\}.
+\]
+It is finite by \cite{price}. The sharp ordinary packing bound would follow from the case $t=0$ on separated supports alone, since $C(x)\le0$ at $|x|\ge2$.
+
+\begin{theorem}\label{main}
+There is a family $\sY$ of periodic sets with $256$ unit masses per cell, volume $V=256a^8$, and minimum squared distance $2a$, such that
+\begin{enumerate}
+\item at $a=11/8$ one has $\Es<0.88\cdot 16c m^2/V$,
+\item at $a=15/11$ one has $\Es+0.257 M[\mu]<16(c+0.257)m^2/V$, whence $\tc>0.257$,
+\item at $a=4/3$ already the diagonal and the pairs of squared distance below four give strictly less than $16c m^2/V$.
+\end{enumerate}
+\end{theorem}
+Part 3 even permits raising all the nonpositive interaction values beyond contact to zero. The proof uses explicit finite inequalities checked by interval arithmetic.
+
+\newpage
+\section{Construction and shell counts}
+
+Use the sixteen positions indexed by $w\in\F_2^4$ and the six quadratic monomials in order
+\[
+             (w_1w_2,w_1w_3,w_1w_4,w_3w_4,w_2w_4,w_2w_3).
+\]
+Choose the coefficient vector from the following list, written as integers with the first coefficient the least significant bit:
+\[
+                       0,\ 9,\ 19,\ 30,\ 39,\ 44,\ 53,\ 58 .
+\]
+Add to each resulting quadratic form all $32$ affine functions and take the truth tables. The set $D$ of binary words so obtained has size $256$. This is a Nordstrom--Robinson construction, cf.\ \cite{nr}. Only the following elementary checks are needed. From every word the numbers at Hamming distance $h$ are
+\[
+ \begin{array}{c|rrrrr}
+ h&0&6&8&10&16\\ \midrule
+ H_h&1&112&30&112&1 .
+ \end{array}
+\]
+The remaining counts vanish. The checker compares all ordered pairs directly. Alternatively, the polar matrix of the difference of any two distinct listed forms is nonsingular, as is seen by its Pfaffian $a_1a_4+a_2a_5+a_3a_6$ in the six difference coefficients. Each nondegenerate quadratic form plus a linear functional has sign sum $\pm4$ by squaring the sum and shifting one argument. Adding the constant bit gives both signs equally often. Within one affine family all nonconstant differences have weight eight.
+
+Use the set
+\[
+                  \sY=\sqrt{a/2}\,(D+2\Z^{16})
+\]
+with its stated cell and put $\rrho=16m/V=16/a^8$. Write $N_j$ for the number of sites at squared distance $aj$ from a fixed one, so $N_0=1$. Then
+\begin{equation}\label{shell}
+   \sum_j N_j q^{2j}
+    =\sum_h H_h\left(\sum_{k\ \mathrm{even}} q^{k^2}\right)^{16-h}
+                      \left(\sum_{k\ \mathrm{odd}} q^{k^2}\right)^h .
+\end{equation}
+All $j$ are integers. The counts from $j=0$ through five are
+\[
+                     1,\ 0,\ 32,\ 7168,\ 8160,\ 258048 .
+\]
+In particular at scale $4/3$ the $32$ vectors at squared distance $8/3$ are the only ones violating separation, while $7168$ others have length exactly two. This explains the value of retaining these short vectors in the free energy test.
+
+\newpage
+\section{The negative result without Fourier correction}
+
+Put $C_s=C(\sqrt{s})$. Since all the omitted terms are nonpositive at our three scales,
+\begin{equation}\label{primal}
+              \Es/m\le c+\sum_{j=2}^{10}N_j C_{aj} .
+\end{equation}
+For $a=4/3$ we may stop at $j=2$. Section~\ref{check} proves the following upper bounds. Both right columns are in units of energy per site.
+\[
+ \begin{array}{c|cc}
+     a & c+32 C_{2a}&\text{right side of \eqref{primal}}\\\midrule
+    4/3 &0.53812&0.51880\\
+    11/8&0.49849&0.38700\\
+    15/11&0.50849&0.41443
+ \end{array}
+\]
+Since $0.53812<c\cdot16(3/4)^8$ and $0.38700<0.88c\cdot16(8/11)^8$, these imply parts 1 and 3 of Theorem~\ref{main}. In particular the first-shell argument needs only the one scalar inequality $C_{8/3}<0.00583$.
+
+\subsection*{Consequences for equilibrium}
+
+The ground state results of \cite{free,critical} now have unconditional consequences, subject to the proofs in those drafts.
+\begin{itemize}
+\item The optimal density of mass for the free objective at $t=0$ is greater than $(1/16)/0.88$ by optimizing the mass scale in part 1. This is a density of mass with no spacing condition.
+\item At the first parameter $\tc$ with the sharp inequality, there exists a ground state different from all references, of mean mass density exactly $1/16$. It cannot differ in positions from a reference only in a cone strictly narrower than a half-space, by \cite{cone}.
+\item For every fixed $N$, testing the critical value by adding at most $N$ new sites to a reference gives a strictly smaller supremum even with all old weights optimized, by \cite{res}. It takes an unbounded number of new locations to approach the full critical cost this way.
+\end{itemize}
+
+No conclusion on the type of the critical ground state follows from using a periodic example here. In particular we are not claiming this code gives the largest possible cost.
+
+\newpage
+\section{The cost by reciprocal summation}
+
+At $a=15/11$ we use the positive transform of $M$ so that no cancellation of a long oscillating series is needed. The coefficient on the reciprocal point $k/\sqrt{2a}$ with $k\in\Z^{16}$ involves
+\[
+           A(k)=\frac{1}{256}\sum_{x\in D}(-1)^{k\cdot x}.
+\]
+The following polynomial identity is checked by expansion:
+\[
+    \sum_h H_h(1+q)^{16-h}(1-q)^h=256\sum_h H_h q^h .
+\]
+Expanding $|A(k)|^2$ and summing over binary residues of $k$ with a variable marking their weight gives the left side divided by $256$. Thus the total of $|A(k)|^2$ over residues of each weight $h$ is $H_h$. The parity expansions in \eqref{shell} give
+\[
+              \sum_{|k|^2=2j}|A(k)|^2=N_j
+\]
+with zero contribution at odd squared lengths. Consequently Poisson summation on the period lattice gives
+\begin{equation}\label{dual}
+     M[\mu]/m=\rrho\left(1+\sum_{j\ge2}N_j\,G(j/a)\right),
+         \qquad G(s)=\widehat M(\sqrt s)/16 .
+\end{equation}
+The normalization at zero is $G(0)=1$. By \cite[Section 3]{price},
+\begin{equation}\label{g}
+       G(s)=\frac{\sin^2(\pi s)}{2\pi}
+                    \int_0^\infty\psi(iv)\ed^{-\pi s v}\,dv
+                                                \qquad (s>1).
+\end{equation}
+All arguments in the sum exceed one. Section~\ref{check} gives
+\[
+                 \Es/m<0.414421,\qquad M[\mu]/m<1.556321 .
+\]
+The rational inequality
+\[
+    0.414421+0.257\cdot1.556321
+       <16(11/15)^8(c+0.257)
+\]
+proves part 2. Since $M[\mu]\ge16m^2/V$, the set of costs giving a universal sharp bound is an upper ray, closed by continuity. The strict lower bound on $\tc$ follows.
+
+\newpage
+\section{Bounding the two Laplace integrals}\label{check}
+
+Write $A,B,H$ for the fourth powers of $\theta_2,\theta_3,\theta_4$ at $iv$ with $H=B-A$, $q=\ed^{-\pi v}$. Use
+\[
+ \psi(iv)=\frac{(A+B)\log(B/A)-2H}{ABH^2},\qquad
+ J=\frac H{A^2B^2},\qquad D(v)=256q^2(J-6\psi(iv)).
+\]
+Here $D(v)$ is a function, separate from the code. By \cite[Section 5]{inv} and \cite[Section 4]{global}, $D(v)$ is a cumulative distribution function on $(0,\infty)$ and for $s>2$, writing $\sinc x=\sin(\pi x)/(\pi x)$ and $k=\pi(4-s)/2$,
+\begin{equation}\label{C}
+ C_s=\frac{4-s}{6144}\sinc^2((s-4)/2)
+        \left(1+k\int_0^\infty (1-D(v))\ed^{k v}\,dv\right).
+\end{equation}
+This follows from the exponential moment there by integration by parts. The coefficient of the integral is nonnegative on either side of four. Thus we want an upper estimate of that integral in both cases.
+
+For \eqref{g} we need that $\psi(iv)$ is increasing. Indeed for $u=H/B$ the expansion in \cite[Section 1]{card} gives
+\[
+           \psi(iv)=\frac H{AB^3}
+             \sum_{n\ge4}\frac{n-3}{(n-1)(n-2)}u^{n-4}.
+\]
+The theta series give $A,B$ decreasing in $v$, and $H$ is increasing by the product for $\theta_4$. This proves monotonicity.
+
+\subsection*{Elementary end bounds}
+
+For $0<v\le1$ we have $\psi(iv)\le12v^6\ed^{-\pi/v}$. Indeed $\psi/J<1/6$ by \cite{card}. Inversion gives $J=v^6 A'/(H'^2 B'^2)$, where primes mean evaluation at $1/v$. Use $A'\le17\ed^{-\pi/v}$, $H'>1/2$, $B'\ge1$ by the series. For $v\ge1$ we have
+\[
+           \psi(iv)\le 4v\ed^{\pi v}
+\]
+by $A\ge16q$, $B\ge1$, $H>1/2$, $\log(B/A)\le\pi v$, and $q<0.044$. For $v\ge20$, also
+\[
+             1-D(v)\le 10000v\ed^{-\pi v}.
+\]
+Indeed $A/(16q)\le 1+10q^2$, $B\le1+10q$ and $H\ge1-8q$ by the series. This gives $1-256q^2J\le100q$. Use the bound on $\psi$ for the remaining term.
+
+\newpage
+\subsection*{Integration and shell tails}
+
+On a mesh of width $1/g$ ending at $T\ge20$ we use left endpoints for $1-D$ in \eqref{C} and right endpoints for $\psi$ in \eqref{g}. At arguments below $1/10$ bound $1-D$ by one and $\psi$ by its elementary bound. Integrate the exponential on each step exactly in the formula. Thus the finite sums are evaluations of polynomials in $\exp(k/g)$ and $\exp(-\pi s/g)$ respectively. Use the end estimates above to bound the omitted integrals by
+\[
+     10000 I(\pi-k),\qquad 4 I(\pi(s-1)),\qquad
+     I(b)=\ed^{-bT}(T+1/b)/b.
+\]
+
+For $s\ge180$ we have $G(s)\le8\ed^{-2\pi\sqrt{s}}$. On $(0,1)$ use $sv+1/v\ge2\sqrt s$ with the bound for $\psi$. On $[1,\infty)$ use $4v\ed^{\pi v}$ and integrate. By disjoint balls of radius $1/\sqrt2$ at scale $a=1$, the cumulative count through $2L$ is at most $(1+2\sqrt{L})^{16}$. Therefore the sum in \eqref{dual} from $j=L$ on, with $L/a\ge180$, is at most
+\[
+                 2\cdot8(1+2\sqrt L)^{16}\ed^{-2\pi\sqrt{L/a}} .
+\]
+The successive bounds on doubling $L$ decrease by at least a factor two.
+
+\subsection*{Reproduction}
+
+Run \path{costs.py} with Python and python-flint and assertions enabled, then repeat with \path{--strict}. The settings $(\text{bits},g,T,L,\text{theta terms})$ are $(256,2000,20,256,12)$ and $(352,3600,24,384,15)$. Theta truncations use the series at $w=\max(v,1/v)$ as in \cite{inv}, bounding tails by their first terms divided by $1-\ed^{-\pi w}$. The results are in \path{costs.log} and \path{strict.log}. The calculations and analytic inputs still require independent review.
+
+\footnotesize\raggedright
+\begin{thebibliography}{S}
+\bibitem{card} Signed cardinal field, \path{defect/cardinal/cardinal.pdf}.
+\bibitem{inv} Interpolation on an arbitrary packing, \path{../../../inverse.pdf}.
+\bibitem{global} Two global minorants, \path{../../global.pdf}.
+\bibitem{price} Sharp interactions, \path{../../price/price.pdf}.
+\bibitem{free} Ground states, \path{../free.pdf}.
+\bibitem{critical} Critical cost, \path{../../price/critical/critical.pdf}.
+\bibitem{res} Distant stationarity, \path{../../price/critical/residue/residue.pdf}.
+\bibitem{cone} Exterior determination, \path{../../price/critical/residue/cone/cone.pdf}.
+\bibitem{nr} \href{https://errorcorrectionzoo.org/c/nordstrom_robinson}{Error Correction Zoo, Nordstrom--Robinson code}. For context only.
+\end{thebibliography}
+\end{document}

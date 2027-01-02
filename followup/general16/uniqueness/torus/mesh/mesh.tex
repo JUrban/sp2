@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Finite witnesses for Euclidean moment bounds},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad MOMENT BOUNDS}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE WITNESSES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Finite witnesses for Euclidean moment bounds}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 2 January 2027}
+\end{center}
+\begin{abstract}
+At a fixed order of the sphere packing hierarchy, every strict excess
+over a proposed density has a witness on a finite rational grid with
+periods. This holds both for the marked bounds of Cohn, de Laat and
+Salmon and for the stronger fourth-order problem with arbitrary
+squares of quadratic counts. We give explicit upper and lower bounds
+from one finite program, with relative error controlled by the
+period and mesh, uniformly in the order. The proof also gives a rate of
+convergence in the order towards the true packing density. In dimension
+sixteen a failure of the stronger test for Barnes--Wall would therefore
+admit a finite certificate on a possibly very large graph.
+\end{abstract}
+
+\section{Two kinds of positivity}
+Use minimum distance two in $\R^d$ and count centers per unit volume.
+Write $v_d$ for unit ball volume. Fix $k\ge2$ and a list $\mathcal I$
+of pairs $(j,s)$ of integers with $j\ge0$, $s\ge1$, $j+2s\le k$.
+Require $(i,s)\in\mathcal I$ whenever $(j,s)\in\mathcal I$ and $0\le i\le j$. Include at least
+\[
+          (0,1),(1,1),\ldots,(k-2,1).
+\]
+Call this minimal list \emph{marked}. At order four we call the list also
+including $(0,2)$ \emph{strong}. The distinction is that strong positivity
+tests the square of a general count of pairs, including products of counts
+on disjoint pairs.
+
+Let $Y$ be a finite set with specified incompatible pairs. A subset is
+allowed if it contains none. In commuting variables write
+$X_S=\prod_{i\in S}X_i$, with $X_i^2=X_i$ and $X_iX_j=0$ on incompatible
+pairs. Use a linear functional $\EE$ through degree $k$ satisfying
+\begin{equation}\label{positive}
+ \EE1=1,\quad \EE X_S\ge0,\quad
+ \EE X_J p^2\ge0\qquad (|J|=j,\ \deg p\le s,\ (j,s)\in\mathcal I).
+\end{equation}
+Only allowed sets of size at most $k$ need variables. Denote the maximum
+of $\EE\sum_{i\in Y}X_i$ by $a_{\mathcal I}(Y)$. Actual random allowed
+sets give examples. All moments lie in $[0,1]$. Indeed for $|J|\le k-2$
+positivity of the conditional affine square gives
+$\EE X_{J\cup\{x\}}\le\EE X_J$ by taking $p=1-X_x$.
+For the last two sites use Cauchy--Schwarz with the same marks.
+
+For the stationary Euclidean problem take symmetric nonnegative locally
+finite measures on ordered tuples of distinct mutually separated sites,
+through order $k$, invariant under simultaneous translation. Give the
+empty tuple mass one. Write $\EE$ for integration with the corresponding
+measure when summing over distinct sites. In products include all equality
+patterns, using the measure on the resulting distinct sites once per
+pattern. Thus with $N$ denoting the counting measure, $N(A)^2=N(A)$
+in these calculations whenever $\operatorname{diam} A<2$. The
+first measure is $\rho\dd x$.
+
+Require for every $(j,s)\in\mathcal I$
+\begin{equation}\label{euc}
+ \EE\sum_{z_1,\ldots,z_j}^{\ne} p(z_1,\ldots,z_j;N)^2\ \ge 0,
+\end{equation}
+where $p$ is a sum of counts of degree at most $s$, with bounded
+real Borel weights on the marks and the counted sites, supported in
+a common bounded window. The marks are included in $N$. Degree zero
+is allowed. One may equivalently use continuous weights, by bounded
+approximation in $L^2$ of the finitely many projected measures on a
+compact window, including all identifications of sites. Let $b_{\mathcal I}$
+be the supremum of $\rho$. These are truncated moment conditions.
+There is no assumption of a realizing point process.
+
+Let $L$ be a lattice of covolume $V$ and shortest vector length $2r>2$.
+Take a finite subgroup $Y$ of $\R^d/L$ of covering radius $\eps$ in
+the flat metric. Distinct elements at distance less than two are
+incompatible.
+
+\begin{theorem}\label{sandwich}
+At each order and for each list as above,
+\begin{equation}\label{sand}
+ \frac{a_{\mathcal I}(Y)}V\ \le\ b_{\mathcal I}\ \le\
+ \left(\frac{1+\eps}{1-1/r}\right)^d\frac{a_{\mathcal I}(Y)}V .
+\end{equation}
+For the marked list both inequalities hold also with $b_{\mathcal I}$
+replaced by $\Delta_{k,\R^d}/v_d$ of Cohn, de Laat and Salmon
+\cite[Definition 2.2]{CDLS}. In particular those two Euclidean
+quantities are equal.
+\end{theorem}
+
+For example, take $L=2t\Z^d$ and $Y=t^{-1}\Z^d/L$ for an integer
+$t\ge2$. The error factor is
+\begin{equation}\label{factor}
+            \left(\frac{t+\sqrt d/2}{t-1}\right)^d .
+\end{equation}
+The same sequence of graphs works for all the orders. In particular
+one can use finite graphs to test for a strict excess over any proposed
+upper bound. This equivalence has no implication of computational
+efficiency. In dimension sixteen the displayed example already has
+$(2t^2)^{16}$ vertices.
+
+\section{Restriction and repetition}
+\begin{proof}[Proof of \eqref{sand} for stationary moments]
+Given a feasible finite functional, repeat each variable at all its
+lifts to $\R^d$ and translate by a uniform phase modulo $L$. In a
+bounded window with phase fixed, give a tuple of distinct sites the
+moment of the product of its labels, identifying repeated labels.
+Tuples violating separation get zero, since two different lifts
+of the same label are separated. Average the measures over phase.
+The mean intensity is $\EE\sum_iX_i/V$. In \eqref{euc}, at each
+phase and each choice of the marked sites, we have the square of a
+polynomial in the labels times their marked monomial. If marks have repeated labels we use closure of the list downwards
+in the first index. This proves the first inequality.
+
+For the converse, let $D$ be the closed Voronoi cell of zero for
+$L$ and set $D'=(1-1/r)D$. Write $\widetilde Y$ for the lattice
+of all lifts of $Y$. Choose a translate of $\widetilde Y$ with at
+least $(1-1/r)^d|Y|$ points inside $D'$, by averaging the translation
+over a fundamental cell. Retain the original labels of the translated
+points. For any two of these selected points $p,q$ and $0\ne\ell\in L$,
+\[
+  (p-q)\cdot\ell\le(1-1/r)|\ell|^2,\qquad
+                  |p-q-\ell|\ge|\ell|/r\ge2.
+\]
+Thus all selected labels are distinct and there is no conflict
+across a period.
+
+Take the \emph{whole} nearest-point cells of the selected points in
+the translated lattice, using a Borel rule at ties. Scale their union
+by $1/(1+\eps)$ to obtain $W$, with label map $\phi:W\to Y$.
+This order of operations avoids a second rounding loss at the
+boundary. Each cell has scaled diameter at most
+$2\eps/(1+\eps)<2$, and
+\begin{equation}\label{volume}
+             |W|\ge V\left(\frac{1-1/r}{1+\eps}\right)^d .
+\end{equation}
+For two separated points of $W$, dilation gives distance at least
+$2+2\eps$. Rounding costs at most $2\eps$ and the estimate above
+handles all other lifts. Thus $\phi$ carries separated sets injectively
+to allowed sets.
+
+Take $X_i=N(\phi^{-1}(i))$. In the truncated expectation these are
+idempotents and products containing incompatible labels vanish, even
+with extra factors up to the order limit. For fixed allowed $J$, requiring
+the ordered marks in \eqref{euc} to lie in the different cells of
+$J$ in a prescribed order gives exactly \eqref{positive}. Consequently
+$\rho |W|\le a_{\mathcal I}(Y)$, as required.
+\end{proof}
+
+\begin{cor}\label{rat}
+If $b_{\mathcal I}>b$ then on some cubic graph of \eqref{factor}
+there is a rational feasible table of density greater than $b$.
+If $b_{\mathcal I}<b$ then a single such finite program suffices
+to certify the strict upper bound.
+\end{cor}
+\begin{proof}
+Both assertions with real entries follow by \eqref{sand} and
+\eqref{factor}. For rational approximation mix in a small amount
+of an actual distribution positive on every allowed set. For the
+square with marks $J$ keep just basis monomials $X_A$, $|A|\le s$,
+$A\cap J=\varnothing$, $A\cup J$ allowed. All discarded rows are
+zero or repetitions in the conditional form. On the retained basis
+the added form is positive definite, by evaluating at the sets
+$A\cup J$ in order of increasing cardinality. The evaluation matrix
+is triangular with diagonal one. All allowed moments are positive.
+The perturbed table may therefore be rounded rationally, keeping
+the empty moment one.
+\end{proof}
+
+\section{Identification of the marked infimum}
+Here we use the marked list. We include the details because an affine
+constant in a positive square, and the normalization of a moment
+functional, can change a finite optimization problem. We will use
+translation symmetry of the finite problem.
+
+On a finite graph write
+\[
+ B_k K(S)=\sum_{\substack{J\subseteq S,\ |J|\le k-2\\
+              x,y\in S,\ J\cup\{x,y\}=S}} K(x,y,J)
+\]
+for a nonempty allowed set $S$, $|S|\le k$. Consider the least upper
+bound $M$ given by minimizing $M$ over positive semidefinite matrices
+$K(\cdot,\cdot,J)$ satisfying
+\begin{equation}\label{dual}
+  B_k K(S)\le \begin{cases}
+           M-1& |S|=1,\\ -2 & |S|=2,\\ 0& |S|\ge3 .
+           \end{cases}
+\end{equation}
+This is the compact program of \cite[Section 2]{CDLS}.
+
+\begin{lemma}
+On a nonempty finite transitive graph the infimum in \eqref{dual}
+is $a_{\mathcal I}$.
+\end{lemma}
+\begin{proof}
+Finite semidefinite duality gives its value as
+\[
+ \max_w \ones^\T H_\varnothing\ones,\qquad
+ H_J=(w_{J\cup\{x,y\}})_{x,y}\succeq0,\quad
+ w_S\ge0,\quad\sum_x w_{\{x\}}=1 ,
+\]
+where $w_S=0$ on forbidden sets. Indeed pairing the inequalities
+with $w_S$ gives these matrices and the objective
+$1+2\sum_{|S|=2} w_S$. Here strong duality holds after
+deleting the zero and duplicate rows as in Corollary~\ref{rat}.
+For nonempty $J$ the common row of $x\in J$ represents the
+conditional constant. For $J=\varnothing$ keep only the singletons.
+A distribution positive on all allowed sets divided by its mean
+cardinality gives strict feasibility in these reduced blocks.
+Reduction does not change the dual cone of sums of squares, as
+all representatives are available in the original matrices.
+Finiteness follows from the trace-one constraint on $H_\varnothing$
+and boundedness of the remaining entries by conditional Cauchy--Schwarz.
+
+For a functional in \eqref{positive} with mean count $n>0$, divide
+its nonempty moments by $n$. The objective just displayed is at least
+$n$ by the affine square at the empty mark. Conversely average $w$
+over the transitive group, put $n=\ones^\T H_\varnothing\ones$,
+and use $\EE X_S=nw_S$ for nonempty $S$. Only the affine square
+at the empty mark needs checking. With $m=|Y|$ the singleton vector
+is $(n/m)\ones$, and $H_\varnothing\ones=(n/m)\ones$ by transitivity.
+Hence
+\[
+           nH_\varnothing-(n/m)^2\ones\ones^\T\succeq0,
+\]
+as desired.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sandwich} for the marked infimum]
+Use the definition in \cite[Definition 2.2]{CDLS}. In center units
+the objective is $B_k f(\{0\})$ for a continuous translation-invariant
+kernel positive semidefinite in the two free variables for each
+separated mark set. Require $B_k f(S)\le0$ on separated $S$ of size
+two to $k$, and $f(\cdot,0,\varnothing)$ integrable of integral one.
+
+For the lower bound repeat the finite variables as in the first
+proof, keeping just lifts in a large cube $U$. For fixed phase,
+sum $B_k f(S)\EE X_S$ over the nonempty separated subsets of the
+candidate sites of size at most $k$, using the label of each site in
+its product. The result is at most $B_k f(\{0\})\EE N(U)$.
+Grouping by the marked sites makes every group nonnegative by
+positivity. The group with no marks alone, after averaging in phase, gives
+at least
+\[
+             \rho^2\int_U\int_U f(x,y,\varnothing)\dd x\dd y,
+       \qquad \rho=a_{\mathcal I}(Y)/V .
+\]
+Indeed the covariance at fixed phase is positive semidefinite and
+the covariance of the conditional means over phase is also positive
+against this kernel, by continuous approximation on the compact
+cube. Divide by $|U|$ and take expanding cubes, using integrability.
+This is the lifting argument of \cite{holes}.
+
+For the upper bound take \eqref{dual} on $Y$, and use $W,\phi$ from
+\eqref{volume}. For $x,y$ and all marks in $W$ put
+\[
+      T(x,y,J)=K(\phi(x),\phi(y),\phi(J))+\ind_{J=\varnothing},
+\]
+and otherwise put $T=0$. It is immaterial that $\phi$ need not be
+injective on the entire window. It is injective on any separated
+set. For fixed separated $J$ the kernel is positive semidefinite on
+arbitrary free variables. We have $B_k T(S)\le0$ for separated
+sets of size at least two through $k$, and the singleton bound
+$M\ind_W$. Average over translations as in the proof of
+\cite[Theorem 2.3]{CDLS}:
+\[
+    f_0(x,y,J)=\int_{\R^d}T(x+u,y+u,J+u)\dd u .
+\]
+This is continuous by dominated convergence. In the Hausdorff topology
+separation ensures that near any given mark set the marks can be
+matched individually. For almost every translation none of the finitely
+many arguments lies on a cell boundary, so all membership tests
+and labels are locally constant. Also $B_k f_0(\{0\})\le M |W|$ and
+\[
+ \int_{\R^d} f_0(x,0,\varnothing)\dd x
+           = |W|^2+\int_{W^2} K(\phi(x),\phi(y),\varnothing)
+                     \dd x\dd y\ \ge |W|^2 .
+\]
+Dividing by this integral gives a feasible kernel with objective
+at most $M/|W|$. Apply the lemma and take the infimum. Finally
+\eqref{factor} tends to one and the finite densities are bounded
+by the same finite Euclidean upper bound, proving equality.
+\end{proof}
+
+\section{How far can a fixed order overshoot?}
+Write $\rho_*$ for the true maximum center density, using a supremum
+of upper densities. Periodic densities approach it by taking large
+cubes, leaving a gap of two and repeating. Uniform translation of
+a periodic packing is feasible for every stationary problem here.
+
+\begin{lemma}
+For a finite graph with maximum allowed cardinality $\al$, the marked
+tests and hence also the stronger ones are exact for $k\ge\al+1$.
+\end{lemma}
+\begin{proof}
+For $|J|=j$ put $M_J=\sum_{i\notin J}X_i$. We claim
+$\EE X_J M_J\le(\al-j)\EE X_J$ downwards from $j=\al$, where
+the left side vanishes. Given the claim at $j+1$, sum it over the
+extensions of $J$ to see that
+$\EE X_J M_J^2\le(\al-j)\EE X_J M_J$. The affine square with
+$j\le\al-1$ marks gives the claim, including when $\EE X_J=0$.
+Take $J=\varnothing$.
+\end{proof}
+
+\begin{cor}\label{order}
+Let $L_0$ have shortest vector length two and covolume $V_0$.
+For $k>V_0\rho_*$ we have
+\[
+       1\le \frac{b_{\mathcal I}}{\rho_*}
+         \le \left(1-(V_0\rho_*/k)^{1/d}\right)^{-d}.
+\]
+\end{cor}
+\begin{proof}
+Use periods $rL_0$ for any $1<r<(k/(V_0\rho_*))^{1/d}$. Every
+allowed set on the torus gives an actual periodic packing. Thus
+$\al\le r^d V_0\rho_*<k$. The finite estimate is exact by the
+lemma. Take subgroups with mesh tending to zero in
+\eqref{sand} and then increase $r$ to the upper endpoint.
+\end{proof}
+
+In dimension sixteen take $L_0$ to be Barnes--Wall of covolume
+sixteen. In the last formula $16\rho_*$ can be replaced by any
+upper bound on the density relative to Barnes--Wall. This gives
+convergence uniform over lists at the elementary rate $O(k^{-1/16})$.
+It is weak at small orders. The point about small orders is different.
+If the strong fourth-order problem has value greater than $1/16$,
+some finite rational table already proves this strictly, even if
+the excess was first discovered using data with purely continuous
+spectrum away from zero. The known $256$-label example in \cite{holes}
+works through six for the marked tests and fails for the strong
+fourth-order test. Corollary~\ref{rat} gives no reason for that
+particular graph to be decisive. Also, strict excess at each order
+could in principle tend to zero. A uniform positive excess through
+arbitrarily high orders would imply a genuinely denser packing.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{CDLS}
+H.~Cohn, D.~de Laat and A.~Salmon, \emph{Three-point bounds for
+sphere packing}, \arx{2206.15373}.
+\bibitem{holes}
+Project draft, \emph{Obstructions through six points for sphere
+packing in dimension sixteen}, companion paper and finite tables.
+\end{thebibliography}
+\end{document}

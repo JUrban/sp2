@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Exterior determination across an infinite cone},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EXTERIOR DETERMINATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\newcommand{\LaP}{\Lambda^*}
+\newcommand{\rt}{\mathfrak r}
+\newcommand{\zq}{\mathcal Q}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\crit}{t_*}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\zz}{\zeta}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\tube}{\mathcal T}
+\newcommand{\gamm}{\Gamma}
+\newcommand{\den}{\mathfrak q}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\sMmu}{\nu}
+\newcommand{\Om}{\Omega}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Exterior determination across an infinite cone\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}DENSE SETS OF FREQUENCY SHIFTS IN DIMENSION SIXTEEN\quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+For a family of signed interactions, a weighted configuration stationary at its sites outside a cone and having the same \emph{positions} there as a periodic even optimum must coincide with that optimum on all of space. The cone can extend to infinity, with any opening strictly smaller than a half-space. We allow all the masses to vary, even on the prescribed positions. No stationarity is needed inside the cone. The proof uses two boundary limits of Fourier series with potentially dense sets of singular points. It then uses intersections at arbitrarily large imaginary parts.
+
+\section{Statement}
+
+Work in $\R^{16}$. A reference $X$ is a periodic set of minimum spacing two, density $1/16$, and even squared distances. Also write $X$ for the unit masses there. Set
+\[
+  c=45/128,\qquad \alpha=1-c,\qquad t>0,\qquad
+                  d=c+t,\qquad K=C+tM,
+\]
+with the signed cardinal function $C$ of \cite{card} and the modular kernel $M$ of \cite{price}. A set is \emph{confined} if for some unit $e_0$, $\kappa>0$, $B<\infty$ its points satisfy
+\begin{equation}\label{cone}
+                    e_0\cdot p\le B-\kappa|p|.
+\end{equation}
+
+\begin{theorem}\label{main}
+Let $\mu$ be a discrete measure of positive masses, with locally finite support $Y$ and uniformly bounded mass on unit balls. Suppose $Y\mathbin{\triangle}X$ is confined and at all common sites $x$ outside the same region \eqref{cone} one has
+\begin{equation}\label{EL}
+   (K*\mu)(x)=d+\alpha\mu(\{x\}),\qquad \nabla(K*\mu)(x)=0.
+\end{equation}
+Then $\mu=X$.
+\end{theorem}
+In particular the nonreference ground state required by \cite{critical} if the critical cost is positive cannot differ in positions from any one reference only in such a region. This does not exclude other sparse changes, a half-space change, or a competing bulk state.
+
+\newpage
+\section{Equations in a tube}
+
+We give details about convergence because the interior can have an arbitrary countable set of residues. Translate, rotate, and enlarge $B$ as needed, using \cite[Section 3]{mod} to write
+\[
+ X=\bigcup_{j=1}^m(x_j+\Lambda),\qquad x_j\in E,\qquad
+         \Lambda=2E,\qquad \Lambda^*=E/2
+\]
+for an even unimodular lattice $E$. Use distinct residues modulo $\Lambda$. Let $\Om$ be a small open convex cone of directions about $e_0$, closed under positive scaling and excluding zero, chosen so
+\begin{equation}\label{decay}
+   y\cdot p\le |y|(B-\kappa|p|/2)
+          \quad(y\in\Om,\ p\text{ satisfying \eqref{cone}}).
+\end{equation}
+Write $\tube=\R^{16}+i\Om$, with $i$ the imaginary unit also denoted by $\ii$. Use indices $i,j$ for the site classes. Set
+\[
+  P=Y\setminus X,\qquad \eta=\sum_{p\in P} b_p\delta_p,\qquad
+               u_j(k)=\mu(\{x_j+k\})-1\quad(k\in\Lambda).
+\]
+On $\Lambda$ define
+\[
+ \begin{split}
+ A_i(k)&=(K*\eta)(x_i+k),\qquad
+ J_i(k)=(\nabla K*\eta)(x_i+k),\\
+ T_{ij}(k)&=\nabla K(x_i-x_j+k).
+ \end{split}
+\]
+As in \cite[Section 2]{res}, $K*X=d+\alpha$ constantly and $K$ vanishes on all nonzero reference differences. Thus the arrays
+\[
+              V_i=d u_i+A_i,\qquad
+                 W_i=J_i+\sum_j T_{ij}*u_j
+\]
+are bounded and supported in a region of the form \eqref{cone} with enlarged $B$, by \eqref{EL}.
+
+Use Fourier series on $\Lambda$ with phase $-2\pi i k\cdot \xi$. The series for $V,W$ are holomorphic in $\tube$ by \eqref{decay}. For $\xi\in\tube$ with $|\operatorname{Im}\xi|<1/2$ one has
+\begin{equation}\label{system}
+      d\,\wh J_i-\sum_j\wh T_{ij}\wh A_j
+                        = d\,\wh W_i-\sum_j\wh T_{ij}\wh V_j .
+\end{equation}
+Indeed $K,\nabla K$ decay at every exponential rate below $\pi$ by \cite[Lemma 4]{critical}. For $\xi$ in this smaller tube, $A,J$ have absolutely converging series by summing first around each source and then using \eqref{decay} for the factor $\exp(2\pi p\cdot\operatorname{Im}\xi)$. The same follows for $u$ from $V$, so all products are justified there.
+
+\newpage
+\section{Polar terms for a single source}\label{sources}
+
+We recall the formulas of \cite[Section 3]{res}. Use $z^2=z\cdot z$ with no conjugation on $\CC^{16}$. For a fixed sufficiently small $v_0>0$ the kernels, including first derivatives, have a remainder of Gaussian decay after summing terms
+\begin{equation}\label{kernel}
+  l_{n,r}\,\ed^{i\pi r |y|^2/2}\,B_\lambda(y),\qquad
+  B_\lambda(y)=\int_0^{v_0} v^6\ed^{-\pi\lambda/v-\pi v |y|^2}\,dv .
+\end{equation}
+For $tM$ one has $\lambda=n/4$, $r=\pm1$ with $l_{n,1}=-l_{n,-1}$, and $l_{1,1}\ne0$. For $C$ one has $\lambda=n/2$, $r=0,\pm2$. In each case $n$ is a positive integer and the coefficients grow at most exponentially in $n$. These formulas follow by convergent series at small heights in the Laplace representations.
+
+For a source $p$ use $y=x_i-p$ and sample at $y+k$ for $k\in\Lambda$. The Fourier series of the samples of \eqref{kernel} is the sum over centers $a\in\LaP-rp/2$, with $z=\xi-a$, of
+\begin{equation}\label{sample}
+   \frac{l_{n,r}}{\cov(\Lambda)}
+       \ed^{i\pi r |x_i-p|^2/2}\,\ed^{2\pi i z\cdot(x_i-p)}
+                       \mathcal B_\lambda(z),\qquad
+   \mathcal B_\lambda(z)=
+          \frac{\exp(-\pi(\lambda+z^2)/v_0)}{\pi(\lambda+z^2)}.
+\end{equation}
+For the gradient replace $\mathcal B_\lambda$ by
+\begin{equation}\label{gradient}
+        2\pi i z\,\mathcal B_\lambda(z)-\frac r2\nabla\mathcal B_\lambda(z).
+\end{equation}
+Indeed the first exponential in \eqref{kernel} on the samples is a character times its value at $x_i-p$. Gaussian transformation introduces $v^{-8}$ so the resulting integral for the transform of $B_\lambda$ has power $-2$ in $v$, giving the simple pole. Differentiating the first exponential inserts a linear factor, giving the derivative of the transform in \eqref{gradient}.
+
+For each fixed source the series continues meromorphically to all of $\CC^{16}$. Its possible polar quadrics are
+\[
+             \zq(a,\lambda)=\{\xi:(\xi-a)^2+\lambda=0\}.
+\]
+In particular $\wh T$ has only centers in $\LaP$. We write $\zq_a=\zq(a,1/4)$ for the first parameter.
+
+\newpage
+\subsection*{Sums over the confined sources}
+
+For all the new sources together we initially use \eqref{sample} only for $|\operatorname{Im}\xi|<1/2$ in $\tube$. On compact subsets of $\tube$ the formulas give uniform bounds after excluding the denominators that might become small. More precisely, for bounded $\operatorname{Re}\xi$, large $n+|a|^2$ gives absolute convergence with all needed derivatives. This uses the Gaussian in \eqref{sample}, taking $v_0$ small enough to dominate coefficient growth. For each $p$ the centers at a fixed $r$ form a translate of one lattice. In all terms the source factor is bounded in absolute value by
+\[
+                C\,b_p\exp(2\pi \operatorname{Im}\xi\cdot p),
+\]
+with at most polynomial extra factors in $|p|$ for derivatives. These bounds are summable over $P$ by \eqref{decay}. For the Gaussian remainder from \eqref{kernel} sum directly on $\Lambda$ around each source, obtaining the same type of bound. In particular these assertions extend up to $|\operatorname{Im}\xi|=1/2$ except for the first parameter and bounded centers.
+
+Group all terms with $\lambda=1/4$ at each distinct center $a$. Write
+\[
+ q(z)=\tfrac14+z^2,\qquad
+ F_{i,a}(z)=\sum_{\substack{p\in P,\ r=\pm1\\a+rp/2\in\LaP}}
+   b_p\,\frac{l_{1,r}}{\cov(\Lambda)}
+        \ed^{i\pi r|x_i-p|^2/2}\ed^{2\pi i z\cdot(x_i-p)} .
+\]
+Thus the grouped terms for $\wh A_i,\wh J_i$ are
+\begin{equation}\label{groups}
+    \frac{L_{i,a}(z)}{q(z)},\qquad
+    \frac{N_{i,a}(z)}{q(z)^2},\qquad z=\xi-a ,
+\end{equation}
+with holomorphic numerators on $\tube$. In particular
+\begin{align}
+  L_{i,a}(z)&=\pi^{-1}\ed^{-\pi q(z)/v_0} F_{i,a}(z),\label{L}\\
+  N_{i,a}(z)\big|_{q(z)=0}
+    &=\frac{z}{\pi}\sum_{\substack{p\in P,\ r=\pm1\\a+rp/2\in\LaP}}
+       \frac{b_p\,r l_{1,r}}{\cov(\Lambda)}
+          \ed^{i\pi r |x_i-p|^2/2}\ed^{2\pi i z\cdot(x_i-p)} .\label{N}
+\end{align}
+On any fixed bounded set of centers the sup norms of these numerators and their first two derivatives on each compact subset of $\tube$ are summable over the centers. Each source enters only boundedly many times there. We do not assume meromorphic continuation of the combined fields across the first parameter.
+
+\newpage
+\section{Two boundary limits}\label{limits}
+
+Fix one center $a\notin\LaP$ at the first parameter. For any unit $e\in\Om$ take $\xi=a+i s e$ with $s\uparrow1/2$ and $\delta=1/4-s^2$. The right side in \eqref{system} is bounded here, since $V,W$ extend and $\wh T$ has no pole at $a+i e/2$. Indeed its centers are different from $a$ and its parameters are at least $1/4$.
+
+Multiply \eqref{system} by $\delta^2$. The limit is
+\begin{equation}\label{double}
+                    N_{i,a}(i e/2)=0\qquad\text{for all }i.
+\end{equation}
+For a possibly different center $b$ the denominator in \eqref{groups} satisfies
+\[
+ |q(a-b+i s e)|=
+           \left|\delta+|a-b|^2+2i s e\cdot(a-b)\right|
+                       \ge\delta+|a-b|^2 .
+\]
+Thus $\delta^2$ times the second fraction in \eqref{groups} has a summable majorant independent of $s$ near $1/2$. Its limit is zero unless $a=b$. The terms with simple denominators vanish in this limit.
+
+To do the same with a single power of $\delta$ requires care. Use a small ball of centers $b$ about $a$ disjoint from $\LaP$. Equation \eqref{double} has already been proved for \emph{each} of these centers at every $e$ in the open set of allowed directions. Consequently the derivative of $N_{i,b}$ at $z_0=i e/2$ annihilates each real vector perpendicular to $e$, by differentiating on the imaginary sphere and using complex linearity. Taylor expansion gives, with summable constants $C_b$ on this ball,
+\[
+ \left|N_{i,b}(a-b+i s e)\right|
+      \le C_b\big(\delta+|e\cdot(a-b)|+|a-b|^2\big)
+      \ll C_b\,|q(a-b+i s e)|.
+\]
+We used the derivative bounds after \eqref{N}, on a compact neighborhood in $\tube$. Thus $\delta$ times either fraction in \eqref{groups} again has a summable majorant, and only the center $a$ contributes to the limit. The terms from centers outside that small ball have denominators bounded away from zero or are covered by the large-center estimates.
+
+Writing $z_0=i e/2$, the limit of \eqref{system} multiplied by $\delta$ is therefore
+\begin{equation}\label{simple}
+        d\,\big(-2D N_{i,a}(z_0)[z_0]\big)
+             =\sum_j \wh T_{ij}(a+z_0)L_{j,a}(z_0).
+\end{equation}
+Here $D N[z_0]$ is differentiation in the vector direction $z_0$, since $(i s e-z_0)/\delta\to-2z_0$.
+
+\newpage
+\subsection*{Continuation of a single identity}
+
+Equation \eqref{simple} extends with $z_0$ replaced by $z$ to a meromorphic identity on
+\[
+                  q(z)=0,\qquad \operatorname{Im}z\in\Om .
+\]
+This is a connected complex manifold. Indeed for $z=x+iy$ its equations are $x\perp y$ and $|y|^2=1/4+|x|^2$. Shrinking $x$ to zero while keeping the direction of $y$ fixed connects each point to the imaginary sphere, whose part in $\Om$ is connected. Near a point of that sphere the equation can be solved for one coordinate. The others vary in an open piece of imaginary Euclidean space there, giving uniqueness by successive one-variable continuation. This proves the identity throughout the manifold. In particular
+\begin{equation}\label{regular}
+   \sum_j\wh T_{ij}(\xi)L_{j,a}(\xi-a)
+        \quad\text{on }\zq_a\cap\tube
+\end{equation}
+extends holomorphically on the indicated manifold, since the continued left side of \eqref{simple} does. Only $\wh T$ has been used meromorphically here. The other functions are numerators for a single chosen center.
+
+\section{Choice of the second center}
+
+For $h\in\LaP$ the unshifted double pole coefficient computed from \eqref{gradient} is, with $c_0\ne0$ independent of $h,i,j$,
+\begin{equation}\label{TT}
+ \left.q(\xi-h)^2\,\wh T_{ij}(\xi)\right|_{\zq_h}
+     = c_0(\xi-h)\,(-1)^{|x_i-x_j|^2/2}
+                         \ed^{2\pi i (\xi-h)\cdot(x_i-x_j)} .
+\end{equation}
+As in \cite[Section 5]{res}, we will use the intersection of $\zq_a$ and $\zq_h$. Here the second center must recede to infinity.
+
+\begin{lemma}\label{directions}
+Fix $a\notin\LaP$, a unit vector $e$ and any class $h_0+E$ in $\LaP/E$. There are $h\in h_0+E$ with $|h-a|\to\infty$ such that
+\[
+               \frac{(h-a)\cdot e}{|h-a|}\longrightarrow0
+\]
+and the open segment from $a$ to $h$ contains no point of $\LaP$.
+\end{lemma}
+
+\newpage
+\begin{proof}
+Use coordinates in a basis of $\LaP$, in which $h$ runs over an integer vector plus $2\Z^{16}$. Perpendicularity still refers to the Euclidean metric. If $a$ is irrational in these coordinates, at most one line through it contains two lattice points, since the intersection of two distinct such lines would be rational. Approximate large positive multiples of a vector perpendicular to $e$ and avoiding that line direction by $h-a$ with bounded error.
+
+Otherwise let $q\ge2$ be the least positive integer with $qa$ integral. The vectors $u=q(h-a)$ run over $u_0+2q\Z^{16}$ for $u_0=q(h_0-a)$, with $\gcd(q,u_{0,1},\dots,u_{0,16})=1$. Put $g=\gcd(2q,u_{0,1},\dots,u_{0,16})$. Then $g=1$ or $g=2$ with $q$ odd, so $g<q$. We can choose $u$ with greatest common divisor exactly $g$ as follows.
+
+Work with $w=u/g$, whose residue modulo $m_0=2q/g$ has coordinates collectively coprime to $m_0$. Fix its first coordinate at a nonzero admissible integer $k$. For each prime dividing $k$ but not $m_0$, require the second coordinate to be one modulo that prime. This is compatible with its prescribed residue. No prime dividing $m_0$ can divide all coordinates. Thus the resulting $w$ is primitive. It can approximate, to bounded error, large multiples of any nonzero vector with first coordinate zero, in particular one perpendicular to $e$. On the line through $h$ in the primitive direction $w$, the vector back to $a$ is $-(g/q)w$, less than a full lattice step. This proves the lemma.
+\end{proof}
+
+For a selected $h$ put $v=h-a$. The two quadrics meet along the sphere
+\begin{equation}\label{meet}
+     \xi=(a+h)/2+i w,\qquad
+                   w\perp v,\quad |w|^2=1/4+|v|^2/4 .
+\end{equation}
+More precisely this sphere lies in their intersection. For the sequence in Lemma~\ref{directions} one can take $w/|w|\to e$ by projecting $e$ onto $v^\perp$ and normalizing. When $e\in\Om$ these points eventually belong to $\tube$.
+
+At a dense set on each such sphere no other polar quadric of $\wh T$ occurs. A center off the line through $a,h$ requires an additional orthogonality of $w$ by the imaginary part of its equation. There are only finitely many relevant centers on a fixed sphere. On the line a center strictly outside the segment cannot meet the sphere at parameter at least $1/4$ by the real part. Lemma~\ref{directions} excludes the interior, and $a$ itself is not a center of $\wh T$.
+
+\newpage
+\section{Removing every shifted value term}\label{remove}
+
+Group the two possible signs for each $p$ by setting
+\[
+ b_{jp}(a)=
+       \sum_{\substack{r=\pm1\\a+rp/2\in\LaP}}
+           l_{1,r}\ed^{i\pi r |x_j-p|^2/2}.
+\]
+Multiply \eqref{regular} by $q(\xi-h)^2$ and restrict to the sphere \eqref{meet} inside $\tube$. Holomorphy after cancellation makes the result zero. At points free of other poles use \eqref{TT} and \eqref{L} to evaluate it. Removing common factors, and extending by continuity to all points of that sphere within $\tube$, gives
+\begin{equation}\label{eqsum}
+ \sum_{p\in P} b_p\,\ed^{-2\pi i(\xi-a)\cdot p}
+       \sum_{j=1}^m (-1)^{|x_i-x_j|^2/2} b_{jp}(a)
+                         \ed^{2\pi i(h-a)\cdot x_j}=0.
+\end{equation}
+
+Suppose any $p$ has nonzero vector $(b_{jp}(a))_j$, and call such points active. Fix a unit $e\in\Om$ giving distinct scalar products on the countable set $P$. There is a unique active point $p_0$ maximizing $e\cdot p$ by \eqref{decay} and local finiteness. Take any class $h_0+E$ in Lemma~\ref{directions}, and choose points of \eqref{meet} with $w/|w|\to e$. Divide \eqref{eqsum} by $\ed^{-2\pi i(\xi-a)\cdot p_0}$ and let $|w|\to\infty$. The inner sum for $p_0$ is unchanged throughout the sequence because $x_j\in E$. Every other active contribution tends to zero by the strict maximum. For all sufficiently distant $p$ the relative exponential factor is at most $\exp(-c_2|w||p|)$ with $c_2>0$ by \eqref{decay}. This justifies passage through the sum.
+
+Thus, for one fixed $i$ and every $h_0\bmod E$ in $\LaP$,
+\[
+       \sum_j (-1)^{|x_i-x_j|^2/2} b_{jp_0}(a)
+                            \ed^{2\pi i(h_0-a)\cdot x_j}=0 .
+\]
+The characters indexed by $\LaP/E$ are all characters of $E/(2E)$ by unimodularity. The $x_j$ are distinct modulo $2E$. Fourier inversion gives $b_{jp_0}(a)=0$ for all $j$, contradicting activity. This proves vanishing of every $b_{jp}(a)$ at every shifted center.
+

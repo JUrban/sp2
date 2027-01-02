@@ -1,0 +1,355 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Packing as a nonlinear integral inequality},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL PACKINGS}
+\fancyhead[R]{\small\sffamily\color{ink}CLIPPING AT ONE LEVEL}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\theequation}{\arabic{equation}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\clip}{\mathop{\rm clip}\nolimits}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Packing as a nonlinear integral inequality\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN EXACT CONSTANT FOR A BALL AVERAGE \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Write $D_d$ for the supremum of upper number densities of sets at mutual distance at least two in $\R^d$. Take a nonzero, smooth, nonnegative function $f$ of compact support. Put
+\[
+            W(x)=\int_{|y-x|<2} f(y)\,dy.
+\]
+We give the following expression for the packing problem.
+\begin{theorem}\label{simple}
+In every dimension,
+\begin{equation}\label{one}
+ \boxed{\quad
+   D_d=\sup_f
+      \frac{\displaystyle\int_{\R^d}\frac{f(x)}{1+W(x)}\,dx}
+           {\displaystyle\int_{\R^d}\frac{W(x)}{1+W(x)}\,dx}.
+ \quad}
+\end{equation}
+One gets the same supremum using $\max(1,W)$ in both denominators in place of $1+W$.
+\end{theorem}
+
+Thus the ordinary packing problem in dimension sixteen is equivalent to proving
+\begin{equation}\label{target}
+         \int_{\R^{16}}\frac{W(x)-16 f(x)}{1+W(x)}\,dx\ \ge\ 0
+                   \quad\text{for all such }f.
+\end{equation}
+This form requires no hypotheses about the geometry of the support. The sign is open. The specific value $16$ is forced by the Barnes--Wall packing of covolume sixteen. Multiplying $D_{16}$ by $\pi^8/8!$ converts to the volume fraction of unit balls.
+
+\medskip
+A third equivalent form clips $W$ at a level chosen to leave a prescribed amount of mass. It compares a square integral to the interaction energy of $f$. In the second part we prove a corresponding equivalence for a signed smooth kernel adapted to Barnes--Wall. There the required energy bound is stronger than ordinary packing. Its clipping form comes from superposing a finite measure on the lattice and optimizing the masses that remain at the old sites.
+
+\medskip
+The proof of Theorem~\ref{simple} uses a random independent set. For context the maximum of the finite graph quantity $\sum_i m_i/(\sum_{j\sim i}m_j)$, with loops, is the independence number, a special case of the maximum diversity theorem of Leinster and Meckes \cite[Proposition 2]{LM}. Here the comparison is with a spatial integral accounting for the union of the neighborhoods.
+
+\newpage
+\section{A volume inequality at every threshold}
+Write $H=\ind_{B(0,2)}$, using the \emph{open} ball. We first allow any finite, compactly supported nonnegative measure $\mu$, writing $M=\mu(\R^d)$ and $W=H*\mu$. We exclude $\mu=0$ when taking a ratio. Then $W>0$ almost everywhere for $\mu$.
+
+\begin{lemma}\label{hall}
+For every finite separated $S$,
+\begin{equation}\label{union}
+            |S|\ \le\ D_d\ \vol\!\left(\bigcup_{x\in S} B(x,2)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Periodic packings approach $D_d$. For instance, average counts of large cubes inside a much larger ball of high density, then repeat a good cube with a gap of two. This averaging loses only a boundary layer, by the disjoint unit balls. Conversely a periodic packing has upper density equal to its count per volume.
+
+Take a periodic packing of number density $r$ close to $D_d$. Repeat $S$ on a cubic grid of fixed side $L$ with the union in \eqref{union} strictly inside one grid cell. Translate the old packing uniformly modulo its periods. Remove every old center in the repeated union and insert the copies of $S$. The expected number removed per grid cell is $r$ times the union volume. The expected insertion count is $|S|$. The two periods need not be commensurable. In growing cubes the expected count per volume is
+\[
+          r+L^{-d}(|S|-r\vol(\text{union}))+o(1).
+\]
+Choose a realization with count at least the mean and repeat the cube with a gap. The displayed limit cannot exceed $D_d$. Let $r\to D_d$.
+\end{proof}
+
+\begin{prop}\label{min}
+For every $t>0$,
+\begin{equation}\label{sat}
+  \int\min(1,t/W(x))\,d\mu(x)\ \le\
+                D_d\int\min(t,W(y))\,dy .
+\end{equation}
+\end{prop}
+\begin{proof}
+For finitely many atoms of masses $m_i$ at $x_i$, start independent exponential clocks of rates $m_i$. Retain a site if its clock rings first in its open radius-two neighborhood, including itself. It wins with probability $m_i/W(x_i)$, and the winners are separated. Keep each winner with conditional probability $\min(1,W(x_i)/t)$. The expected number left, times $t$, equals the left side. A location $y$ belongs to the resulting union of open balls with probability at most $\min(1,W(y)/t)$ by the union bound. Apply Lemma~\ref{hall}.
+
+
+For general $\mu$, take the empirical measure of $n$ independent samples of law $\mu/M$, with mass $M/n$ each. At any fixed $y$ the empirical field tends almost surely to $W(y)$. At the first sample point it also converges, by conditioning on that point and applying the law of large numbers to the other samples. Use symmetry and dominated convergence in expectation on both sides. This argument uses the open-ball convention even when pairs exactly two apart have positive mass.
+\end{proof}
+
+\newpage
+\section{The best constants}
+
+At $t=1$, \eqref{sat} gives Theorem~\ref{simple} with the maximum denominator, for the upper estimate. More generally, if $F(0)=0$ and $F$ is continuous, bounded, nonnegative, nondecreasing and concave on $[0,\infty)$, then
+\begin{equation}\label{generalF}
+       \int\frac{F(W)}{W}\,d\mu\ \le\ D_d\int F(W)\,dx .
+\end{equation}
+One can use increasing piecewise linear interpolation on refining finite grids on the range of $W$. Every such interpolant, continued by a constant, is a nonnegative linear combination of $u\mapsto\min(u,t)$. Alternatively $F(u)=u/(1+u)$ follows immediately by integrating \eqref{sat} against $2\,dt/(1+t)^3$. This proves the claimed upper bounds.
+
+\begin{proof}[Sharpness, including for smooth inputs]
+Take a finite set $S$ of mutual distances strictly larger than two. Fix a sufficiently small $\eps>0$ and put equal smooth bumps of mass $m$ in the $\eps$-balls at its sites. Every point in a bump has $W=m$ since it sees its entire bump and no other one. The support of $W$ lies in the union of $(2+\eps)$-balls. Thus for any nonzero $F$ as above the ratio of the two integrals in \eqref{generalF} is at least
+\[
+           \frac{|S|F(m)}{\sup F\cdot\vol(\bigcup_{x\in S} B(x,2+\eps))}.
+\]
+Take $S$ from a large cube in a periodic packing dilated slightly to guarantee strict separation. The denominator volume is at most that of the cube enlarged by $2+\eps$ in each direction. Let $m$ and the cube side tend to infinity and take the packing density arbitrarily close to $D_d$.
+\end{proof}
+
+For the unscaled inequality \eqref{target}, a nonnegative smooth input making the left side negative would therefore imply an ordinary packing improvement. The proof via the exponential clocks, applied after empirical approximation, would supply a finite separated set violating \eqref{union} at $1/16$. Inserting repeated copies into Barnes--Wall as in Lemma~\ref{hall} would then give the improvement.
+
+\newpage
+\section{Clipping the ball average}
+
+For $0<A<\int H$ let $U=\min(W,\lambda)$ where $\lambda>0$ satisfies
+\[
+                      \int U\,dx=A M.
+\]
+There is a unique such level. The integral is continuous and strictly increasing from zero until the full mass $(\int H)M$ is reached. For any one fixed real $p>1$ we have the following equivalent formulations.
+\begin{theorem}\label{clip}
+The following are equivalent:
+\begin{enumerate}
+\item $D_d\le 1/A$.
+\item Every finite nonzero compactly supported nonnegative measure satisfies
+\begin{equation}\label{p}
+                \int U^p\,dx\ \le\ A\int W^{p-1}\,d\mu .
+\end{equation}
+\item The same inequality holds for all nonnegative smooth densities of compact support.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Assume the first statement. For $0<t\le\lambda$, use \eqref{sat} and $\min(U,t)=\min(W,t)$, then subtract from the equal totals. It follows that
+\[
+        \int (U-t)_+\,dx\ \le\
+                 A\int (1-t/W)_+\,d\mu .
+\]
+This holds also for $t>\lambda$, when the left side is zero. Integrate with weight $p(p-1)t^{p-2}$ to prove \eqref{p}. For the converse use separated bumps as in the sharpness proof. With $n$ bumps of mass one, $\int W^{p-1}\,d\mu=n$. H\"older gives
+\[
+            (An)^p\le \vol(\supp W)^{p-1}An,
+\]
+hence $\vol(\supp W)\ge An$. Let the cube grow and take densities approaching $D_d$.
+\end{proof}
+
+In particular the exact question in dimension sixteen has the form
+\begin{equation}\label{hard}
+  \int U^2\,\frac{dx}{16}\ \le\ \int W\,d\mu,
+  \qquad U=\min(W,\lambda),\qquad \int U\,\frac{dx}{16}=M .
+\end{equation}
+The finer distributional inequality in the proof is sometimes useful in place of its square consequence. The energy on the right includes interactions between all ordered pairs at distance strictly below two, the diagonal included.
+
+\newpage
+\section{A signed kernel and a freely weighted comparison}
+
+We now specialize to dimension sixteen. Put $c=45/128$. We use the signed cardinal function $C$ of \cite{card}. The only properties needed for the equivalence are that it is real, even, Schwartz, and satisfies
+\[
+ C(0)=1,\qquad C(p)=0\quad(p\in L\setminus\{0\}),\qquad
+                  \sum_{p\in L} C(x-p)=1 \quad(x\in\R^{16}),
+\]
+where $L$ is the Barnes--Wall lattice of covolume sixteen. In particular $\int C=16$. The additional property $C(x)\le0$ at $|x|\ge2$ makes the energy question relevant to packing.
+
+For a finite collection of distinct sites with positive masses $b_x$ define
+\[
+      \mu=\sum_x b_x\delta_x,\quad M=\sum_x b_x,\quad W=C*\mu,\qquad
+      \mathcal E(\mu)=c\sum_x b_x^2+\sum_x\sum_{y\ne x} b_x b_y C(y-x).
+\]
+Use the analogous energy per cell in the periodic case, with $x$ running through the cell, $y$ through all sites, and $M$ the mass per cell. Impose no separation condition. The bulk question is
+\begin{equation}\label{soft}
+       \mathcal E(\mu)\ \ge\ 16c M^2/V
+                     \quad\text{for all periods of volume }V .
+\end{equation}
+This inequality would give the sharp ordinary packing bound by using unit masses on separated sets. So far we have a weaker unconditional estimate \cite{global} and local results near known optima \cite{full}.
+
+\begin{theorem}\label{softclip}
+The following are equivalent:
+\begin{enumerate}
+\item The periodic inequality \eqref{soft}.
+\item For every finite $\mu$ as above use $d\nu=dx/16$. Then
+\begin{equation}\label{SC}
+ \boxed{\quad \int \min(W,\lambda)^2\,d\nu\le c\mathcal E(\mu),
+               \qquad \int\min(W,\lambda)\,d\nu=cM .\quad}
+\end{equation}
+\item The same assertion with $\nu$ counting measure on any translate of $L$, choosing the level separately for each translate.
+\end{enumerate}
+\end{theorem}
+The comparison is exact despite the changes of sign of $C$. Both versions leave \emph{all negative values} of $W$ untouched. In particular being close to a constant on a large set is not part of the hypothesis.
+
+\newpage
+\subsection*{Optimizing the level}
+In either measure space $\int W\,d\nu=M$, $W$ is integrable, bounded and square integrable. Assume $M>0$. Thus $\int\min(W,s)\,d\nu$ starts at a nonpositive value for $s=0$ and increases continuously to $M$, strictly while below $M$. Define
+\[
+     h_s(u)=s^2-(s-u)_+^2
+             =2s\min(u,s)-\min(u,s)^2,\quad s\ge0.
+\]
+Then
+\begin{equation}\label{var}
+    \int \min(W,\lambda)^2\,d\nu
+       =\max_{s\ge0}\left(2scM-\int h_s(W)\,d\nu\right)
+       =\min_{\substack{g\le W\\ \int g\,d\nu=cM}}\int g^2\,d\nu,
+\end{equation}
+using integrable $g$. Indeed the first derivative in the maximum is
+$2(cM-\int\min(W,s)\,d\nu)$ by domination by $2|W|$ for the integrand derivative. The maximizing $s$ is precisely $\lambda$ in \eqref{SC}. For any $g\le W$, $g^2-2sg\ge-h_s(W)$ pointwise. At $s=\lambda$, equality holds for $g=\min(W,\lambda)$. This proves both formulas.
+
+\subsection*{Replacing part of a reference lattice}
+Assume \eqref{soft}. For every $s\ge0$ the score
+\[
+                     2sM-\mathcal E(\mu)
+\]
+of any periodic pattern is at most $s^2 V/(16c)$ by completion of squares. A translate of $L$ with uniform masses $s/c$ attains this bound. Add a finite $\mu$ on top of it. Change the old weights at any finite subset $J$ of the lattice, allowing them to drop to zero. The change in score cannot be positive.
+
+To see this last assertion, repeat the perturbation with periods $mL$ as $m$ tends to infinity. Cross interactions with the unchanged reference are computed by its full periodization. The interactions of one perturbation with the other copies tend to zero in absolute sum by Schwartz decay and finiteness of the modification. When a new site coincides with an old one, we may still charge the interaction between the two masses at coefficient $C(0)=1$. Merging them actually charges coefficient $c<1$, so this convention can only lower the score.
+
+\newpage
+Since old sites have zero interaction with one another, choosing the remaining weight at $p\in J$ to maximize its contribution gives
+\[
+        \max_{r\ge0}\{2(s-W(p))r-cr^2\}=(s-W(p))_+^2/c .
+\]
+This choice leaves weight $(s-W(p))_+/c$. Relative to the original contribution $s^2/c$, the change is $-h_s(W(p))/c$. Outside $J$ the change is just $-2sW(p)/c$. Consequently
+\[
+       2scM-c\mathcal E(\mu)
+        \ \le\ \sum_{p\in J}h_s(W(p))+2s\sum_{p\notin J}W(p).
+\]
+Both sums are over the chosen lattice translate. Exhaust it by $J$. Absolute summability and \eqref{var} prove the discrete version of \eqref{SC}. Averaging this last displayed inequality after exhaustion over translations with $s$ still \emph{fixed}, then using \eqref{var}, proves the continuous one. The order of averaging and optimizing matters.
+
+\subsection*{From finite inputs to periodic energy}
+Assume the continuous version of \eqref{SC}. Restrict a periodic configuration to the cube of side $R$, obtaining $\mu_R,W_R$. Write $\lambda_R$ for the chosen level and $g_R=\min(W_R,\lambda_R)$. With $M,\mathcal E$ denoting mass and energy per period,
+\[
+   \mu_R(\R^{16})=R^{16}M/V+O(R^{15}),\quad
+   \mathcal E(\mu_R)=R^{16}\mathcal E/V+O(R^{15}).
+\]
+Also the integral of $|W_R|$ outside the cube is $O(R^{15})$. Both boundary estimates follow by summing the Schwartz tail in layers of width one. The number of sites per unit cube and their masses are bounded for the chosen periodic configuration. Since $|g_R|\le |W_R|$, Cauchy's inequality gives
+\[
+   \left(cR^{16}M/V+O(R^{15})\right)^2
+    \ \le\ \frac{R^{16}}{16}\int g_R^2\,\frac{dx}{16}
+    \ \le\ \frac{R^{16}}{16}\,c\big(R^{16}\mathcal E/V+O(R^{15})\big).
+\]
+Taking the limit gives \eqref{soft}, completing Theorem~\ref{softclip}.\hfill$\square$
+
+\medskip
+In particular any failure of the continuous test gives a finite replacement with strictly positive gain on some translated lattice. Then sufficiently distant copies give a periodic improvement for the \emph{energy} problem. The masses or their spacing could prevent such an improvement from being a sphere packing.
+
+\newpage
+\section{A nonlinear sampling consequence}
+
+The signed comparison also gives a sufficient one-function test for packing. Put $d\nu=dx/16$. For $\varphi\in L^2(\nu)$ bounded above, define
+\[
+  S\varphi(x)=\frac{1}{c}
+     \left(\int C(x-y)\varphi(y)\,d\nu(y)
+           -(1-c)\operatorname*{ess\,sup}\varphi\right)_+ .
+\]
+Consider
+\begin{equation}\label{sample}
+       \sum_{x\in P}S\varphi(x)^2 \ \le\ \int\varphi^2\,d\nu
+                     \quad\text{for all finite separated }P.
+\end{equation}
+
+\begin{cor}
+The signed energy conjecture \eqref{soft} implies \eqref{sample}, which in turn implies $D_{16}\le1/16$.
+\end{cor}
+\begin{proof}
+For any nonnegative weights $b_x$ on $P$ take $g$ as in \eqref{var}. The difference $W-g$ is nonnegative of integral $(1-c)M$. Thus
+\begin{align*}
+ \sum_x b_x\left(\int C(x-y)\varphi(y)\,d\nu(y)
+                    -(1-c)\operatorname*{ess\,sup}\varphi\right)
+ &\le \int g\varphi\,d\nu\\
+ &\le\sqrt{c\mathcal E(\mu)}\,\|\varphi\|_2
+ \le c\|b\|_2\|\varphi\|_2 .
+\end{align*}
+Use \eqref{SC} and the sign of $C$ past contact. Maximizing over the positive part of the unit sphere, or choosing $b_x=S\varphi(x)$, proves \eqref{sample}. For the second implication take a cube of side $R$, the centers inside it, and $\varphi$ the indicator of the cube enlarged by $\sqrt R$ in every direction. Then $S\varphi(x)=1+o(1)$ uniformly on those centers, since $\int C\,d\nu=1$. Let $R\to\infty$ in any periodic packing.
+\end{proof}
+The ordinary question \eqref{target}, the stronger target \eqref{soft} and the intermediate sampling test \eqref{sample} are all open here. The advantage of \eqref{target} and \eqref{SC} is that they can be attacked as integral inequalities on arbitrary inputs. It remains to find estimates that exploit this freedom.
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{LM} T.~Leinster and M.~W.~Meckes, \href{https://doi.org/10.3390/e18030088}{Maximizing diversity in biology and beyond}, \emph{Entropy} 18 (2016), 88.
+\bibitem{card} Signed partition of unity, \path{defect/cardinal/cardinal.pdf}.
+\bibitem{global} Two global minorants in dimension sixteen, \path{../global.pdf}.
+\bibitem{full} Stability near every periodic even optimum, \path{../../elastic/full/full.pdf}.
+\end{thebibliography}
+\end{document}

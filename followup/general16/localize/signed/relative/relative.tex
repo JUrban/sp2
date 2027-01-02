@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Exact local bounds and measures of defects in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}RELATIVE DUALITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\mis}{D}
+\newcommand{\trn}{\mathcal D}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\NF}{\mathcal N}
+\newcommand{\Models}{\mathcal R}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\VK}{\mathcal V}
+\newcommand{\qp}{Q^{\circ}}
+\newcommand{\cut}{\chi}
+\newcommand{\sphi}{\varphi}
+\newcommand{\prc}{\mathfrak c}
+\newcommand{\vis}{\mathcal K}
+\newcommand{\xf}{\mathrm{far}}
+\newcommand{\xn}{\mathrm{near}}
+\newcommand{\buf}{\mathrm{buf}}
+
+\newcommand{\Reg}{\mathcal G}
+\newcommand{\spc}{\Omega'}
+\newcommand{\Ent}{\mathcal I}
+\newcommand{\Rad}{\mathcal M}
+\newcommand{\Bal}{\mathsf B}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Exact local bounds and measures of defects}\\[5pt]
+{\large\color{ink}A relative duality theorem for sphere packing in dimension sixteen}\\[7pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Local volume inequalities with a divergence can approximate
+the best density in all dimensions. To ask for an exact local
+inequality at the conjectured density in dimension sixteen,
+we remove the known equality models and allow invariant
+measures of infinite mass. The admissibility condition is
+finite integrated mismatch with those models. We prove that
+strict positivity of a single signed integral for every such
+measure is equivalent to an exact finite-range volume
+inequality with a linear stability term. There is no uniform
+numerical margin in the hypothesis. The positive alternative
+implies sharpness at some finite level of the Euclidean moment
+hierarchy. We have not proved the required sign for all the
+measures.
+\end{abstract}
+
+\section{The alternative}\label{statement}
+
+We use minimum distance two in $\R^{16}$. The target center
+density is $1/16$, equivalent to ball density
+$\pi^8/(16\cdot8!)$. Let $\Om$ be the space of packings $P$
+rooted at a site $0$, with covering radius at most six. Use
+local uniform convergence of distance functions. The covering
+bound makes the volume assignment simple and does not restrict
+the ultimate density question. We give a one-step extension
+argument in Section~\ref{moment}.
+
+Let $\Models\subset\Om$ be the reference family of all rooted
+periodic packings with even squared distances and density $1/16$.
+This includes the Barnes--Wall lattice and nonlattice solutions.
+Use the finite classification of \cite[Theorem 4]{band}.
+Each model is invariant by inversion about any of its sites.
+We check the covering bound in Section~\ref{inputs}. Write $\spc=\Om\setminus\Models$. Define
+\begin{equation}\label{mis}
+ D_l(P)=\min\left(1,\ \min_{X\in\Models}\sup_{|u|\le l}
+           |\dist(u,P)-\dist(u,X)|\right),\qquad D=D_r ,
+\end{equation}
+where $r$ is any sufficiently large fixed integer. The references
+include all orthogonal images of their rooted representatives.
+The topology makes $\Om$ compact. Indeed take a subsequence
+of the distance functions converging uniformly on compact
+sets. Nearest points stay bounded for fixed arguments, so
+the limit is distance to its zero set and the separation
+and covering bounds persist. Also $\Models$ is compact by
+finiteness up to isometry and periodicity.
+
+A transfer $g(P,y)$ on $y\in P$ has divergence
+\begin{equation}\label{div}
+         \trn g(P)=\sum_{y\in P}\big(g(P,y)-g(P-y,-y)\big).
+\end{equation}
+A local transfer is continuous, vanishes when $|y|$ exceeds
+a fixed bound, and depends on a fixed ball of $P$ centered
+at zero and the indicated site. Our certificates use
+orthogonally invariant transfers regular at the references.
+Regularity means that, for some fixed large $l$, on a
+sufficiently close match in $D_l$ the values on corresponding
+edges differ by $O(D_l)$ from their values in the minimizing
+reference. We compare all edges up to a radius larger than
+the range, with a matching margin. The same convention applies
+to a local scalar score. For example, local functions identically
+zero on a neighborhood of $\Models$ are regular.
+
+\begin{definition}\label{measure}
+A \emph{measure of defects} is a nonzero positive Radon
+measure $\Pi$ on $\spc$ satisfying
+\begin{align}
+  \int\sum_{y\in P} g(P,y)\,d\Pi(P)
+       &=\int\sum_{y\in P} g(P-y,-y)\,d\Pi(P),\label{balance}\\
+               \int D\,d\Pi&<\infty .\label{cost}
+\end{align}
+Use all nonnegative Borel functions on marked edges in
+\eqref{balance}, allowing infinite integrals. The measure
+itself need not be finite.
+\end{definition}
+
+Both finite and infinite measures can occur. For an example
+of the latter delete the origin of a Barnes--Wall lattice
+and take counting measure on the packings obtained by
+rerooting at each remaining site. This is a measure on
+$\spc$, since the deleted lattice has no nonzero period.
+It satisfies \eqref{balance} by interchanging two remaining
+sites. Every fixed mismatch is supported at finitely many
+roots. The covering bound holds also after this deletion, as
+verified below.
+
+Here are the functions in the sign test. Take $k,b$ as
+in \cite{signed}, real radial Schwartz functions with
+$k(0)=1$, $\int b=16$ and $b*b=16k$. At squared radii
+$s\ge4$, $k(\sqrt s)$ has the sign of $-\sin(\pi s/2)$.
+Choose the smooth volume weights
+\[
+  \omega_x(P,u)=\frac{\psi(u-x)}{\sum_{y\in P}\psi(u-y)},
+  \qquad V(P)=\int\omega_0(P,u)\,du ,
+\]
+where $\psi$ is nonnegative, smooth, radial, at least two
+on $B_a$ and zero outside $B_{2a}$ for a sufficiently large
+fixed $a\ge6$. Thus the weights sum to one everywhere. Put
+\begin{align}
+ H(P)&=16\sum_{0\ne y\in P} k(y),&
+ B(P,u)&=\sum_{y\in P} b(u-y),\notag\\
+ Q(P)&=\int\omega_0(P,u)(1-B(P,u))^2\,du,&
+                    \Ent(\Pi)&=\int(Q-H)\,d\Pi .\label{charge}
+\end{align}
+Here $Q$ is the squared field error as in \cite{signed}.
+It is distinct from the physical rounding error in
+\cite{odd}. Both $H$ and $Q$ vanish on $\Models$ by
+\cite[Lemma 3]{signed}. We will prove absolute integrability
+and independence of the charge $\Ent$ from the choice
+of volume weights.
+
+\begin{theorem}\label{alt}
+The following are equivalent.
+\begin{enumerate}
+\item Every measure of defects satisfies $\Ent(\Pi)>0$.
+\item There is a $c>0$ such that
+                 $\Ent(\Pi)\ge c\int D\,d\Pi$
+for every measure of defects.
+\item For some $c>0$ and regular, orthogonally invariant local
+transfer $g$, every $P\in\Om$ satisfies
+\begin{equation}\label{cert}
+                  V(P)+\trn g(P)\ge 16+cD(P).
+\end{equation}
+\end{enumerate}
+If these conditions hold, the sharp density bound holds for
+arbitrary packings and for the stationary moment problem at
+some finite order, without imposing any covering assumption.
+\end{theorem}
+
+The strict inequality in the first condition is required for
+each measure individually. Failure produces one measure
+with nonpositive charge. This includes the possibility of
+an infinite measure even if all nonreference invariant
+probabilities have strictly positive charge. The theorem is
+an alternative for a \emph{stable} certificate. It does not
+assert that the density bound alone implies any of the
+three conditions.
+
+\section{The geometric input}\label{inputs}
+
+Two local facts are used from \cite{signed}. We record what
+is needed here since neither involves the unresolved sign.
+
+\begin{enumerate}
+\item By the propagation lemma \cite[Lemma 4]{signed}, there
+are constants $C,C'$ such that
+\begin{equation}\label{prop}
+ D_l(P)\le C\sum_{y\in P}\kappa_{2l+C}(y)D(P-y)
+       \le C'(1+l)^{16}D(P)+\trn g_l(P),
+\end{equation}
+where $\kappa_s$ is a radial Lipschitz cutoff equal to one on
+$B_s$ and zero outside $B_{s+1}$, between zero and one,
+and $g_l(P,y)=C\kappa_{2l+C}(y)D(P-y)$. The second inequality
+is just \eqref{div} and the count bound from separation.
+The content of the first is that small disagreements with
+local models lift consistently using a finite recognition
+radius. In particular every $\Pi$ as in
+Definition~\ref{measure} has
+\begin{equation}\label{growth}
+               \int D_l\,d\Pi\le C'(1+l)^{16}\int D\,d\Pi
+\end{equation}
+by the first inequality and \eqref{balance}. Thus the choice
+of sufficiently large $r$ does not change admissibility,
+and $\int D\,d\Pi>0$ since $\spc$ is covered by the sets
+$\{D_l>0\}$.
+
+\item By the near-reference lemma \cite[Lemma 5]{signed}
+there is a regular, orthogonally invariant local transfer
+$g_0$ with
+\begin{equation}\label{near}
+ W=V-16+\trn g_0,\qquad
+ W|_{\Models}=0,\qquad W\ge c_0D\quad\text{near }\Models
+\end{equation}
+for some $c_0>0$. The lemma first assigns the constant
+discrepancies in a period cell by transfers between the
+classes. It uses infinitesimal rigidity and strictly positive
+periodic contact stresses to obtain the linear lower bound.
+It applies to the present weights since on $\Om$ their
+denominator is always above one.
+\end{enumerate}
+
+We recall two elementary details about these inputs.
+Every rooted model has covering radius at most six directly
+from \cite[Theorem 4]{band}. The ambient lattice is
+$D_{16}^+$ or $E_8\oplus E_8$ and every vacant site has an
+occupied neighbor at distance $\sqrt2$. Rounding coordinates
+to integers and correcting at most one parity in each block
+of size eight or sixteen puts any point within
+$\sqrt{16/4+2}$ of the ambient lattice. For the correction
+change the rounded coordinate in the nearer direction, at
+squared cost at most one. Since $\sqrt6+\sqrt2+2<6$, this bound
+still suffices after deleting one site that has a neighbor
+at distance two.
+
+Also, for any regular local score $s$ vanishing on
+$\Models$, $|s|\ll D_l$ for some fixed $l$ by regularity
+and boundedness. This holds for divergences of regular
+local transfers with zero divergence on the models, using
+a larger ball for both ends of each arrow. In particular
+$W$ is integrable. We cannot simply integrate the two terms
+of \eqref{div} separately when the transfer is nonzero
+on the models.
+
+\section{Removing currents on the references}\label{cycles}
+
+We may replace a transfer by its antisymmetric part, namely
+half its difference with the reverse. This leaves its
+divergence unchanged. We first prove a cancellation statement
+on the entire space.
+
+\begin{lemma}\label{cycle}
+Suppose $h$ is a regular invariant local transfer and
+$\trn h=0$ on $\Models$. Then
+\[
+                        \int\trn h\,d\Pi=0
+\]
+for every measure of defects.
+\end{lemma}
+
+\begin{proof}
+Antisymmetrize. We construct a regular invariant local
+transfer $p$ which agrees with $h$ on all references
+and has divergence zero on all of $\Om$.
+
+Fix a model $X$ and take its full lattice of periods $L$.
+Modulo $L$ form the finite directed multigraph of sites
+and all positive arrows of $h$. Keep the displacement of
+each edge so that its lift is specified. Zero divergence
+says that the positive flow is a circulation. It splits
+into finitely many directed cycles with nonnegative real
+weights, by subtracting the minimum weight along a cycle
+until no edges remain.
+
+A lifted cycle has vertices $x_0,\ldots,x_m$ with
+$x_m=x_0+t$, $t\in L$. Continue it by the path with vertices
+\[
+                      2x_0+t-x_j,\qquad 0\le j\le m.
+\]
+It starts at $x_m$ and ends at $x_0$. All the vertices are
+sites by inversion at $x_0$ and periodicity. Use half the
+given weight on this closed walk, repeated by all period
+translations. The first halves sum to half the specified
+positive flow. For the other halves the inversion acts
+identically on the quotient edge classes regardless of
+the chosen starting site. In fact $2(x_0-x'_0)\in L$
+by composition of the two inversions. The positive flow
+is invariant under this common inversion, so these halves
+supply the remainder. Take signed contributions on the
+arrows, with the negative of the weight on each reverse,
+to obtain precisely $h$ on $X$.
+
+To ensure an intrinsic prescription, average the walks
+over the symmetry group of $X$ modulo $L$. This is finite,
+as is seen by fixing one site modulo periods and the images
+of a spanning frame at that site. Take one such construction
+per unrooted model up to isometry. The resulting list assigns
+invariant weights to finite ordered closed walks starting
+at a marked site. All their diameters and lengths in steps
+are bounded uniformly.
+
+These weights can be placed on arbitrary rooted packings.
+For clarity, for each number of steps consider tuples of
+sites starting and ending at zero and in a sufficiently large
+bounded ball. On the models there are finitely many such
+rooted marked types up to orthogonal maps. Choose the radius
+off the finite list of distances near it. Separate the types
+by continuous invariant local cutoffs which are constant in
+a neighborhood of each type. This is possible by comparing
+the tuples and the distance functions on a sufficiently large
+window, minimized over orthogonal maps. If no such window
+separated two types, compactness of the orthogonal group
+would give a global identification. Take cutoffs supported
+inside the radius margin and assign weight zero to all
+other types. A scalar cutoff common to the entire walk is
+evaluated at its starting site.
+
+For each arrow, sum the signed contributions from all such
+walks that use it, including walks starting at other sites.
+Only boundedly many sites and tuples can contribute, all
+locally. Continuity follows from separation and the support
+margins. The resulting $p$ agrees with the prescribed values
+on $\Models$. It is regular there by the constant cutoffs
+and vanishes in divergence everywhere since every contributing
+walk closes.
+
+Thus $h-p$ vanishes edgewise on $\Models$. The sum of
+absolute values on outgoing edges is $O(D_l)$ for a fixed
+$l$ by regularity, and the same is true for incoming edges.
+Use \eqref{growth} and \eqref{balance} to integrate this
+difference. Its divergence is that of $h$.
+\end{proof}
+
+This argument uses the symmetry at each site of every model.
+It would require modification for a family admitting a
+nonzero invariant mean current in some direction.
+
+\section{Identification of the charge}\label{identity}
+
+\begin{prop}\label{fourier}
+For the $W$ of \eqref{near}, both $Q,H$ are absolutely
+integrable and
+\begin{equation}\label{identityeq}
+                        \int W\,d\Pi=\Ent(\Pi).
+\end{equation}
+This holds for any choice of invariant regular local transfer
+in \eqref{near} that makes $W$ vanish on $\Models$, even
+without the near-reference inequality. The value is independent
+of the smooth volume weights.
+\end{prop}
+
+\begin{proof}
+Write $\chi$ for a smooth radial cutoff equal to one on $B_1$
+and vanishing off $B_2$, between zero and one. Put
+$b_j=\chi(\cdot/j)b$, $B_j(P,u)=\sum_{y\in P} b_j(u-y)$.
+For the moment use the full transfer
+\[
+      T(P,y)=\int\omega_0(P,u)b(u-y)(B(P,u)-2)\,du .
+\]
+Its outgoing sum is $Q-V$. Its incoming sum is
+\[
+           \int b(u)(B(P,u)-2)\,du=H-16
+\]
+since the weights sum to one and $b*b=16k$. Thus
+\begin{equation}\label{Tfull}
+                     V-16+\trn T=Q-H .
+\end{equation}
+This is pointwise, with absolute convergence of the two
+sums on each packing.
+
+Let $T_j$ replace both occurrences of $b$ by $b_j$.
+For any $N$ we have
+\[
+   \sup_P|\trn(T_{j+1}-T_j)(P)|\ll_N (1+j)^{-N}.
+\]
+Moreover, if $X$ minimizes $D_{l_j}(P)$, $l_j=6j+C_a$ with
+a fixed sufficiently large $C_a$, then
+\begin{equation}\label{tail}
+ \left|\trn(T_{j+1}-T_j)(P)-\trn(T_{j+1}-T_j)(X)\right|
+                       \ll_N (1+j)^{-N} D_{l_j}(P).
+\end{equation}
+Indeed, use the expressions for the outgoing and incoming
+sums with $b_j,B_j$ in place of $b,B$. Each difference
+contains a factor $b_{j+1}-b_j$ or its site sum, rapidly
+small together with the first derivatives. All other
+suprema, site counts and integration volumes grow at most
+polynomially in $j$, the denominator for $\omega_0$ being
+bounded below. On a match within a fixed tolerance below
+$1/4$, pair the sites on the required window with a margin
+of one and use the mean value theorem term by term. For
+larger mismatch use the uniform bound. For $H_j=16\sum_{0\ne y\in P}\chi(y/j)k(y)$
+the identical argument bounds $|H_{j+1}-H_j|$ directly
+by the right side of \eqref{tail}, since all $H_j$ vanish
+on every reference. Thus $H$ is absolutely integrable by
+\eqref{growth}. We will obtain integrability of $Q$ by
+proving that $Q-H$ is an $L^1(\Pi)$ limit.
+
+At a reference $X$ the array
+\[
+                 c_j(X)=\trn T(X)-\trn T_j(X)
+\]
+has period sum zero and is uniformly $O_N((1+j)^{-N})$.
+Realize $c_j$ there as the divergence of a regular invariant
+local transfer $p_j$ of fixed range and this same small
+order. Indeed on a model with $m$ site classes send
+$c_j(X)/m$ from the root to each class, divided among nearest
+representatives. The incoming total is the period average,
+zero by construction. Extend these constant marked values
+by fixed local cutoffs as in Lemma~\ref{cycle}. Thus on a
+sufficiently close fixed match $p_j$ has exactly the model
+values, and the uniform bound persists elsewhere.
+
+Set $W_j=V-16+\trn(T_j+p_j)$. By Lemma~\ref{cycle}
+$\int W_j\,d\Pi=\int W\,d\Pi$, because the difference of the
+transfers has zero divergence on the models. Moreover
+\[
+             |W_{j+1}-W_j|\ll_N (1+j)^{-N}D_{l_j}.
+\]
+Indeed subtract the zero difference on a matched model
+and use \eqref{tail} and the constant cutoffs. This bound
+is summable in $L^1(\Pi)$ by \eqref{growth}. Now $W_j$
+converges pointwise to $Q-H$, proving \eqref{identityeq}.
+
+If $\omega'$ is another assignment, the difference
+$V-V'$ is the divergence of the regular invariant transfer
+$\int\omega_0(P,u)\omega'_y(P,u)\,du$. After adding the
+corresponding two calibrations to vanish on the models,
+Lemma~\ref{cycle} gives independence.
+\end{proof}

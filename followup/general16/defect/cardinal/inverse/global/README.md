@@ -1,5 +1,7 @@
 # Global bounds for the smooth interaction
 
+**[A threshold for actual packings](hard/README.md)** · [Proof for infinite changes](hard/tails/README.md). A strict loss theorem at nonzero coefficients, with the sign of the global threshold still open.
+
 **[Sharp bounds with a Fourier penalty](price/README.md)** for arbitrary nonnegative measures, [ground states](free/README.md) and an [exact reformulation by clipping](level/README.md) follow the estimates below.
 
 [Seven-page draft](global.pdf) · [LaTeX](global.tex) · [Plan](plan.md) · [Rigorous checker](check.py) · [Inputs](small.txt) and [second input](large.txt) · [Log](check.log) and [finer log](strict.log)

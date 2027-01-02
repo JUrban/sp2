@@ -1,5 +1,7 @@
 # Can a finite change detect the critical packing coefficient?
 
+**[Extension to infinitely many displacements](tails/README.md)** under summable mismatch with at least two unbounded directions. Both signs of the coefficient are included again.
+
 [Thirteen-page paper](hard.pdf) · [LaTeX](hard.tex) · [Plan](plan.md) · [Global inequality for the matrix](../README.md) · [Local stability](../../elastic/full/README.md)
 
 Use minimum distance two. Let $K=-C$ on all pairs of distinct sites, where $C$ is the [signed cardinal function](../../../cardinal.pdf), and set $K(0)=0$. This gives a nonnegative interaction, zero exactly at even squared distances. Consider

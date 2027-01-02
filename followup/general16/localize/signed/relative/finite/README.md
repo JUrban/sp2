@@ -1,5 +1,7 @@
 # Summable mismatch, including modulo periods
 
+**[Improved decay from the sixth moment](../../../../defect/cardinal/inverse/global/hard/tails/README.md).** Gaussian decay with two unbounded directions, exponent above 8.5 with no periods. A strict loss statement for a weighted version now applies even with infinite tails of displacements. The ordinary sign is still open.
+
 [Eight-page draft](exterior.pdf) · [Source](exterior.tex) · [Proof path](plan.md) · [Relative duality](../README.md)
 
 This handles the atomic measures in the [preceding paper](../relative.pdf). In a packing of minimum distance two and covering radius at most six, sum the mismatch of each fixed-size patch with the known even optima. The initial comparison allows a different optimal model, rotation and translation at every site. One may sum modulo any lattice of periods of rank below sixteen, including no periods at all. Suppose the sum is finite.

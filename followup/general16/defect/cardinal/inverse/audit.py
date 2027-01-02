@@ -3,13 +3,15 @@ Requires python-flint. Run with assertions enabled.
 """
 
 from fractions import Fraction as Q
+import sys
 from flint import arb, ctx
 from angles import first, second, ends
 
-ctx.prec = 256
+strict = "--strict" in sys.argv
+ctx.prec = 320 if strict else 256
 pi = arb.pi()
-unit = 2**112
-mesh = 300
+unit = 2 ** (126 if strict else 112)
+mesh = 450 if strict else 300
 
 
 def ceil(z):
@@ -21,7 +23,7 @@ def cdf(t):
     small = t < 1
     w = 1 / t if small else t
     q = (-pi * w).exp()
-    n = 12
+    n = 14 if strict else 12
     a = (
         16
         * q
@@ -47,9 +49,9 @@ def cdf(t):
 def masses():
     """Stochastic lower bound on the distribution, on j/mesh for j>=0."""
     grid = [0]
-    for j in range(1, 5 * mesh + 1):
+    for j in range(1, (6 if strict else 5) * mesh + 1):
         if j * 10 < mesh:
-            val = 1  # 2^-112 upper bound by the analytic small t estimate
+            val = 1  # 1/unit upper bound by the analytic small t estimate
         else:
             val = ceil(unit * cdf(arb(j) / mesh))
         assert 0 <= val <= unit
@@ -77,6 +79,8 @@ def point(m, l, h):
 
 
 def radial(m, a, b, step):
+    if strict and step > 1:
+        step = 1 if step <= 5 else step // 2
     return Q(
         max(point(m, i - 4000, min(i + step, b) - 4000) for i in range(a, b, step)),
         unit,
@@ -135,7 +139,9 @@ def main():
     total = worst + mid + far + ray()
     print("near middle far ray total, upper bounds times 10^6")
     print(*[-(-(10**6) * v // 1) for v in [worst, mid, far, ray(), total]])
-    assert worst < Q(417, 1000) and mid < Q(42, 1000) and far < Q(23, 1000)
+    assert (
+        worst <= Q(416913, 10**6) and mid <= Q(41498, 10**6) and far <= Q(22470, 10**6)
+    )
     assert total < Q(482, 1000)
     print("row bound passed")
 

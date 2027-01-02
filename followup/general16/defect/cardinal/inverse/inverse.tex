@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Interpolation on every separated set},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CARDINAL INTERPOLATION}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Interpolation on every separated set\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN INVERSE FOR THE SIGNED CARDINAL MATRIX \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+The radial function $C$ of \cite[Proposition 3]{card} gives an exact signed partition of unity on the periodic even optima in dimension sixteen. Its Fourier transform changes sign infinitely often. Nevertheless its matrix on \emph{every} sphere packing is strictly positive definite with a uniform lower bound. We give a small computer-assisted certificate. The resulting interpolant of constant data has positive coefficients in $[1,2)$, one per center. Its spatial mean is a new target for a sharp packing inequality. We do not prove the required mean bound.
+
+\section{Statement}
+
+Use separation two and Fourier convention $\ed^{-2\pi\ii x\cdot\xi}$. We recall that $C$ is Schwartz, $C(0)=1$, $\wh C(0)=16$, and
+\[
+  \kap(s)=-C(\sqrt{s})\ge0 \quad (s\ge4),
+  \qquad
+  \kap(s)=0\ \ \Longleftrightarrow\ \ s\in 2\Z \quad (s\ge4).
+\]
+Here a radial function can be evaluated at the radius. Equation~\eqref{cdf} below also specifies $\kap$ on the whole required interval.
+
+\begin{theorem}\label{main}
+Let $P\subset\R^{16}$ have minimum separation at least two. Then
+\begin{equation}\label{claim}
+ \boxed{\displaystyle
+  \sum_{y\in P\setminus\{x\}}\kap(|y-x|^2)
+  <\row:=0.482\qquad (x\in P).}
+\end{equation}
+Consequently on $\ell^2(P)$ the matrix $\mat_P=(C(x-y))_{x,y\in P}$ has spectrum in $[1-\row,1+\row]$. On every $\ell^p(P)$, $1\le p\le\infty$, it has the same inverse $A_P$, in the sense of matrix entries, with
+\[
+    A_P\ge I\quad\text{entrywise},\qquad
+    \sup_{x\in P}\sum_{y\in P}(A_P)_{xy}
+        \le (1-\row)^{-1}<1.931.
+\]
+There are absolute $c,M>0$ such that even the row sums with the extra factor $\ed^{c|x-y|}$ are at most $M$.
+\end{theorem}
+
+For bounded data $b$ the unique interpolant in the form $\sum_{x\in P} a_x C(\cdot-x)$ with bounded coefficients has $a=A_P b$. Real nonnegative data have nonnegative coefficients. For $b=1$ denote the coefficients and interpolant by $w_P$ and $U_P$. On an even optimum as above $w_P=1$ and $U_P=1$. The stronger assertion that $U_P\le1$ everywhere for general $P$ would be false. Remove a single site $p$ of Barnes--Wall to get $U_P=1-C(\cdot-p)$.
+
+\newpage
+\section{The mass of the interpolant}
+
+For finite $P$ put
+\[
+   m(P)=\sum_{x\in P}w_P(x)
+       =\max_b \left(2\sum_{x\in P}b_x-b^t\mat_P b\right)
+       =\sup_{b\ne 0}\frac{(\sum_{x\in P}b_x)^2}{b^t\mat_P b}.
+\]
+The two variational formulas follow by completing the square and scaling, for real $b$ and nonempty $P$. They permit the restriction to nonnegative $b$. Write $d=(I-\mat_P)\ones$, the vector of the row sums in \eqref{claim}. Expansion about the trial vector $\ones$ gives
+\begin{equation}\label{mass}
+ m(P)=\#P+\sum_{x\in P}d_x+d^t A_P d,\qquad
+ \sum_{x\in P}d_x^2\le d^t A_P d\le (1-\row)^{-1}\sum_{x\in P}d_x^2.
+\end{equation}
+Increasing the set can only increase the individual weights at the old sites, by the nonnegative series for $A_P$ below. In fact $m$ is supermodular on subsets of any packing. Each term in that series contributes a nonnegative multiple of the indicator that all sites of a finite path are retained. The indicator of containing a given set is supermodular.
+
+For periodic $P$, sum matrix entries over translates in the second variable and take $b$ periodic. The same formulas hold per period, including the interactions with nonzero translates of a site. Here $m(P)$ counts weight in one period. The open test
+\begin{equation}\label{mean}
+        \frac{1}{\vol T}\int_T U_P
+             =\frac{16m(P)}{\vol T}\ \le\ 1
+\end{equation}
+on all period tori $T$ would imply optimal density even for general packings. Indeed $w_P\ge1$ and one can repeat the centers from a cube with a gap of two. This yields the sharp bound up to surface order on cubes, hence the sharp density bound on balls by tiling with large cubes. The test would additionally give a linear price on the sum of the $d_x$ and a quadratic correction in \eqref{mass}.
+
+For arbitrary $P$ on a ball $B$ of radius $R\ge1$,
+\begin{equation}\label{ball}
+  \int_B U_P
+    =16\sum_{x\in P\cap B}w_P(x)+O(R^{15})
+    =16m(P\cap B)+O(R^{15}).
+\end{equation}
+The first identity uses the uniform bound on the weights and rapid decay. For the second, the difference in weights comes only from paths visiting the exterior, exponentially small in distance to the boundary by the weighted series below. Sum over unit layers using separation. Thus \eqref{mean} is equivalent to the corresponding bound in the limit on arbitrary growing balls. Boundary errors are uniform in $P$. For the reverse implication take balls in one fixed periodic packing.
+
+\newpage
+\section{Why this inverse is useful}
+
+Let $Y$ be Barnes--Wall of minimum two, or any of the periodic even optima. For real finitely supported $b$ on a packing $P$ consider
+\begin{equation}\label{block}
+  \sum_{y\in Y}\left|\sum_{x\in P} b_x C(y-x)\right|^2
+                         \ \le\ b^t \mat_P b .
+\end{equation}
+This is the sampling problem in \cite{phase}. It implies \eqref{mean} if true for all finite $P$, even if required only on the particular data $b=w_P$. Indeed take $P$ to be the points in a ball $B$ of radius $R$ from an arbitrary packing. The sum of the inner expressions over $Y\cap B$ is $m(P)+O(R^{15})$ by the exact partition of unity and the uniform bound on the weights. The right side is $m(P)$. By Cauchy--Schwarz and $\#(Y\cap B)=\vol(B)/16+O(R^{15})$,
+\[
+       m(P)\le\sqrt{\#(Y\cap B)m(P)}+O(R^{15})
+            \le\tfrac12\big(\#(Y\cap B)+m(P)\big)+O(R^{15}).
+\]
+Use \eqref{ball}. With unrestricted real $b$, \eqref{block} is equivalent by a Schur complement to positivity of the $C$ matrix on $Y\sqcup P$, since $\mat_Y=I$. Our theorem only proves the diagonal blocks positive. One can also average the left side in the placement of $Y$, giving the weaker sufficient condition with kernel $(C*C)/16$ on the left. Neither condition is known in general.
+
+The present inverse is for $C$ itself. Earlier estimates \cite{sites} use other matrices coming from a positive Fourier multiplier to measure the cost of prescribed values. Those estimates and \eqref{mean} ask different sign questions.
+
+\subsection*{Proof of the operator conclusions in Theorem~\ref{main}}
+
+Assume \eqref{claim}. The matrix $K=I-\mat_P$ is entrywise nonnegative and symmetric, so has norm at most $\row$ on every stated space. Thus
+\[
+       A_P=\sum_{j\ge0}K^j .
+\]
+This gives all claims except exponential decay. By \eqref{ray} below, $K_{xy}$ decays exponentially in $|x-y|$. Packing gives a uniform polynomial bound for the number of sites in successive unit annuli. Thus for small enough $c>0$ the row sums of $K_{xy}\ed^{c|x-y|}$ are uniformly below one. This series with exponential factors bounds the desired sum by the triangle inequality. The same argument bounds paths reaching distance $r$ from their starting point by $M\ed^{-cr}$. The synthesis series with bounded coefficients converges locally uniformly with every derivative by separation and Schwartz decay.
+\hfill$\square$
+
+\newpage
+\section{The spherical inequalities}
+
+Fix the center at zero. Put $s=|y|^2$ for the other sites. We split \eqref{claim} into contributions as follows. In the last two columns the constants are upper bounds, rounded out.
+\[
+\begin{array}{cclc}
+ &s&\text{method}&\text{sum}\\
+\midrule
+ 1 &[4,6]&\text{matrix of angular polynomials}&0.416913\\
+ 2 &(6,7.75]&\text{two scalar polynomials}&0.041498\\
+ 3 &(7.75,40]&\text{integrated ball weight}&0.022470\\
+ 4 &(40,\infty)&\text{dyadic estimate}&0.000200
+\end{array}
+\]
+Write $P_k$ for the normalized Gegenbauer polynomials in dimension sixteen. Then $P_0=1$, $P_1(z)=z$, and
+\[
+     (k+14)P_{k+1}=(2k+14)zP_k-kP_{k-1}.
+\]
+The addition formula for spherical harmonics makes $P_k(v\cdot w)$ a positive semidefinite kernel on unit vectors. For distinct sites with squared radii $s,t$ the cosine satisfies
+\[
+       z\le g(s,t)=\frac{s+t-4}{2\sqrt{st}},
+\]
+an increasing function in each variable on $[4,7.75]^2$, since $|s-t|<4$.
+
+\subsection{Inner annulus}
+
+Split $[4,6]$ at the following upper endpoints $r_i$, assigning ties to the earlier interval.
+\begin{align*}
+ &4.330,\ 4.420,\ 4.480,\ 4.540,\ 4.600,\ 4.660,\ 4.720,\ 4.780,\ 4.840,\ 4.850,\\
+ &4.925,\ 5,\ 5.075,\ 5.150,\ 5.225,\ 5.250,\ 5.350,\ 5.450,\ 5.550,\ 5.700,\ 6.
+\end{align*}
+Set $h_i=(1,r_i-5)^t$. Use the sixteen rational symmetric two-by-two matrices $B_k$ in \path{angles.py} (triples of upper triangular entries times $5020/10^9$). They are positive definite. The checker verifies on all 231 unordered interval pairs that
+\begin{equation}\label{angle}
+   F_{ij}(z)=1+\sum_{k=0}^{15} h_i^t B_k h_j P_k(z)<0
+                    \qquad(-1\le z\le g(r_i,r_j)).
+\end{equation}
+Use direction $v_y=y/|y|$, interval $i_y$ and weight $a_y=\kap(s)$ on each site of this annulus. By the addition formula, then by \eqref{angle},
+\[
+    \left(\sum_y a_y\right)^2
+    \le\sum_{y,y'} a_y a_{y'} F_{i_y i_{y'}}(v_y\cdot v_{y'})
+    \le\sum_y a_y^2 F_{i_y i_y}(1).
+\]
+The annular sum is thus bounded by the maximum over the intervals of $F_{ii}(1)$ times the supremum of $\kap$ on that interval. The radial estimates below give the first row.
+
+\newpage
+\subsection{Two cumulative counts}
+
+Let $N(S)$ count sites with $6<s\le S$. For $S=7.2$ and $7.75$ use
+\[
+    H(z)=(z-1+2/S)(1+z)^e\prod_{a\in L}(z-a/1000)^2 .
+\]
+Use $(e,L)$ as follows, respectively.
+\begin{align*}
+ &1,\quad \{-730,-541,-336,-119,103,322,530\},\\
+ &0,\quad \{-795,-635,-454,-256,-49,162,368,563\}.
+\end{align*}
+The function is nonpositive up to $g(S,S)=1-2/S$ on the cosine interval. Its Gegenbauer coefficients $H_k$ are all positive, checked by applying the recurrence for multiplication by $z$ one factor at a time. Thus $H_0N^2\le H(1)N$, giving
+\[
+       N(7.2)\le884048,\qquad N(7.75)\le1563506 .
+\]
+If $h\ge j$ bound $\kap$ from above on the first and second subintervals, the price is at most $884048(h-j)+1563506j$. We use the second line of the table above.
+
+\subsection{An elementary cumulative count}
+
+At any point the sum of $(1-|x-y|^2/2)_+$ over sites $y$ is at most one. Indeed if $m$ terms are positive, the sum of squared distances to their centroid is at least $4\binom m2/m$ by separation when $m>0$. Integrate on $|x|^2\le S+2$. Each center of squared radius at most $S$ contributes at least half the total integral of its weight, by taking the hemisphere toward the origin. That total integral is $2^8\vol(B_1)/9$. Hence
+\begin{equation}\label{cum}
+       \#\{y:|y|^2\le S\}\le\frac{18}{256}(S+2)^8.
+\end{equation}
+Use this bound separately through each upper endpoint $10,12,\ldots,40$, multiplied by a supremum bound on $\kap$ from the previous endpoint, starting at $7.75$. This gives the third row.
+
+\subsection{Exact polynomial check}
+
+For \eqref{angle} round the right endpoint up strictly to a multiple of $10^{-11}$ using integer square root. Substitute $z=-1+(1+g_{\rm up})x$. For power coefficients $a_j$ the Bernstein coefficients of degree $n$ are $\sum_{j\le i}a_j\binom ij/\binom nj$. All negative suffices on $[0,1]$ by the binomial theorem. If needed split at the midpoint by successive averages of adjacent coefficients, taking the left and right boundaries of the triangle in order from each end. The program uses common positive integer scalings and needs 1,419 final pieces.
+
+\newpage
+\section{A probability law for the radial estimates}
+
+We detail the normalization to make it possible to test the bound independently. For $t>0$ put $q=\ed^{-\pi t}$ and use the fourth powers $a,b,c$ of the Jacobi theta constants $\theta_2,\theta_3,\theta_4$ at $\ii t$, respectively. Then $c=b-a$. Set
+\[
+  \psi=\frac{-(a+b)\log(a/b)-2c}{abc^2},\qquad
+  J=\frac{c}{a^2 b^2},\qquad D(t)=256q^2(J-6\psi).
+\]
+Our input from \cite[Section 1]{card} is the formula, for $u>0$,
+\begin{equation}\label{cdf}
+   \kap(4+u)=\frac{\sin^2(\pi u/2)}{3072\pi}
+            \int_0^\infty \ed^{-\pi u t/2}D(t)\,dt .
+\end{equation}
+
+\begin{lemma}
+$D$ is a cumulative distribution function on the positive half-line, with
+\[
+          0\le D(t)\le 2^{24}t^6\ed^{-3\pi/t}.
+\]
+\end{lemma}
+\begin{proof}
+For $v=c/b\in(0,1)$ the logarithm series gives
+\[
+  \frac{\psi}{J}=(1-v)\sum_{j\ge4}\frac{j-3}{(j-1)(j-2)}v^{j-4}.
+\]
+The coefficients after the summation sign start with $1/6,1/6$, then decrease to zero. Consequently $1-6\psi/J$ has nonnegative power coefficients starting in degree two, summing to one. In particular it lies between zero and $v^2$. Both $v$ and $q^2J$ increase with $t$. Indeed $c$ increases by the product for $\theta_4$, while $b$ and $a/q$ decrease by their series. The limit of $D$ at infinity is one since $a/q\to16$ and $b,c\to1$.
+
+For $t\le1$ let $a',b',c'$ be the same functions at $1/t$. The theta transformation gives $(a,b,c)=t^{-2}(c',b',a')$, whence
+\[
+    D(t)\le256 t^6 \frac{a'^3}{c'^2 b'^4}.
+\]
+Here $a'\le17\ed^{-\pi/t}$ from the series for $\theta_2$, $c'>1/2$ from the alternating series for $\theta_4$ and $b'\ge1$. This gives the stated bound and the limit zero. For $t\ge1$ the bound follows from $D\le1$.
+\end{proof}
+Integrating \eqref{cdf} by parts gives
+\begin{equation}\label{expect}
+  \kap(4+u)=\frac{u}{6144}
+          \left(\frac{\sin(\pi u/2)}{\pi u/2}\right)^2
+                  \int_0^\infty \ed^{-\pi u t/2}\,dD(t)
+\end{equation}
+also at $u=0$ by continuity. In particular $\kap'(4)=1/6144$.
+
+\newpage
+\subsection{Finite intervals}
+
+The program \path{audit.py} uses \eqref{expect}. On the grid $j/300$ up to $5$, bound $D$ above in units of $2^{-112}$, starting with zero. Take successive maxima to obtain nondecreasing bounds $d_j$ in $[0,1]$. Append one extra value $d_{1501}=1$. Put the mass $d_{j+1}-d_j$ at $j/300$. This gives a distribution function at least $D$ everywhere, so its Laplace integral bounds the expectation above. Evaluate at the lower endpoint in $u$ by Horner's rule with the exponential and every multiplication rounded up to units of $2^{-112}$.
+
+The input enclosures use Arb at 256 bits. Below $t=1/10$ the lemma gives $D(t)<2^{-112}$. Otherwise compute the theta constants at $w=\max(t,1/t)$ and transform if needed. With $Q=\ed^{-\pi w}$ use
+\[
+     a(w)=16Q\left(\sum_{j\ge0}Q^{j(j+1)}\right)^4,\qquad
+     b(w)=\left(1+2\sum_{j\ge1}Q^{j^2}\right)^4.
+\]
+Stop before $j=12$ and enclose each omitted sum by the first omitted monomial divided by $1-Q$.
+
+On $0\le u\le2$ use the upper endpoint for the factor $u$ in \eqref{expect} and the lower endpoint for the decreasing squared sinc. Above two use $\sin^2(\pi u/2)/(1536\pi^2u)$, maximizing numerator and reciprocal separately. The intervals never straddle an integer. In squared radius the steps are $0.001$ through six, $0.005$ through $7.75$, $0.01$ through sixteen and $0.05$ through forty. The resulting bounds are in \path{audit.log}. For the first annulus use the maximum over bins.
+
+\subsection{The ray}
+
+The lemma and \eqref{cdf} imply
+\begin{equation}\label{ray}
+   \kap(4+u)\le
+   \frac{2^{24}6!}{3072\pi}
+      \left(\frac{4}{\pi u}\right)^7 \ed^{-\pi\sqrt{3u}}\qquad(u>0).
+\end{equation}
+Indeed $ut/4+3/t\ge\sqrt{3u}$ and the remaining exponential integrates against $t^6$. On $S<s\le2S$ multiply this bound at $u=S-4$ by \eqref{cum} at $2S$. Starting at $S=40$, successive dyadic bounds decrease by a factor at least two. The count increases by at most $2^8$, the inverse power decreases by at least $2^7$, and the exponential drops by at least a factor four. Twice the first bound is below $1/5000$. This completes the proof of \eqref{claim}.
+\hfill$\square$
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{card} Project paper on the signed partition of unity, \path{defect/cardinal/cardinal.pdf}.
+\bibitem{phase} Sampling with independent movements and arbitrary weights, \path{defect/cardinal/phase/phase.pdf}.
+\bibitem{sites} Sampling estimates for the modular norms, \path{defect/cardinal/prob/sites/sites.pdf}.
+\end{thebibliography}
+\end{document}

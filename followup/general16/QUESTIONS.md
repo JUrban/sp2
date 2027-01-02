@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 06:17 UTC, January 02. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 07:19 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** [The finite tests with positive widths](uniqueness/torus/mixture/tilt/README.md) merge the earlier volume argument and the higher moments. No support condition can be inferred from density so far. Look directly at what an infinite balanced measure of nonpositive volume surplus could do. Compare the signed charge against the bulk variational tests and seek a dichotomy between the cost of a repeatable defect and small deformations.
+**Current decision.** [The interface estimate](localize/signed/relative/wall/flux/README.md) works at every codimension, and the [box estimate](localize/signed/relative/wall/flux/box/README.md) controls thresholds at the sharp exponent. Does this suffice to repeat an arbitrary defect in codimension two or more at negligible cost? Test the contact inequalities on rays to control errors at a seam. The main obstacle in the bulk is independent. Can we control mismatch or occupation of the good patches without assuming any structure? Continue to seek a universal four-point test or obstruction.
+
+**Previous decision.** [The finite tests with positive widths](uniqueness/torus/mixture/tilt/README.md) merge the earlier volume argument and the higher moments. No support condition can be inferred from density so far. Look directly at what an infinite balanced measure of nonpositive volume surplus could do. Compare the signed charge against the bulk variational tests and seek a dichotomy between the cost of a repeatable defect and small deformations.
 
 **Previous decision.** The [pair squares on the union](uniqueness/torus/mixture/swap/README.md) are sharp. Push on support assumptions. Does the spectral restriction have any chance to imply the real one without density? Can a combination of the two positive traces at a continuum of scales quantify their simultaneous failure? Look for an honest unconditional inequality before adding any more discrete cases. Check the sign of each remainder on jittered or dilated Barnes–Wall, the six-point construction and continuous examples.
 

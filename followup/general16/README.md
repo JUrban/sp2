@@ -2,6 +2,8 @@
 
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
+**[From local fits to one crystal on a box](localize/signed/relative/wall/flux/box/README.md)** · [Sharp threshold exponent](localize/signed/relative/wall/flux/box/sharp/strong.pdf) · [Interfaces](localize/signed/relative/wall/flux/README.md) · [Contact pressure in any optimal hull](forces/layers/README.md). These geometric estimates need no grid hypothesis. Small integrated mismatch gives a quantitative fit to one placement. High density has yet to imply small mismatch.
+
 **[A general transfer from density gaps to finite tests](uniqueness/torus/mixture/tilt/README.md)** · [Eight-page proof](uniqueness/torus/mixture/tilt/thin/thick/thick.pdf). For the two families below, fixed positive tolerances on two finite balls suffice to prove exact sharpness and stability. The proof does not give the radii, tolerances or required moment order. The unrestricted bound remains [0.022327639050894](tapered/README.md).
 
 **[Sharp on the union of the Barnes–Wall and obstruction supports](uniqueness/torus/mixture/swap/README.md)** · [Final inequality](uniqueness/torus/mixture/swap/trio/trace/split/sharp/sharp.pdf). Assume squared distances in $2\mathbb Z\cup(4/3)\mathbb Z$ and squared frequencies in $\mathbb Z\cup(3/4)\mathbb Z$. The exact four-point bound with squares of arbitrary counts of pairs is $1/16$ in centers. The usual marked tests fail on the same supports even with six points. This requires both support hypotheses.

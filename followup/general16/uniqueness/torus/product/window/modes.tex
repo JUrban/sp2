@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Which frequencies could improve a four-point example?},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}EXTRA FREQUENCIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\op}{\mathsf}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\nstar}{n_*}
+\newcommand{\Int}{\int\!}
+\newcommand{\sumv}{\sum_{v\in D}}
+\newcommand{\uv}{\mathcal U}
+\newcommand{\even}{\mathsf E}
+\newcommand{\odd}{\mathsf O}
+\newcommand{\sgn}{\mathsf S}
+\newcommand{\Mk}{\mathcal M}
+\newcommand{\wh}{\widehat}
+\newcommand{\TF}{\mathcal F}
+\newcommand{\ddx}{\dd x}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\sig}{\sigma}
+\newcommand{\ff}{\varphi}
+\newcommand{\sra}{s}
+\newcommand{\cost}{\Phi}
+\newcommand{\rev}{\mathcal R}
+\newcommand{\bpsi}{\Psi}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Which frequencies could improve a four-point example?\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN EXACT COST AWAY FROM A BINARY QUOTIENT \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+The marked six-point obstruction for sphere packing in dimension sixteen uses a graph on 256 labels. It fails the stronger test with squares of pairs. What if we keep the grid but let sites within each label behave differently? We give a necessary spectral condition to improve the four-point value, valid even without periods. As one test we compute the exact four-point maximum on an enlarged graph of 65536 vertices. The same 256-label example is still optimal, and every optimal table comes from the smaller graph. We determine also the independence number and classify the largest independent sets. The general four-point test for Euclidean space remains open.
+
+\section{Setup}
+
+Use minimum distance $\sqrt3$. Take the Barnes--Wall lattice $B$ of minimum squared length four and covolume sixteen as in \cite[Section 3]{holes}, and $G=B^*$. Recall $2G\subset B\subset G$. All squared lengths in $G$ are integers, with minimum two. In the graph on $G$ the conflicts are at squared length two. On the quotient $V=G/B$ use
+\[
+ q(v)=|v|^2\bmod 2,\qquad
+ b(u,v)=2u\cdot v\bmod 2,\qquad E(v)=1-q(v)
+\]
+with representatives understood. This is the nonsingular plus quadratic space of size $256$. Its $135$ nonzero singular labels each contain 32 vectors of squared length two. Indeed each has at most 32 since two nonopposite vectors in the same class must be orthogonal, by applying the minimum of $B$ to their sum and difference. The total is 4320, recalled in Section~\ref{finite}. Thus compatibility of different labels for $B$-periodic packings means nonsingular difference.
+
+Use the character torus $\TT=\R^{16}/B$ of $G$. Set
+\[
+ W(h)=1+\frac1{32}\sum_{x\in G,\ |x|^2=2}e^{2\pi i h\cdot x},\quad
+ \TT_0=G/B,\quad
+ n_*=\frac{7+\sqrt{145}}2=9.520797\ldots .
+\]
+We distinguish the original $256$ characters $\TT_0$ from all other frequencies. On $\TT_0$, $W$ is the Fourier transform of $E$. In particular its values at zero, nonzero singular and nonsingular characters are respectively $136,8,-8$, by the translated quadratic sign sum.
+
+Use stationary moments of occupations $X_x$, $x\in G$. For actual data take an invariant probability distribution on independent sets. For formal data take a translation-invariant functional $\EE$ through degree four with mass one, nonnegative on monomials, subject to idempotence and vanishing of conflict products including all available multiples. Require
+\begin{equation}
+ \EE |F|^2\ge0\quad(\deg F\le2),\qquad
+ \EE X_xX_y |L|^2\ge0\quad(\deg L\le1,\ x,y\in G).            \label{tests}
+\end{equation}
+The second test includes equal marks. A table on any periodic quotient of $G$ can be repeated and averaged by translation. Put
+\[
+         n=256\EE X_0,\qquad
+         256\EE X_0X_z=\int_{\TT}e^{2\pi i h\cdot z}\dd\mu(h).
+\]
+Here $\mu$ is a positive measure of mass $n$. The center density in this normalization is $n/16$. The Barnes--Wall benchmark at the current separation would need $n=(4/3)^8=9.988721\ldots$. The marked tests alone through six points admit $n=10$ on $\TT_0$ \cite{holes}.
+
+\clearpage
+\begin{theorem}\label{main}
+\leavevmode
+\begin{enumerate}
+\item For actual data,
+\begin{equation}
+         \frac{n(n-9)}{9}\ \le\
+                 -\int_{\TT\setminus\TT_0} W\dd\mu .           \label{real}
+\end{equation}
+If this right side is nonpositive then $n\le9$. At equality in that bound the law is supported on unions of nine compatible $B$-cosets.
+\item For formal data, if $W\ge-1/14$ almost everywhere for $\mu$ off $\TT_0$, then $n\le n_*$. At equality the moments factor through $G/B$. More generally there is a positive measure $\mu_\bpsi\ll\mu$ defined in Section~\ref{formal} for which
+\begin{equation}
+  \frac{145+9\sqrt{145}}{16} n(n-n_*)+
+     \tfrac15\mu(\TT\setminus\TT_0)
+       \le -\int_{\TT\setminus\TT_0}(W+1/14)\dd\mu_\bpsi .     \label{pen}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{big}
+On $G/2G$ with conflict differences represented by squared length two, the largest independent sets have $2304$ sites. They are exactly the lifts of compatible sets of nine labels in $G/B$. Under \eqref{tests} the maximum expected size is
+\[
+                              256\,n_* = 2437.32\ldots .
+\]
+All optimizers are lifts of optimal four-point data on the smaller graph, also without translation averaging.
+\end{theorem}
+
+\section{The cost outside the original characters}
+
+For each $v\in V$ let $Y_v$ be the mean occupation on the coset $v$. More precisely use averages over increasing lattice boxes in $B$ shifted by a representative. We take limits in the Hilbert space of polynomials of degree at most two with inner product from \eqref{tests}, completed after dividing by its null space. These averages converge to the projection of the site count onto the $B$-invariants. Indeed the averages kill each difference by a $B$-shift, and their closed span has orthogonal complement the invariant vectors. Products of two means also converge. For a linear expression $L$ one has
+\[
+    \|X_x L\|^2+\|(1-X_x)L\|^2=\|L\|^2,
+\]
+so multiplication by any mean approximant is contractive on linear expressions. Expand a product difference into two terms. Thus moments of the means and site counts up to order four have well-defined limits by taking inner products.
+
+
+Set
+\[
+ N=\sum_v Y_v,\quad U=\sum_{v,w}E(v+w)Y_v Y_w,\quad
+          C=N-U,\quad \Delta=N-\sum_vY_v^2 .
+\]
+Then $\EE N=n$. If $P$ is a nonnegative quadratic polynomial on $\R$, define
+\begin{equation}
+   256\EE P(N)X_0X_z=\int_{\TT}e^{2\pi i h\cdot z}\dd\mu_P(h).
+                                                                    \label{defmu}
+\end{equation}
+It exists by positivity, since $P$ is a sum of squares of affine functions and $N$ invariant. For instance the Fourier measures of squared finite sums with the associated positive definite coefficients, using boxes and dividing by their sizes, have bounded mass and converge weakly by convergence of each Fourier coefficient. More explicitly use $256\EE[P(N)|\sum_{x\in D} X_x e^{-2\pi i h\cdot x}|^2]/|D|$ times Haar measure on boxes $D$ increasing in $G$. Moreover $\mu_P\le C_P\mu$, by the same construction and $\|N L\|\le256\|L\|$.
+\begin{lemma}
+For such $P$,
+\begin{equation}
+   \EE P(N) C=\int_{\TT\setminus\TT_0} W\dd\mu_P,\qquad
+   \EE P(N)\Delta=\mu_P(\TT\setminus\TT_0).                     \label{diff}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The total mass equals $\EE P(N)N$, as does the integral of $W$, by the forbidden products. Replacing both sites in \eqref{defmu} by their $B$-averages restricts the integral to $\TT_0$, by bounded convergence on characters. Thus the mass on $\TT_0$ equals $\EE P(N)\sum_vY_v^2$ by stationarity. Integrating $W$ there gives $\EE P(N)U$ by its expression on the label group.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for actual data]
+The means are random numbers in $[0,1]$ almost surely by $L^2$ convergence. The clique number in the graph on labels with nonsingular difference is nine \cite{holes}. Therefore $U\ge N^2/9$ pointwise. For completeness, holding $N$ fixed, maximize the weighted sum $N^2-U$ on ordered edges among nonnegative weights. Two positive weights at nonadjacent vertices can be merged onto one of them without decreasing this sum, by linearity in the split. On a clique use the sum of squares bound. This proves the assertion. Now \eqref{diff} and $\EE N^2\ge n^2$ give \eqref{real}.
+
+At $n=9$ and nonpositive right side one has $N=9$ and $U=N^2/9$ almost surely. A maximizing support contains a nine-clique $K$, by the same merging argument. The weighted degree is eight at each supported vertex by variation of the weights at fixed total. No vertex outside $K$ has eight neighbors in $K$. To see this, any eight vertices in $K$ have a unique extension. Translate one to zero. The other seven vectors have pairwise polar products one and are independent: the only possible relation by the polar matrix would be their full sum, contradicted by pairing with the extension. The equations for an extension give two candidates differing by this sum. That sum has quadratic value zero and polar product one with either candidate, so only one has quadratic value one. Summing the weighted degrees of $K$ now gives $72$, possible only if all the weight lies on $K$. Hence it consists of nine unit weights. Since each $Y_v$ is the projection of an idempotent and takes values zero and one, its squared norm is the same as the original norm. All sites agree with their projections almost surely.
+\end{proof}
+
+\section{A correction for fractional weights}\label{formal}
+
+We use the two squares of \cite{even}, retaining the diagonal correction. We detail how they apply to the possibly non-idempotent means $Y_v$. Put
+\begin{gather*}
+ s=\sqrt{145},\quad \beta=1/(4n_*),\quad H=(145+9s)/16,\\
+ J=(23+31s)/2304,\quad K=(629+109s)/1152,\\
+ P_0(t)=\frac{923+67s}{1152}t^2-\frac{20+s}{12}t-2,\qquad
+ \bpsi(t)=P_0(t)+(t-n_*)^2/8 .
+\end{gather*}
+
+\begin{lemma}
+Under \eqref{tests},
+\begin{align}
+ 0\ \ge\ \EE\big[ & H N(N-n_*)+N(N-n_*)^2(JN+K)+P_0(N) C\notag\\
+                   &+\tfrac{20+s}{24}C^2+128\beta^2 N^2\Delta\big].
+                                                               \label{combined}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use the proof of \cite[Sections 2--3]{even} with $L=16$, normalizer one and $a=\beta N$ there. Products of means have nonnegative expectation, and the two marked inequalities hold with any two means as marks by averaging. Moreover for any two marks $Y_i,Y_j$ and any $v$,
+\[
+                     \EE Y_iY_j(Y_v-Y_v^2)\ge0 .
+\]
+In fact the bracket is a limit of half the mean of $(X_x-X_y)^2$ over two sites of label $v$, using idempotence. Thus in the deletion step one has
+\[
+         2\EE Y_iY_jY_vY_w\le \EE Y_iY_j(Y_v+Y_w)
+\]
+by the square of the difference at the two marks. This gives exactly the same bound on the two pair diagonals.
+
+The single linear square in the second test contributes, using $q(v)=1$ as summation condition,
+\[
+ \sum_{v:q(v)=1}\left(\sum_x(-1)^{b(v,x)}Y_x\right)^2
+            =8\left(16(N-\Delta)-2U+N^2\right).
+\]
+Its multiplier is $\beta^2 N^2$. This accounts for the last term of \eqref{combined} upon moving to the opposite side. These are the only idempotence steps in that proof. All other comparisons use nonnegative monomials, ordinary squares of quadratic counts and squares of linear counts at two marks. More explicitly, writing $B_1=N^2-U$, the resulting polynomial with nonpositive expectation is
+\[
+   \tfrac18 B_1^2+2\beta N^2B_1-2B_1-(1+8\beta)UB_1
+             -8\beta^2 N^2(16(N-\Delta)-2U+N^2).
+\]
+Substitute $U=N-C$ to obtain \eqref{combined}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{main} for formal data]
+Replace $P_0$ by $\bpsi$ at the expense of replacing $K$ by $K-1/8$ in \eqref{combined}. This decreases the expectation by $\EE U(N-n_*)^2/8\ge0$. For any globally nonnegative quadratic $P$,
+\[
+            \EE P(N)N\ge \EE P(N)\Delta\ge0
+\]
+by ordinary squares and \eqref{diff}. Both $\bpsi$ and
+\[
+            (K-\tfrac18)(t-n_*)^2+128\beta^2 t^2
+                         -\bpsi(t)/14-\tfrac15
+\]
+are strictly positive for all real $t$. They have positive leading coefficients and negative discriminants, directly on using $12.04159<s<12.04160$ and $s^2=145$. Apply these observations to \eqref{combined}, drop ordinary squares, and use $\EE N^2\ge n^2$. The remaining inequality is
+\[
+  0\ge Hn(n-n_*)+\EE\big[\bpsi(N)(C+\Delta/14)+\Delta/5\big].
+\]
+This gives \eqref{pen} by \eqref{diff}. Under the stated support condition its right side in \eqref{pen} is nonpositive. At $n=n_*$ the spectral mass off $\TT_0$ must vanish. Then $X_x-X_y$ has zero squared norm on every two sites of the same label. By contraction, so does its product with any one site. Cauchy--Schwarz through degree two gives equality of all moments under replacing any such site by the other. The converse lifting of a label table is valid since the conflicts have singular differences.
+\end{proof}
+
+\section{The larger period cell}\label{finite}
+
+Consider $G/2G$. Characters have representatives $h=z/2$, $z\in B/2B$. The following spectrum is the reason these extra characters do not help. It can be derived by moment identities instead of a matrix search.
+
+\begin{lemma}
+Let $A=16(W-1)$, the unnormalized eigenvalue of the conflict adjacency. Its spectrum on this quotient is
+\[
+\begin{array}{c|rrr|rrr}
+     &\multicolumn{3}{c|}{\TT_0}&\multicolumn{3}{c}{\text{outside }\TT_0}\\
+ \text{eigenvalue}&2160&112&-144&240&0&-16\\
+ \text{multiplicity}&1&135&120&2160&30720&32400 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+We record the geometric inputs. In coordinates indexed by $\F_2^4$ let $H_1$ be the affine binary functions and $C_1=H_1^\perp$. Then
+\[
+  B=\{x\in\Z^{16}:x\bmod 2\in C_1\}+\tfrac12\Z\ones,
+       \qquad G=D_{16}+\tfrac12 H_1 ,
+\]
+where $D_{16}$ denotes the even-sum integer lattice and the binary functions are lifted by zeroes and ones. The lattice $G$ is similar to $B$ with squared lengths multiplied by two on going from $G$ to $B$. Indeed on the pairs of indices along the last axis use $(s,t)\mapsto(s+t,s-t)$. The image of $D_{16}$ has even parity and zero binary index sum. On a half affine word constant across the pairs the image is an affine word in three bits in one half, zero in the other. If it changes across pairs, subtract $\ones/2$ to get the same description up to sign and half choice. In both cases the integer part has even parity and zero index sum, which characterize $C_1$. The inclusion is equality by covolumes.
+
+The numbers of vectors of squared lengths two and three in $G$ are $4320$ and $61440$. For length squared two use the $480$ signed pairs and $30$ affine hyperplanes with $128$ allowed half-signs each. For length squared three use the $30$ hyperplanes with $128$ choices and $16$ signed unit positions outside. The constant all-one half word cannot contribute. The first shell is a spherical six-design by similarity and \cite[Lemma 4]{shear}. For $G/2G$ its vectors represent distinct classes up to sign since $2G$ has minimum squared length eight and the parallelogram law excludes identifications except opposites. Thus the adjacency has degree $2160$ and eigenvalue $A$ as claimed.
+
+The columns on $\TT_0$ were computed above. For $z\in B$ of squared length $u=4,6$, all scalar products $x\cdot z$ on the first shell of $G$ are integers of absolute value at most three. On these integers,
+\[
+    (-1)^t=1-\tfrac{136}{45}t^2+\tfrac{10}{9}t^4-\tfrac4{45}t^6 .
+\]
+Use the shell moments $u/8,u^2/24,u^3/48$. This gives
+\[
+            A(z/2)=-4(u-10)(u-9)(u-6).
+\]
+All such $z$ represent distinct classes modulo $2B$ up to sign, again by the parallelogram law since $2B$ has minimum squared length sixteen. None is in $2G$. Thus the columns for 240 and zero account for at least the indicated numbers of characters. On the remaining $32400$ characters the sum of $(A+16)^2$ is zero, by subtracting the first five columns from the traces
+\[
+             \sum A=0,\qquad \sum A^2=65536\cdot2160 .
+\]
+This proves the table.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{big}]
+The spectrum gives $W\ge0$ on all the additional characters. On this graph $n$ counts expected sites divided by 256. Apply Theorem~\ref{main}. Equality for actual packings is attained by every compatible nine-set of labels, and for formal data by the optimal table of \cite{holes}. Each translates to a stationary law or table by averaging. If the original formal table is optimal, for each pair of sites with the same label its squared difference has zero expectation after averaging, hence before averaging by nonnegativity. The same contraction proof as above shows the original table descends. For an actual independent set apply the classification after averaging over its finite translation orbit.
+\end{proof}
+
+This graph permits squared frequencies in half-integers in the current units. The earlier theorem \cite{wave} applies in the whole Euclidean space but requires integral squared frequencies as well as integral squared distances. Here the spectral restriction is instead a sign condition on the translated first shell polynomial, on the given grid. For other periods the sign can fail. For example take $x,y$ of squared lengths two and three in $G$ with $x\cdot y=0$, and $h=y+x/2$, a character for periods $2B$. In the frame of a nonzero singular class $v$ the mean of the exponential from $x/2$ is zero when $b(v,x)=1$ by antipodality. It is one when $v=x\bmod B$. For the other classes with $b(v,x)=0$ it is $1/2$, since the orthogonal frame gives four products of absolute value one among the sixteen lines, the rest zero. Consequently
+\[
+ W(h)=\tfrac14(W(y)+W(y+x))+\tfrac12(1+(-1)^{b(x,y)})=-3.
+\]
+One may take $x$ a signed pair disjoint from the support of $y$ in the above coordinates. The result does not imply a bound for unrestricted supports in the four-point problem.
+
+\small\raggedright
+\begin{thebibliography}{W}
+\bibitem{holes} Project paper on marked tests through six points and the stronger test with pair squares, \path{uniqueness/torus/holes.pdf}.
+\bibitem{even} A four-point inequality for even distances in binary quadratic spaces, \path{uniqueness/torus/product/even.pdf}.
+\bibitem{wave} Project paper on integral physical and frequency shells, \path{uniqueness/torus/product/wave/wave.pdf}.
+\bibitem{shear} A universal triangle law for the periodic even optima, \path{uniqueness/lines/shear/shear.pdf}.
+\end{thebibliography}
+\end{document}

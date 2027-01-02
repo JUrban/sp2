@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Quantitative opposition at four-point level},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}OPPOSITE NEIGHBORS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Quantitative opposition at four-point level}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+For a packing in dimension sixteen, how much does a typical center
+fail to be a center of reflection? We estimate missing opposites
+and mean square deviations from exact opposition, integrated over
+all radii with a polynomial weight. The cost is the sum of a
+physical and a Fourier error, each quadratic at the reference
+shells. The argument works with stationary moments of order at
+most four. It uses two phase multipliers to move a Gaussian test
+by large distances without increasing its frequency, and a
+positive majorant to compare estimates at one and two marks.
+\end{abstract}
+
+\section{Statement}
+
+The minimum distance is two. Use a stationary packing of number
+density $\rho>0$ in $\R^{16}$, or the moment data below.
+Expectations $\EE_0$ are per site with the distinguished site
+at zero. Write $\eta=\delta_0+\nu$ for the mean site count from
+this root, and $\TT$ for the corresponding triangle measure,
+including all repetitions. Thus
+\[
+  \EE_0\sum_x g(x)=\int g\dd\eta,\qquad
+  \EE_0\sum_{x,y}k(x,y)=\int k\dd\TT .
+\]
+We use the Fourier transform with phase $-2\pi i x\cdot\xi$,
+and the band kernel $f$ of \cite{band,reverse}, normalized by
+$f(0)=1$. Set
+\begin{gather}
+ d(x)=|x|^2-2\lfloor (|x|^2+1)/2\rfloor,\qquad
+ \wt{k}(x)=(1+|x|)^{-k},\notag\\
+ S=\mh\eta-\rho\delta_0,\qquad
+ \Sq=\int\mh f\dd S,\qquad
+ Q=\int \wt{k}(x)d(x)^2\dd\eta(x),\qquad H=Q+\Sq .\label{error}
+\end{gather}
+Fix any $k>16$. The two terms of $H$ are nonnegative.
+They vanish together at the Barnes--Wall lattice $B$, of covolume
+sixteen, and at its even periodic companions of the same density.
+
+Let $J$ be the restriction of $\TT$ to $|x+y|<1/4$, and $J_1$
+its first marginal. We have $J_1\le\eta$, since at most one
+site fits in the indicated ball given $x$. Define
+\begin{equation}\label{op}
+ \Obs_m=\int\wt{m}\dd(\eta-J_1)+
+                 \int\wt{m}(x)|x+y|^2\dd J(x,y).
+\end{equation}
+For an ordinary packing the first term counts the neighbors
+whose reflections are missed by at least $1/4$, and the second
+charges the squared displacement for the rest. The two terms
+together are comparable to the weighted sum of squared distances
+from the reflected points to the packing, truncated at one.
+
+\begin{theorem}\label{main}
+There are finite $m>16$ and $C$ depending only on $k$ such that
+\[
+                              \Obs_m\le C H .
+\]
+In particular, if $Q+\Sq=0$ then every neighbor has an exact
+opposite, at every range, almost surely at the root.
+\end{theorem}
+
+We also obtain estimates of the following type. Write $\EE_x$
+for expectation given the two sites $0,x$, interpreted at zero
+as $\EE_0$. For Schwartz $g$ put
+\[
+     \|g\|_l=\sup_w(1+|w|)^l\big(|g(w)|+|\nabla g(w)|\big).
+\]
+
+\begin{cor}\label{odd}
+For odd $g$ and all $R\ge1$,
+\[
+ \int_{|x|\le R}\EE_x\left|\sum_w g(w)\right|^2\dd\eta(x)
+                        \le C (1+R)^{16}\|g\|_l^2 H
+\]
+for fixed $C,l$ depending only on $k$. The same bound with a
+constant depending on finitely many additional derivatives holds
+for smooth families evaluated at a bounded mark, as specified
+in Section~\ref{last}.
+\end{cor}
+
+There is no smallness assumption and no a priori assignment of
+sites to a lattice. The theorem does not show that a high density
+makes $H$ small. The signed band integral may have either sign
+on general input.
+
+\section{Moment and sampling estimates}
+
+\subsection{Data and growth}
+We spell out the assumptions for formal data. Use the stationary,
+symmetric, nonnegative factorial moment measures through order
+four of polynomial growth, supported on separation two,
+with intensity $\rho$ and $\EE 1=1$. Products are evaluated
+by identifying equal sites and then using the measures on
+distinct sites. At one and at almost every two marks require
+positivity on absolute squares of affine linear counts in the
+remaining sites. Without marks require positivity on absolute
+squares of expressions of degree at most two, allowing arbitrary
+pair weights. Bounded Borel tests on bounded sets suffice, with
+decaying tests used by limits. All requirements hold on genuine
+stationary packings. We use stationarity to pass between
+unmarked and rooted notation, e.g.
+\[
+ \EE\sum_{p,q,r}h(p,q-p,r-p)=
+        \rho\int_{\R^{16}}\int h(t,x,y)\dd\TT(x,y)\dd t .
+\]
+One can interchange and reanchor indices. In particular for
+any rooted linear counts $F_1,F_2$,
+\begin{equation}\label{dis}
+ \EE_0\Big(\sum_x h(x)\Big)F_1\overline{F_2}
+      =\int h(x)\EE_x F_1\overline{F_2}\dd\eta(x).
+\end{equation}
+The linear counts include the marks themselves.
+
+A count $U$ on a set of diameter less than two satisfies $U^2=U$
+by separation, also when multiplied by up to two further counts.
+Hence its expectation, even given two marks, belongs to $[0,1]$.
+This proves $J_1\le\eta$. The unmarked estimate bounds $\rho$
+by an absolute constant. Partition into such cells and use
+Cauchy in the marked test. On a ball of radius $R$ this gives
+\begin{equation}\label{cell}
+ \EE'\left|\sum_w g(w)\right|^2\ll
+     (1+R)^{16}\EE'\sum_w|g(w)|^2
+\end{equation}
+for weights supported there and either marked expectation.
+Counts in a ball therefore have first and second moments
+$O((1+R)^{16})$ and $O((1+R)^{32})$. For an error on one edge
+in a tuple of at most four sites of diameter at most $R$,
+reanchoring at that edge bounds its total absolute contribution
+per site by $O((1+R)^{32})$ times the pair integral of the absolute
+error. We include repetitions by using the one-mark estimates
+if the edge collapses.
+
+\subsection{The spectral error}
+Use the following facts from \cite{band,reverse,arc}. The function
+$f$ is radial Schwartz, vanishing on squared lengths $4,6,8,\ldots$.
+Its Fourier transform is nonnegative, with $\mh f(0)=16$ and
+zeros precisely on $\Sigma=\{\xi:|\xi|^2=2,3,\ldots\}$, of order
+two there. For each $\delta>0$,
+\begin{equation}\label{lower}
+         \mh f(\xi)\gg_\delta
+            \sin^2(\pi|\xi|^2)e^{-\delta|\xi|^2}.
+\end{equation}
+This follows by restricting the positive Laplace integral for
+the quotient by the sine square at large radii to a small fixed
+interval, as in \cite[Section 2]{arc}. With
+$N_g(t)=\sum_p g(p-t)$, $N_g=N_g(0)$,
+\begin{equation}\label{var}
+    \EE |N_g(t)-\rho\int g|^2=\rho\int |\mh g|^2\dd S .
+\end{equation}
+Thus $S\ge0$. Fourier pairing gives
+\begin{equation}\label{identity}
+       16\rho-1+\Sq=\int f\dd\nu=O_k(\sqrt Q).
+\end{equation}
+Indeed on the allowed set off zero $|f(x)|$ is bounded by
+$|d(x)|$ times every inverse power, with a corresponding
+constant. Use Cauchy and the growth of $\eta$. In particular
+$Q,\Sq$ are bounded, and $|\rho-1/16|^2\ll H$.
+
+For a rooted field $F$, write
+\[
+          V_r(F)=\int_{|x|\le r}\EE_x |F|^2\dd\eta(x).
+\]
+We allow $F$ to depend on $x$ in this notation. In a bound on
+$V_r(F)$ with $F$ independent of $x$ the term at zero always
+gives the one-mark bound.
+
+\begin{lemma}[Sampling]\label{sampling}
+For a Schwartz function $g$ put
+\[
+  \Lambda(g)=\sup_{\xi\notin\Sigma}
+     \frac{(1+|\xi|)^{18}|\mh g(\xi)|^2}{\mh f(\xi)} .
+\]
+Then
+\[
+ V_r(N_g-\rho\int g)\ll(1+r)^{16}\Lambda(g)\Sq.
+\]
+If $g=g_u$ varies smoothly with a bounded parameter $u$ in a
+fixed ball of $\R^{16}$, we may evaluate $u$ at any measurable
+choice depending on the mark $x$, replacing $\Lambda$ by the
+sum of the suprema of $\Lambda(\partial_u^\alpha g_u)$ for
+$|\alpha|\le9$ on a slightly larger ball. The implicit constant
+can depend on the ball.
+\end{lemma}
+
+\begin{proof}
+We include the growth in $r$ in the sampling argument of
+\cite[Lemma 3]{arc}. Fix $t$, and let $J'$ be any $t$ derivative
+through order nine, including order zero, of $N_g(t)-\rho\int g$.
+For site counts $U,V$ on two cells of diameter less than two,
+positivity without marks on squares of degree-two fields gives
+\[
+ \EE UV|J'|^2\le
+    (\EE U |J'|^2\,\EE V |J'|^2)^{1/2}\le\EE|J'|^2
+                         \ll\rho\Lambda(g)\Sq.
+\]
+We used idempotence of the counts and their complements, then
+\eqref{var}. The left side is a sum of nonnegative contributions
+by positivity at the marks, also for repeated marks. Take cells
+covering the unit ball for the first mark and $B_{1+r}$ for
+the second. This costs $O((1+r)^{16})$ pairs of cells.
+Integrate in $|t|\le2$ and apply the Sobolev evaluation bound
+in dimension sixteen at the first mark $p$ with $|p|\le1$,
+in the Hilbert space of affine linear counts at the marks
+modulo null vectors. The counts are smooth there by
+\eqref{cell}. Retain pairs with second mark at distance at most
+$r$ from $p$, and divide by $\rho\vol B_1$ using stationarity.
+The parameter assertion follows by a second Sobolev evaluation,
+or by first integrating also in $u$ and using mixed derivatives
+through order nine in each variable.
+\end{proof}
+
+By \eqref{lower}, $\Lambda$ is finite when the transform
+vanishes on $\Sigma$ and it and its first derivatives decay
+like a Gaussian. To see the uniform bound near the zeros use
+the mean value theorem radially on the intervals of squared
+radius within $1/2$ of the corresponding integer.
+
+\subsection{Physical errors}
+For $L>16+k$ and an envelope
+$|g_x(w)|\le A\wt L(w-z_x)$ one has
+\begin{equation}\label{env}
+  \EE_x\left|\sum_w g_x(w)b_x(w)\right|^2
+      \ll_L A^2\EE_x\sum_w\wt L(w-z_x)|b_x(w)|^2 .
+\end{equation}
+Indeed partition space into unit-diameter cells centered relative
+to $z_x$, with summable suprema of the weights. Use weighted
+Cauchy in the marked test and separation in each cell.
+For $z_x=0$ and $|b_x(w)|\le |d(w)|$ this gives
+\begin{equation}\label{phys}
+             V_r(N_{g_x b_x})\ll_L A^2 (1+r)^{16} Q
+\end{equation}
+by disintegrating first at $w$ to count the possible $x$.
+If $|x|\le 3$, $|z_x|\le T$, and
+$|b_x(w)|\le |d(w)|+|d(w-x)|+|d(x)|$, it gives
+\begin{equation}\label{markphys}
+             V_3(N_{g_x b_x})\ll_L A^2(1+T)^k Q .
+\end{equation}
+For $d(w)$ replace the weight by $(1+T)^k\wt k(w)$.
+For $d(w-x)$ reanchor at $x$ and do the same, using $T+3$
+in place of $T$. For $d(x)$ sum the envelope at the two marks,
+with uniformly bounded mean.
+
+\begin{lemma}[Short counts]\label{short}
+Write $I=\{v:4\le|v|^2\le4.01\}$. For a polynomial $P$ of
+degree at most six set
+\[
+  W_P=\sum_{v\in I}P(2v/|v|),\qquad
+  c_P=4320\int_{S^{15}}P(2e)\dd\sigma(e),
+\]
+where $\sigma$ is uniform probability. Then
+\[
+                  V_r(W_P-c_P)\ll_P (1+r)^{16} H
+\]
+uniformly on bounded sets of coefficients.
+\end{lemma}
+\begin{proof}
+By harmonic decomposition take $P$ homogeneous harmonic of
+degree at most six. Use the first-shell function from
+\cite[Lemma 4]{arc}. It is $P$ times a radial function,
+agrees with $P$ at squared norm four, vanishes on all larger
+even shells, and has Fourier transform zero on $\Sigma$.
+Both it and its transform decay with derivatives like Gaussians.
+By Poisson summation on $B$ its integral divided by sixteen
+equals its value at zero plus $c_P$, using the seven-design
+property of the $4320$ contacts and the shells of $B^*$.
+On $|w|\ge2$ its difference from $\ones_I(w)P(2w/|w|)$ is
+bounded by $C_L\wt L(w)|d(w)|$ for every $L$.
+Apply Lemma~\ref{sampling}, \eqref{phys} and
+$|\rho-1/16|^2\ll H$.
+\end{proof}
+

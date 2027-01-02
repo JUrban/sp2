@@ -2,6 +2,8 @@
 
 [Plan and first inequality](plan.md) · [Densities](joint.log) · [Center-only reference](center.log) · [Directional counts](directions.log) · [Spatial projections](spatial.log)
 
+**[The all-range midpoint obstruction](halfway/README.md).** The spatial and joint experiments below, even with arbitrary dependence on the midpoint and radial length, use the angular degrees covered by this proof. A fixed orientation can fail while a uniform mixture of orientations passes every one of these tests and the six-point marked conditions.
+
 **[A rigorous outcome](tenth/README.md).** Testing these ideas on the six-point example led to an obstruction for all endpoint degrees below ten, with unrestricted radial dependence and all the marked tests. On the example, two displacement shells at degree ten suffice. The angular truncation at a midpoint in this numerical probe differs from truncation at an endpoint.
 
 **Numerical diagnostics only.** How much do squares of pair counts improve on squares of single-site counts at low degree? We use the center field and a second field of **oriented contacts**, assigning each unoriented contact to its midpoint and retaining its axis. Interactions between disjoint contacts enter explicitly. There is no assumed period, orientation or restriction on the other distances. We specify the mean number of exact contacts $m$ as a parameter. This probes only part of the Euclidean fourth-order hierarchy. A packing without exact contacts gets just the two-point test.

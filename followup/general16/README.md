@@ -2,6 +2,8 @@
 
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
+**[A rotation average can hide a negative square](uniqueness/torus/axes/halfway/README.md)** · [Seven-page proof](uniqueness/torus/axes/halfway/halfway.pdf). Pair squares quadratic in direction at the midpoint, at arbitrary ranges and even in conjunction with the full marked test through six, still admit a formal density over 1.001129 times Barnes–Wall. The obstruction requires mixing orientations for this particular example.
+
 **[The angular threshold at ten](uniqueness/torus/axes/tenth/README.md)** · [Nine-page proof](uniqueness/torus/axes/tenth/tenth.pdf) · [Numerical probes](uniqueness/torus/axes/README.md) · [Finite witnesses for any strict excess](uniqueness/torus/mesh/README.md). Even the six-point marked tests together with arbitrary unmarked squares of pair counts through angular degree nine at an endpoint still admit over 1.001129 times Barnes–Wall. A degree-ten test on two shells recovers the exact stronger value on the example. Unrestricted degree remains open.
 
 **Arbitrary packings in dimension sixteen.** The [seven-page proof](tapered/tapered.pdf) and [exact checks](tapered/README.md) give **0.022327639050894**, about **1.518044 times Barnes–Wall**. This is the strongest unrestricted upper bound located in the [January 2 comparison](READER10.md). It awaits independent review. The conjectured value $\pi^8/(16\cdot8!)$ remains open.

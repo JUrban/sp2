@@ -1,5 +1,7 @@
 # Repeating an interface with no periods
 
+**[The new flux argument](flux/README.md)** removes the logarithmic condition in the interface result below. It proves a linear estimate for convergence to a single placement at each end and gives a minimum mismatch cost for changing the orientation. The deterministic estimate in the earlier paper still uses a logarithm.
+
 [Twelve-page paper](wall.pdf) · [TeX](wall.tex) · [Plans](plan.md) · [Small arithmetic checks](check.py) · [The sign question](../README.md)
 
 Consider unit balls in dimension sixteen, with covering radius at most six. A law on the center sets is translation invariant in fifteen directions. There are no assumptions on the orientation of a reference lattice, periodicity or which packing occurs at the two ends of the remaining direction. Let $D$ be disagreement with the periodic even optima in a large fixed window. Assume a finite expected sum of $D$ per unit horizontal area through all heights, with a logarithmic decay condition at the two ends. For instance, any positive moment in height suffices.

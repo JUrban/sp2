@@ -1,5 +1,9 @@
 # Congruent ball packings
 
+For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/tapered/README.md) is **0.022327639050894**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/tapered/README.md#reproduction) and [seven-page proof](followup/general16/tapered/tapered.pdf). It is the strongest unrestricted bound located in a [January 2 comparison](followup/general16/READER10.md), pending independent review.
+
+For packings on or [close to the reciprocal Barnes–Wall grid](followup/general16/sparsegrid/marked/README.md), the bound is **1.029653 times Barnes–Wall** with arbitrary occupancy. The [obstruction through six points](followup/general16/uniqueness/torus/README.md) and [stronger four-point tests](followup/general16/uniqueness/torus/mixture/swap/README.md) concern proof methods for the general problem.
+
 **[A sharp bound allowing thirds](followup/general16/repeated/three/ternary.pdf)** · [Companion proof](followup/general16/repeated/three/thirds.pdf) · [Guide and checks](followup/general16/repeated/three/README.md). In dimension sixteen take squared distances $s$ with $3s/2$ integral and always in $0,3,4,5$ modulo six, or always in $0,3,1,2$. A single fractional squared distance forces a density gap of at least $1/4096$ relative to Barnes–Wall.
 
 **[The sharp bound with integral squared distances and a single odd residue](followup/general16/repeated/odd/integer/integer.pdf)** · [Proof guide and checks](followup/general16/repeated/odd/integer/README.md). In dimension sixteen, allow all integer squared distances provided the odd ones are congruent to each other modulo four. No assumption on binary rank, determinant or periodicity. The bound includes a quantitative cost for each site involved in an odd pair.
@@ -9,8 +13,6 @@
 **[One-page map of the 16D packing problem](followup/general16/map.pdf)** · **[Earlier guide to the 16-dimensional results](followup/solo16/highlights.pdf)** · [Lattice results and earlier work](followup/solo16/README.md) · [General packings](followup/general16/README.md) · [Notebook](followup/general16/NOTEBOOK.md) · [Open questions](followup/general16/QUESTIONS.md)
 
 **[Lattice packing in dimension sixteen](followup/solo16/single/single.pdf)** · [Standard Python checker and instructions](followup/solo16/single/README.md) · [Earlier 19-page version](followup/solo16/lattice/lattice.pdf). The 14-page research draft gives a computer-assisted argument that the Barnes–Wall lattice is the unique optimal packing lattice in dimension 16 up to similarity. The mathematics and software await independent review.
-
-For **arbitrary packings** in dimension 16, the [verified upper bound](followup/general16/tapered/README.md) is **0.022327639050894**. The target is $\pi^8/(16\cdot8!)=0.01470816439743\ldots$. The general problem remains open. See the [replay instructions](followup/general16/tapered/README.md#reproduction) and [seven-page proof](followup/general16/tapered/tapered.pdf).
 
 **[Packing rounded copies of the Barnes–Wall Voronoi cell](followup/general16/replace/tiles/tiles.pdf)** · [Conditions and review notes](followup/general16/replace/tiles/README.md). The sharp density holds for all congruent copies, with a fixed positive amount of rounding. This leaves the sphere case open.
 

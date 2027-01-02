@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 08:54 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 09:03 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** Test the [endpoint soft interaction](defect/cardinal/inverse/elastic/README.md) globally. After the [inverse](defect/cardinal/inverse/README.md) and [nonlattice stability theorem](defect/cardinal/inverse/elastic/full/README.md), it makes sense to ask if we can dispense altogether with the separation constraint in favor of a smooth energy. The first test is to try to break the sign. What would a competing soft minimum have to satisfy at every site and at every unoccupied point? Can stationarity price sign failures without assuming any discrete support? Avoid a sequence of extensions to individual classes unless it unlocks the bulk problem.
+**Current decision.** Following [the tenth reader note](READER10.md), prioritize a numerical four-site test coupling neighborhoods. First pin down the relationship between Euclidean moment laws and finite graphs at exactly the same order. Distinguish genuine upper bounds using finitely many tests, lower bounds from feasible data and mixed truncations useful for diagnosis only. Keep the energy route as a second line.
+
+**Previous decision.** Test the [endpoint soft interaction](defect/cardinal/inverse/elastic/README.md) globally. After the [inverse](defect/cardinal/inverse/README.md) and [nonlattice stability theorem](defect/cardinal/inverse/elastic/full/README.md), it makes sense to ask if we can dispense altogether with the separation constraint in favor of a smooth energy. The first test is to try to break the sign. What would a competing soft minimum have to satisfy at every site and at every unoccupied point? Can stationarity price sign failures without assuming any discrete support? Avoid a sequence of extensions to individual classes unless it unlocks the bulk problem.
 
 **Previous decision.** [The repetition proof](localize/signed/relative/wall/flux/entropy/README.md) handles any positive transverse moment. Return to the primary obstruction to an unconditional bound. Is there a four-point example like the [one for marked constraints](uniqueness/torus/README.md) but surviving unmarked quadratic squares? The proof of sharpness on two simultaneous supports suggests allowing more frequencies first. Look for an algebraic construction or a uniform obstruction before investing in numerical matrices.
 

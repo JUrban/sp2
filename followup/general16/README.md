@@ -2,6 +2,10 @@
 
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
+**Arbitrary packings in dimension sixteen.** The [seven-page proof](tapered/tapered.pdf) and [exact checks](tapered/README.md) give **0.022327639050894**, about **1.518044 times Barnes–Wall**. This is the strongest unrestricted upper bound located in the [January 2 comparison](READER10.md). It awaits independent review. The conjectured value $\pi^8/(16\cdot8!)$ remains open.
+
+**Anywhere on the reciprocal Barnes–Wall grid.** The [factor 1.029653](sparsegrid/marked/README.md) allows arbitrary occupancy and even centers at distance $W<(2-\sqrt3)/2$ from the grid. There is no known reduction from general packings to this hypothesis.
+
 **[An inverse on every packing](defect/cardinal/inverse/README.md)** · [Stochastic comparison](defect/cardinal/inverse/law/README.md) · [A four-page identity on contact triangles](defect/cardinal/inverse/elastic/star/star.pdf) · [Energy stability around all periodic even optima](defect/cardinal/inverse/elastic/full/README.md). The sharp energy is stable under small changes of all contact vectors, even without requiring separation. Its sign far from the known optima is open.
 
 **[From a stationary defect to an ordinary periodic test](localize/signed/relative/wall/flux/entropy/README.md)** · [Small powers of displacements](localize/signed/relative/wall/flux/entropy/entropy.pdf) · [Repeating the defect](localize/signed/relative/wall/flux/entropy/section/section.pdf). In every codimension a finite positive moment of the local mismatch suffices. A negative relative volume would imply a periodic improvement. The sign is open.

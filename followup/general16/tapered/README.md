@@ -21,7 +21,9 @@ The target is $\pi^8/(16\,8!)$, the density of Barnes–Wall. Our bound
 is about 1.51804 times the target, an improvement of about 0.428%
 over the previous general bound of this project. The general
 optimality problem remains open. This is a computer-assisted proof
-draft, pending outside review.
+draft, pending outside review. The [January 2 comparison](../READER10.md)
+locates a closer external benchmark of 0.0224267588047227. Our bound
+is about 0.442% lower.
 
 ## Which inequalities are new?
 

@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Testing pairs along an arithmetic progression in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}UNIFORM DISTANT TESTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\RP}{\mathcal R}
+
+\newcommand{\D}{\mathfrak d}
+\newcommand{\trn}{T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cl}{\mathcal X}
+\newcommand{\sq}{Q}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cost}{\mathsf P}
+\newcommand{\occ}{\operatorname{occ}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\sk}{\mathsf s}
+\newcommand{\tone}{\mathbb T}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Testing pairs along an arithmetic progression\\[2pt]in dimension sixteen\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}BOUNDED WINDOWS AT UNBOUNDED DISTANCE \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Use unit balls in sixteen dimensions. We give a sufficient condition for Barnes--Wall optimality testing only pairs whose displacement lies in finitely many balls about
+\[
+                    u,\ 2u,\ \ldots,\ Nu .
+\]
+The number of balls, their radius and the tolerance in squared distance are absolute. The step $u$ can be any vector, arbitrarily long. We also obtain a bound with an error proportional to the frequency of violations, uniformly in the step.
+
+The condition asks that the tested squared distances be close to even integers. There is no restriction on any other pairs except separation. The condition is essential to the proof. We do not obtain an unrestricted density bound from these tests alone.
+
+\section{Statement}
+
+Let $P$ denote a center set with minimum separation two. Put $B_t(y)=\{z:|z-y|<t\}$, $B_t=B_t(0)$ and $T_zP=P-z$. The references $\RP$ are all periodic packings of number density $1/16$ with even squared distances, in arbitrary positions and orientations. They include Barnes--Wall and nonlattice examples. Write $d_P(z)=\min(1,\dist(z,P))$ with $d_\varnothing=1$, and measure disagreement on a fixed ball by
+\[
+            b(P)=\min_{X\in\RP}\sup_{z\in B_{20}}
+                                |d_P(z)-d_X(z)|.
+\]
+For a step $u\in\R^{16}$ and constants $N,W,\eps$, count a directed pair $(p,q)$ of centers as a violation if
+\begin{equation}\label{viol}
+       q-p\in\bigcup_{j=1}^{N}B_W(ju),\qquad
+                  \dist(|q-p|^2,2\Z)>\eps .
+\end{equation}
+Use $\cost_u(P;B)$ for the number of such pairs with both endpoints in $B$. For periodic $P$, use $\cost_u(P)$ for the count with first endpoint in a period cell and second endpoint anywhere. All cell counts use a half-open cell.
+
+\newpage
+\begin{theorem}\label{main}
+There are a positive integer $N$, $W<\infty$ and $\eps,c,C>0$ such that the following hold for every $u\in\R^{16}$.
+\begin{enumerate}
+\item On a period cell of volume $V$ of any periodic packing $P$,
+\begin{equation}\label{cell}
+   16\# P_{\rm cell} +c\int_{\rm cell} b(T_zP)\dd z
+                  \ \le\ V+C\cost_u(P).
+\end{equation}
+\item For every packing $P$ and ball $B=B_t(y)$ of radius $t>0$,
+\begin{align}
+ 16\#(P\cap B)+c\int_B b(T_zP)\dd z
+      \ \le\ \vol(B)+C\cost_u(P;B)+ C(1+|u|)(1+t)^{15}.
+                                                        \label{ball}
+\end{align}
+\end{enumerate}
+In particular the absence of violations for any one step gives upper ball density at most $\pi^8/(16\cdot8!)$. At periodic equality with no violations the packing is a reference.
+\end{theorem}
+
+A positive density excess would require a positive density of \emph{disjoint} violating pairs in every such test. Indeed the undirected degree in \eqref{viol} is bounded independently of $u$ by separation and the fixed number and radius of the windows. The step may even depend on the ball in \eqref{ball}, with $|u|=o(t)$ to make the relative boundary term vanish.
+
+The earlier theorem \cite{far} tests a larger allowed subset of squared distances in a bounded part of any prescribed open displacement region containing arbitrarily large balls. That part depends on the region. Here the tested volumes and the number of displacement windows remain bounded independently of where the progression is placed. The constants are existential.
+
+\subsection*{Proof idea}
+
+If a uniform test fails, take limits of the translated packings $P-iu$ simultaneously for $i\in\Z$. The rows in this limit can be different. The congruences inherited between distinct rows imply a strong finiteness statement. For each fixed length cutoff only boundedly many rows can have a non-even squared distance below the cutoff. The same exceptional vector at three indices would give incompatible congruences modulo one.
+
+One cannot assume that atypical rows then disappear. Our limiting invariant measure can have infinite total mass. Instead we show that a row with even one offending pair has remote rows approaching a reference. Two extra terms of the progression determine the parity of that entire row on a translate of the reciprocal grid. The last step uses the geometry of the two parity classes separately.
+
+\newpage
+\section{Congruences between different rows}
+
+Write $Q(v)=|v|^2/2$ and $\tone=\R/\Z$. A row is a packing in $\R^{16}$, possibly empty. Suppose the two-sided sequence $(X_i)_{i\in\Z}$ has the following property. For any $i$ and $x,x+v\in X_i$, there is an $a\in\tone$ such that
+\begin{equation}\label{cross}
+       Q(v)+(x-y)\cdot v\equiv (j-i)a \pmod1
+                 \qquad(j\ne i,\ y\in X_j).
+\end{equation}
+The value $a$ may depend on the indicated pair and row, but works for all $j,y$. In particular, subtracting two choices of $y$,
+\begin{equation}\label{pair}
+          (X_i-X_i)\cdot(X_j-X_j)\subset\Z\qquad(i\ne j).
+\end{equation}
+
+To see where \eqref{cross} comes from, take a pair in $P-iu$ and a point in $P-ju$. Subtract the two half squared distances in the original coordinates,
+\[
+ Q(x+iu+v-y-ju)-Q(x+iu-y-ju)
+      = Q(v)+(x-y)\cdot v+(i-j)u\cdot v .
+\]
+When both distances pass the test this is within $\eps$ of an integer. The phase $u\cdot v\bmod1$ has convergent subsequences even when the step goes to infinity. We will apply this computation to a sequence of tests with $\eps\to0$ and $N,W\to\infty$.
+
+\begin{lemma}\label{few}
+For each $B>0$, at most
+\[
+                        16+2(2\lfloor B^2\rfloor+1)^{16}
+\]
+rows contain a difference $v$ with $|v|\le B$ and $Q(v)\notin\Z$.
+\end{lemma}
+\begin{proof}
+Choose one such $v_i$ in each offending row and take a basis for their real span from this list. Outside the at most sixteen basis rows, every chosen vector has integral products with all basis vectors, each of absolute value at most $B^2$. The products determine the vector, giving the stated bound if each offending vector occurs at most twice.
+
+Suppose the same $v$ occurs at three distinct indices, with pairs $x_i,x_i+v$. By \eqref{pair} the square $|v|^2$ is integral, so $Q(v)\equiv1/2\bmod1$. Put $d_i=x_i\cdot v\bmod1$. For each of the three indices use its phase $a_i$ of \eqref{cross} and define the affine function
+\[
+               f_i(n)=d_i+1/2-(n-i)a_i\quad\text{in }\tone .
+\]
+It takes value $d_i+1/2$ at $i$, and $d_j$ at each other index $j$.
+
+\newpage
+Choose $i,j$ for which $i-j$ is divisible by the fewest factors of two, and write $k$ for the remaining index. The function $f_i-f_j$ takes value $1/2$ at $i,j$ and zero at $k$. Its slope $s$ thus satisfies $(i-j)s=0$ and $(i-k)s=1/2$ in $\tone$. But the order of $s$ divides $|i-j|$ and $i-k$ contains at least the same power of two as $i-j$. The element $(i-k)s$ has odd order, a contradiction.
+\end{proof}
+
+\subsection*{How a remote reference determines one parity}
+
+Use $L$ for a Barnes--Wall lattice of minimum length two, and $G=L^*$. Recall \cite{torus,even} that $L\subset G$, $2G\subset L$ and every point of $G$ has integral squared norm. There are $136$ classes modulo $L$ with even squared norms and $120$ with odd squared norms. The integer span of differences of every reference contains some isometric copy of $L$, by the span theorem \cite[Section 6]{even}.
+
+\begin{lemma}\label{coset}
+Suppose \eqref{cross} holds, $X_0$ is nonempty and a sequence of rows with indices tending to $+\infty$ converges locally to a reference $Y$. Assume also that $X_j$ and $X_{j+1}$ are nonempty for some $j\ge1$. There are a vector $z$ and a choice of $L$ such that $X_0-z\subset G$ and all its squared norms have the same parity.
+\end{lemma}
+\begin{proof}
+Take $p\in X_0$, $y\in X_j$, $y'\in X_{j+1}$ and put $z=(j+1)y-jy'$. For any $p+v\in X_0$, applying \eqref{cross} at the two other indices with multipliers $j+1,-j$ gives
+\[
+                   Q(v)+(p-z)\cdot v\equiv0\pmod1.
+\]
+Thus $Q(p+v-z)\equiv Q(p-z)$.
+
+It remains to put these vectors on the same grid. For any $i$ outside $\{0,j,j+1\}$, take a difference $w$ in $X_i$. Use \eqref{cross} on this pair with the three target points $p,y,y'$ and multipliers $1,-(j+1),j$. Both the sum of the multipliers and their first moment in the target indices are zero. Hence $w\cdot(p-z)\in\Z$. Also $w\cdot v\in\Z$ by \eqref{pair}. Pass to the limit along the rows converging to $Y$. Every difference of $Y$ pairs integrally with $p-z$ and every $v\in X_0-p$. Take $L$ in the span of differences of $Y$ to obtain the conclusion.
+\end{proof}
+
+The argument does not require the remote rows to have a common orientation before passing to the limit.
+
+\newpage
+\section{Receivers for either parity}
+
+Let $\mathcal C$ be the class of packings lying, after an isometry, in either the even part or the odd part of $G$. No restriction is imposed on the occupancy within that parity. In particular squared distances between occupied points can be odd.
+
+\begin{prop}\label{transport}
+For every such packing in grid coordinates there is a bounded-range assignment of one unit of mass from each site to $L$. The center of mass of each assignment is the sending site. No receiver gets more than one, and unused amounts are multiples of $1/512$. If every receiver is full, the packing is a reference with periods $2L$.
+\end{prop}
+\begin{proof}
+In the even part use the construction and full-receiver lemma of \cite[Section 5]{even}. A site on $L$ keeps one unit and any other site divides it equally among the 32 sites of $L$ at distance $\sqrt2$, forming an orthogonal frame with both signs.
+
+For the odd part let $s$ be any odd class modulo $L$ and
+\[
+                    Y_s=\{v\in s:|v|^2=3\}.
+\]
+Each $Y_s$ has 512 members. For example use the coordinate model
+\[
+    G=D_{16}+\tfrac12\mathrm{RM}(1,4)
+\]
+of \cite{torus}, the binary words being evaluations of affine functions on $\F_2^4$. A vector of squared norm three uses one of 30 weight-eight words for its half-integer coordinates, with arbitrary half signs of odd negative count, and a signed unit vector on the other coordinates. Thus the shell has $30\cdot128\cdot16=61440$ vectors. There are at most 512 per odd class by \cite{shell} since differences lie in $L$. All 120 classes must have size 512. Each shell $Y_s$ is antipodal since $2G\subset L$.
+
+Send $1/512$ from $x$ in class $s$ to each $x-v$ with $v\in Y_s$. At any receiver the senders give a separated selection in the norm-three shell about it. At most 512 are possible by the shell theorem \cite{shell}. At equality they are antipodal by \cite[Section 2]{maximum}.
+
+Now suppose every receiver is full. For any occupied $x$ in $s$, and any $v\in Y_s$, the receiver $x-v$ forces $x-2v$ occupied in the same class. The differences of $Y_s$ generate $L$. Indeed they generate a sublattice of $L$ with covolume at most sixteen by \cite[Section 7]{maximum}, applied to this 512-set, and $\cov L=16$. Thus every occupied class has periods $2L$. Counting the assignment on this torus gives density $1/16$, so the torus bound \cite[Theorem 1]{torus} forces even squared distances.
+\end{proof}
+
+\newpage
+\section{An estimate for invariant measures}
+
+Here we use the smoothing method of \cite[Sections 5--6]{far}. We give details of the extension to both parity classes, since the total measure may be infinite. Let $\K$ be the compact space of packings including the empty packing, with local uniform convergence of $d_P$. Write $\mu_P$ for the counting measure. Put
+\[
+ w_R(z)=c_*R^{-16}(1+|z|^2/R^2)^{-20},\qquad
+ \D(P)=\int w_1(z)b(T_zP)\dd z,\qquad
+ \ell(P)=1-16(\tau*\mu_P)(0),
+\]
+where $c_*$ normalizes the integral to one. Choose a radial nonnegative Schwartz probability density $\tau$ with Fourier support in a sufficiently small ball about zero, strictly positive on a sufficiently large fixed ball. Squaring a radial inverse transform of a smooth bump, scaling and normalizing permits both conditions.
+
+The functions are continuous. We use the estimates
+\begin{equation}\label{smoothed}
+ \D^{-1}(0)=\RP,\qquad |\ell|\le C\D,\qquad
+                  |\nabla_z\D(T_zP)|\le20\D(T_zP)
+\end{equation}
+from \cite[Section 5]{far}. They hold for arbitrarily small Fourier support. The middle estimate compares the packing to one fitted reference on successively larger balls, against the rapid decay of $\tau$ and its first derivatives. On each reference $\tau*\mu_P=1/16$ by its periods and the finite list up to isometry. The gradient estimate follows directly by differentiating $w_1$.
+
+\begin{lemma}\label{invariant}
+Let $\sigma$ be a nonzero translation invariant positive Radon measure on $\K\setminus\RP$ with $\int\D\,d\sigma<\infty$. Suppose almost every packing either has all squared distances even or belongs to $\mathcal C$. Then $\int\ell\,d\sigma>0$.
+\end{lemma}
+\begin{proof}
+Both conditions are Borel and translation invariant. For $\mathcal C$, reduce the grid translation modulo $L$ and take a converging subsequence of translations and orthogonal maps to see closedness. On the part with all squared distances even, apply the invariant measure lemma of \cite[Section 5]{far} with its open set equal to all of space. Indeed even squared distances pass its half-circle test. The integrals of $b$ and $\D$ agree by invariance. The smoothing requirements of that result may be enforced simultaneously with ours. Treat the remaining part, if nonzero, under the assumption $P\in\mathcal C$ throughout.
+
+Fix any grid presentation of such a $P$. Place the unused capacity measure $D$ on $L$, and for each assignment of size $a$ from $x$ to $y$ put
+\[
+                 a(x-y)\int_0^1\delta_{y+t(x-y)}\dd t
+\]
+into a vector measure $F$. Both have uniformly bounded variation on unit balls. In these coordinates
+\[
+       \mu_L-\mu_P=D+\divg F,\qquad
+       \ell(T_zP)=16(\tau*D)(z)+16\divg(\tau*F)(z).
+\]
+
+\newpage
+We claim the uniform bounds
+\begin{equation}\label{transport-est}
+       (\tau*D)(z)\ge c_0 b(T_zP),\qquad
+                   |(\tau*F)(z)|\le C\D(T_zP)
+\end{equation}
+for some $c_0>0$. First, if $b(T_zP)>0$ there is a receiver with a deficit within a fixed distance of $z$. Otherwise translate by $L$ to put $z$ in a bounded set and take a limit. On the fixed grid convergence gives eventual exact local agreement, and the limit fills every receiver. It is a reference by Proposition~\ref{transport}. Hence the original configurations agree with this reference throughout $B_{21}(z)$ eventually, impossible. Take $\tau$ strictly positive on a ball containing this fixed range and use the minimum positive deficit $1/512$.
+
+There are only finitely many references in either parity subset in fixed coordinates. Indeed the assignment has full receivers on each such reference. To see it, the period lattice of a reference in the grid consists of grid vectors and is commensurate with $L$. Count over common periods. The totals agree, so all capacities are filled. Proposition~\ref{transport} gives periods $2L$, and there are only finitely many choices on the torus. For each of these references $Z$, its vector flow $F_Z$ is periodic with zero mean by the center of mass identity. Shrink the Fourier support to obtain $\tau*F_Z=0$ for all of them.
+
+Take $H$ large enough that two distinct members of this finite list disagree in every radius-$(H-2)$ ball. There are fixed $A,\eta>0$ such that
+\[
+ b(T_vP)<\eta\text{ throughout }B_A(z)
+  \quad\Longrightarrow\quad
+ P\cap B_H(z)=Z\cap B_H(z)\text{ for one listed reference }Z.
+\]
+Otherwise take a limit with $A\to\infty$ and $\eta\to0$, reducing the centers modulo $L$. The limit has $b=0$ everywhere, hence is a reference by \eqref{smoothed}, contradicting exact local agreement on the discrete grid. Matches at qualifying positions less than a unit apart agree by the choice of $H$.
+
+Put $\delta=\D(T_zP)$. A point $v$ with $b(T_vP)\ge\eta$ gives $\delta\gg (1+|v-z|)^{-40}$ by the uniform Lipschitz bound on this translated mismatch. Thus for small positive $\delta$, chaining matches along segments gives agreement with a single listed reference in $B_{c'\delta^{-1/40}}(z)$. The flows agree on that ball shrunk by two. Rapid decay of $\tau$ and the uniform local variation bounds give $|(\tau*F)(z)|=O(\delta)$, proving \eqref{transport-est}. The bound at $\delta=0$ follows directly from the reference case.
+
+Average the divergence identity against $w_R$. Integration by parts with $|\nabla w_R|\le (20/R)w_R$ gives
+\[
+ \int w_R(z)\ell(T_zP)\dd z\ge
+   16c_0\int w_R(z)b(T_zP)\dd z
+       -\frac C R\int w_R(z)\D(T_zP)\dd z.
+\]
+No choice of grid occurs in this inequality. Integrate the invariant measure and let $R\to\infty$. The result is at least $16c_0\int\D\,d\sigma>0$ on this part.
+\end{proof}
+
+\newpage
+\section{Limits with a second shift}
+
+Use the compact product $\K^\Z$ with diagonal translations $T_z$ and shift $(S\mathbf X)_i=X_{i+1}$. On it put
+\[
+                     J(\mathbf X)=\sum_{i\in\Z}2^{-|i|}\D(X_i).
+\]
+Its zero set consists of sequences made entirely of references. Remove this set, writing $\mathcal U=\{J>0\}$.
+
+\begin{lemma}\label{rows-law}
+Suppose $\Pi$ is invariant under both actions on $\mathcal U$, with
+$\int\D(X_0)\,d\Pi<\infty$, and \eqref{cross} holds almost surely. Then almost surely $X_0$ has all squared distances even or belongs to $\mathcal C$.
+\end{lemma}
+\begin{proof}
+Fix $B$ and let $A_B$ be the event that the zeroth row contains some difference of length at most $B$ with non-even squared norm. This is Borel by exhausting the possible locations by compact balls and the positive distances from $2\Z$ by closed lower bounds. By Tonelli's theorem, shift invariance and Lemma~\ref{few},
+\begin{align*}
+ \int_{A_B}\sum_i\D(X_i)\,d\Pi
+    &=\int\D(X_0)\sum_i\ones_{A_B}(S^{-i}\mathbf X)\,d\Pi\\
+    &\le \left(16+2(2\lfloor B^2\rfloor+1)^{16}\right)
+                                       \int\D(X_0)\,d\Pi <\infty .
+\end{align*}
+Thus almost surely on $A_B$, $\D(X_i)\to0$ as $i\to+\infty$. All sufficiently remote rows are nonempty, and some subsequence converges to a reference by \eqref{smoothed} and compactness. Apply Lemma~\ref{coset}, then take the union over integral $B$.
+\end{proof}
+
+This proves a useful alternative for an infinite invariant measure. A row using a bounded non-even difference can occur only a bounded number of times in a sequence. Such rows can nevertheless support the whole measure when its mass is infinite. The preceding calculation is why we need the grid result for both parities.
+
+\subsection*{A transfer from periodic packings}
+
+For clarity we record precisely the input from \cite[Section 6]{far}. For periodic $P$, put $I=\int_{\rm cell} b(T_zP)\dd z$, and assume $I>0$. Map cell volume divided by $I$ to $\K$ by $z\mapsto T_zP$, obtaining $\sigma_P$. Then $\int\D\,d\sigma_P=1$. Consider a sequence with $\limsup\int\ell\,d\sigma_P\le0$. There is a continuous cutoff supported away from $\RP$ with integral bounded below positively along its tail. Also, for $\chi_\delta$ equal to $2+\log\D/|\log\delta|$ clipped to $[0,1]$ and zero on $\RP$,
+\begin{equation}\label{loss}
+        \int (1-\chi_\delta)\ell\,d\sigma_P\ge-o(1)
+                          \qquad(\delta\downarrow0)
+\end{equation}
+uniformly in the sequence.
+
+\newpage
+We briefly recall the proof and its dependence on $P$. The smoothed local balance from \cite{ap,far} gives periodic fields $a,e,F$ with
+\[
+  \ell(T_zP)=(\tau*a)(z)+\divg F(z)+(\tau*e)(z),\qquad a\ge0.
+\]
+For a maximal one-separated set $S_0$ in $\{z:b(T_zP)\ge\theta\}$ with fixed $\theta>0$, the bounded error $e$ is supported within fixed distance of $S_0$, and on the torus
+\[
+    I\ll \#S_0+\int a,\qquad
+           \int |F|+\int |e|\ll I .
+\]
+One can always enlarge the periods before doing this. Integrating gives $I\ll\#S_0+o(I)$ under the stated upper limit. Uniform Lipschitz continuity of $b(T_zP)$ gives the cutoff supported on $b\ge\theta/2$. For \eqref{loss}, the translated cutoff has Lipschitz constant $O(1/|\log\delta|)$ by \eqref{smoothed}, so the divergence term is negligible by integration by parts. The support of $e$ has $\D(T_zP)$ bounded below positively there by uniform continuity and proximity to $S_0$. Its distance to the set where $\D(T_zP)\le\delta$ tends uniformly to infinity by the logarithmic gradient bound. Thus the last term costs only a vanishing tail of $\tau$ times $\int|e|/I$. These inputs apply before any displacement restriction.
+
+\section{Proof of the uniform theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose the periodic estimate fails for every choice of constants. Take $N=W=n$, $\eps=c=1/n$, $C=n$ with a violating packing $P_n$ and step $u_n$. Let $I_n$ be its integrated mismatch in one cell. This is positive since references satisfy the inequality and vanishing mismatch everywhere implies a reference. Write $\sigma_n=\sigma_{P_n}$. Then
+\[
+        \int\ell\,d\sigma_n+n\frac{\cost_{u_n}(P_n)}{I_n}<1/n .
+\]
+Here the violation count uses the parameters at $n$. Thus $\limsup\int\ell\,d\sigma_n\le0$ and $\cost_{u_n}(P_n)/I_n\to0$, using \eqref{smoothed}.
+
+Map the same normalized volume to the sequence
+\[
+                    \big(T_{z+i u_n}P_n\big)_{i\in\Z}.
+\]
+The resulting measure $\Pi_n$ is invariant under both actions by translation on the period torus, and $\int J\,d\Pi_n=3$. Take a subsequential weak limit of $J\Pi_n$ on the compact product, then divide by $J$ on $\mathcal U$. This gives a positive Radon measure $\Pi$ there, the vague limit on $\mathcal U$. It inherits both invariances, by testing compactly supported continuous functions. Also $\int\D(X_0)\,d\Pi\le1$.
+
+\newpage
+Project $\Pi$ to the zeroth row and restrict to $\K\setminus\RP$, obtaining $\sigma$. It is a translation invariant positive Radon measure since $\D$ is bounded below positively on each compact subset of that space. The cutoff depending on the zeroth row from Section 5 has compact support in $\mathcal U$ and integral bounded below positively, so $\sigma\ne0$. For fixed $\delta$, $\chi_\delta\ell$ on row zero also has compact support there. By \eqref{loss} and then dominated convergence using \eqref{smoothed},
+\begin{equation}\label{negative}
+                     \int\ell\,d\sigma\le0.
+\end{equation}
+
+We check \eqref{cross} at every sequence in the support of $\Pi$. Fix a box of indices $[-h,h]$ and a ball $B_h$ for the locations in each row. Eventually all cross pairs in these windows are tested, since the index gap is at most $2h$ and the difference of the displayed locations has norm at most $2h$. The mass of translates with even one cross violation there is at most
+\[
+           (2h+1)\vol(B_h)\,\cost_{u_n}(P_n)/I_n=o(1)
+\]
+for fixed $h$. Indeed for the smaller row index $i$ we integrate over positions of the first endpoint in $B_h(z+i u_n)$, unfolding the torus if necessary. Thus every support sequence is a local limit along some increasing $n$ of translated sequences free of cross violations in windows with $h\to\infty$. To see this take shrinking relatively compact open neighborhoods of the sequence, each with positive limiting mass, and use the preceding bound successively.
+
+For any pair $x,x+v$ in a fixed row choose converging pairs with differences $v_n$ in this approximation and take a converging subsequence of $u_n\cdot v_n\bmod1$. Every specified point of every other row can now be matched along this subsequence. The subtraction of half squared distances in Section 2 gives \eqref{cross} for all of them with the same phase. Lemma~\ref{rows-law} applies and Lemma~\ref{invariant} contradicts \eqref{negative}. This proves \eqref{cell} with uniform constants.
+
+For \eqref{ball}, the trivial separation count suffices for $t<1+|u|$. Otherwise use a reference with a multiple of its periods so large that $B_{t+D+10}(y)$ fits in the interior of a cell, where $D=N|u|+W+3$. Remove the reference sites in $B_{t+D}(y)$ and insert $P\cap B_t(y)$, repeating this change with the chosen large periods. No pair between a new and a retained site is tested, nor can distinct inserted copies interact. All retained pairs have even squared distance. The number removed is
+\[
+              \vol(B_t)/16+O\big((1+|u|)(1+t)^{15}\big)
+\]
+by elementary cell counting and $D=O(1+t)$. The local mismatch integral agrees in the ball shrunk by 22, and the omitted part costs at most surface order. Substitution in \eqref{cell} proves \eqref{ball}. The density conclusions follow by taking large balls and by \eqref{smoothed}.
+\end{proof}
+
+\newpage
+\section{How many distant pairs are necessary?}
+
+Let a law on packings be stationary under translations of $\R^{16}$, with number density $\rho$, and write $\gamma$ for its ordinary pair measure per unit volume. Thus for bounded Borel $A$ the expectation of the number of ordered pairs with first site in a unit cube and displacement in $A$ equals $\gamma(A)$. Set
+\[
+  \gamma_{\rm bad}=\gamma|_{\{z:\dist(|z|^2,2\Z)>\eps\}},\qquad
+                   h=16\rho-1+c\,\EE b(P).
+\]
+We use actual stationary packings for the following assertions.
+
+\begin{cor}
+For every step $u$ and every bounded Borel region $A$,
+\begin{align}
+ h&\le C\sum_{j=1}^N\gamma_{\rm bad}(B_W(ju)),\label{sum}\\
+ h\vol(A)&\le C\vol(B_W)\sum_{j=1}^N j^{-16}
+                                      \gamma_{\rm bad}(j A+B_W).
+\end{align}
+In particular, for any unit $e$ and any $0<\alpha<1/2$, if $h>0$, there are at least $c_\alpha h R^{16}$ violating pairs per unit volume with displacement in
+\[
+        \bigcup_{j=1}^N B_{2\alpha jR}(jRe)
+\]
+for every $R>W/\alpha$, with $c_\alpha>0$ independent of the law, $e$ and $R$.
+\end{cor}
+\begin{proof}
+Take expectations in \eqref{ball}, bound the pair count by allowing the second site outside the ball, divide by volume and let its radius tend to infinity. This gives \eqref{sum}. Integrate over $u\in A$ and interchange integration. For any one displacement $z$ the volume of $u$ with $|ju-z|<W$ is $j^{-16}\vol(B_W)$. For the last assertion take $A=B_{\alpha R}(Re)$.
+\end{proof}
+
+This supplies a cost estimate on pairs far away in any direction. The script \path{check.py} verifies the 120 difference lattices independently by integer row reduction and checks the index obstruction on small triples. It is not needed for the argument. The unknown constants need not be favorable. A proof of general optimality would require more information on what proportion of these pairs can actually occur or another argument controlling the excess.
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{far} Distant pairs in arbitrarily chosen directions, \path{distant/distant.pdf}.
+\bibitem{ap} Smoothed volume estimates, \path{aperture/aperture.pdf}.
+\bibitem{mod} Banded modular bounds, \path{followup/solo16/modular.pdf}.
+\bibitem{torus} Doubled Barnes--Wall periods, \path{sparsegrid/torus.pdf}.
+\bibitem{even} Even classes and the span theorem, \path{sparsegrid/even/even.pdf}.
+\bibitem{shell} The 512 bound, \path{sparsegrid/star/star.pdf}.
+\bibitem{maximum} Classification at 512, \path{sparsegrid/star/maximum/maximum.pdf}.
+\end{thebibliography}
+\end{document}

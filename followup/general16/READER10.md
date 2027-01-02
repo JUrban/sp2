@@ -20,3 +20,9 @@ The closest external comparison found on January 2 is Alexey Kravatskiy's
 Try a truncation of the fourth-order problem with unmarked quadratic squares. Calibrate on the target and the six-point obstruction. A restriction on the allowed supports and a restriction on the tests go in opposite directions. A single computed optimum with both restrictions need not bound the full optimum in either direction. A plateau at low degree alone would leave sharpness open.
 
 The [kissing proxy](angular/four/circle/README.md) already has an all-degree four-point obstruction at 5000 directions. The [polynomial computations](angular/four/range/README.md) give 8270 through degree 16 in the specified formulation. Those tests concern one sphere. A meaningful new experiment should couple several neighborhoods, or allow genuine Euclidean motion, and include squares with the two pairs disjoint.
+
+## What the experiment found
+
+The [small numerical run](uniqueness/torus/axes/README.md) couples arbitrary disjoint contacts, retaining direction and displacement. It uses no global support hypothesis. With a fixed mean contact count and the highest degrees tried, its sampled gain over the matching two-point bound was under 0.00001 times Barnes–Wall. An exact analysis of what the known example hides was more informative.
+
+The [degree-ten result](uniqueness/torus/axes/tenth/README.md) obstructs a **whole class of truncations in Euclidean space**. Even arbitrary dependence on the first endpoint and radial distance, angular dependence through degree nine in each pair count and the full six-site marked conditions together cannot be sharp. At ten, a harmonic with weights 1 and −220 on squared lengths 5 and 3 in the example's units gives exactly the previously missing positive square. This tells us which direction to include in a new search. It does not show that the full hierarchy is sharp.

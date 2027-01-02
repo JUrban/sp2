@@ -2,6 +2,8 @@
 
 [Eight-page proof](holes.pdf) · [LaTeX](holes.tex) · [Arithmetic check](audit.py) · [Output](audit.log) · [Plan](plan.md)
 
+[A degree-ten selector](axes/tenth/README.md) recovers the stronger value with just two displacement shells, without knowing the orientation. Endpoint degree nine lets the marked obstruction at six points survive, even at unbounded range. [Numerical midpoint experiments](axes/README.md) helped identify the missing information.
+
 **For arbitrary 16-dimensional packings, the Euclidean $k$-point bounds of [Cohn, de Laat and Salmon, Definition 2.2](https://arxiv.org/abs/2206.15373) cannot certify the Barnes–Wall density through $k=6$.** These tests use all positive semidefinite kernels in two variables after fixing any set of at most $k-2$ marks. There is no cutoff in degree or range. The result also applies on every compact region after normalizing by volume.
 
 | Points | Formal number of labels | Rigorous lower bound on method divided by Barnes–Wall density |

@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Entire interactions with distant sign exceptions](defect/cardinal/inverse/global/smooth/README.md)** · [Fifteen-page proof](defect/cardinal/inverse/global/smooth/smooth.pdf). A sharp energy inequality on arbitrary nonnegative periodic measures. Beyond contact the sign is nonpositive except in a bounded number of balls of bounded radius which can be sent arbitrarily far away. The exact limiting cost explains why this still leaves ordinary optimality open. The uncorrected optimization problem converges to the true packing density.
+
 **[Thin annuli with sparse direction samples](distant/spheres/README.md)** · [Eight-page proof](distant/spheres/spheres.pdf). Any positive relative excess $h$ forces displacements with squared length separated from the even integers on all but $O(1/h)$ dyadic intervals of radii, even in a small set of testing balls on each sphere. Their centers may be rotated together arbitrarily.
 
 **[Uniform tests at distant displacements](distant/steps/README.md)** · [Eleven-page proof](distant/steps/steps.pdf). At any step $u$, test displacements in fixed-radius balls around the first $N$ positive multiples of $u$. If these squared distances are close to even integers, the sharp bound follows. All the test parameters are independent of $u$. The proof uses a three-row congruence and a new application of the 512 bound to the 120 odd classes.

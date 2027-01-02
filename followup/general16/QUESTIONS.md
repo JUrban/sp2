@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 12:10 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 12:26 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** [The thin-annulus test](distant/spheres/README.md) is quantitative. Can the progression argument sharpen the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md)? Aim at a sharp analytic interaction inequality on all periodic positive masses with bounded positive exceptions of bounded volume placed arbitrarily far away. Quantify which limits can be taken, and which claims of ordinary optimality would require more.
+**Current decision.** [The soft interaction theorem](defect/cardinal/inverse/global/smooth/README.md) suggests isolating the new issue in passing from stability on periodic packings to positivity on balanced measures. The soft energy allows a small closing error at a distant interface. For actual packing, seek an endpoint displacement estimate removing the last moment assumption. Then return to the bulk via positivity on balanced measures, including finite ones. The unrestricted number and the sign of the critical coefficient have not changed.
+
+**Previous decision.** [The thin-annulus test](distant/spheres/README.md) is quantitative. Can the progression argument sharpen the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md)? Aim at a sharp analytic interaction inequality on all periodic positive masses with bounded positive exceptions of bounded volume placed arbitrarily far away. Quantify which limits can be taken, and which claims of ordinary optimality would require more.
 
 **Previous decision.** Constant-size tests at [arbitrary steps](distant/steps/README.md) force violations at a long list of scales. Derive a quantitative statement about violations in a thin annulus by autocorrelation. Determine what this costs in integral tests for the bulk. Then return to the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md). The signed threshold and the unrestricted moment problem are still open.
 

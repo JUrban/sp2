@@ -1,5 +1,7 @@
 # Global bounds for the smooth interaction
 
+**[Entire interactions with distant sign exceptions](smooth/README.md)** · [Fifteen-page proof](smooth/smooth.pdf). A sharp energy inequality on arbitrary nonnegative periodic measures. Beyond contact the sign is nonpositive except in a bounded number of balls of bounded radius which can be sent arbitrarily far away. The exact limiting cost explains why this still leaves ordinary optimality open. The uncorrected optimization problem converges to the true packing density.
+
 **[A threshold for actual packings](hard/README.md)** · [Proof for infinite changes](hard/tails/README.md). A strict loss theorem at nonzero coefficients, with the sign of the global threshold still open.
 
 **[Sharp bounds with a Fourier penalty](price/README.md)** for arbitrary nonnegative measures, [ground states](free/README.md) and an [exact reformulation by clipping](level/README.md) follow the estimates below.

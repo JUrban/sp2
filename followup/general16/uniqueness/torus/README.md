@@ -24,6 +24,8 @@ The ratios are exact. Each number limits an upper bound method. The construction
 
 **[The sharp four-point result on the union of both families](mixture/swap/README.md)** uses no underlying set. This same optimization problem has Barnes–Wall itself as an optimizer in the stronger test and admits the strict obstruction above in the ordinary marked test through six points. [Final bound and penalty](mixture/swap/trio/trace/split/sharp/README.md)
 
+[Adding frequencies](product/window/README.md) gives a necessary spectral condition to improve the full four-point example on the same grid. On the 65,536-vertex quotient with periods twice the grid every maximizer lifts from the smaller graph.
+
 ### Reproduce
 
 No code is needed for either proof. Run the independent arithmetic check with Python 3.10+ and assertions enabled.

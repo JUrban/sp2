@@ -1,0 +1,360 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Distant displacement tests on sparse subsets of a sphere},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SPARSE SPHERES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\RP}{\mathcal R}
+
+\newcommand{\D}{\mathfrak d}
+\newcommand{\trn}{T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cl}{\mathcal X}
+\newcommand{\sq}{Q}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cost}{\mathsf P}
+\newcommand{\occ}{\operatorname{occ}}
+\newcommand{\rem}{\mathrm{rem}}
+\newcommand{\sk}{\mathsf s}
+\newcommand{\tone}{\mathbb T}
+\newcommand{\test}{\mathsf T}
+\newcommand{\mk}{\mathsf M}
+\newcommand{\lnr}{\mathcal L}
+\newcommand{\bd}{\partial}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Distant tests on sparse subsets of a sphere\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN EXCEPTIONAL-SCALE ESTIMATE IN DIMENSION SIXTEEN \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Consider centers at mutual distances at least two in dimension sixteen. If the upper density exceeds Barnes--Wall's, there must be many pairs at non-even squared distances in every sufficiently distant annulus of a fixed width. The same holds in any fixed positive angular aperture. We can replace each annulus by as few as
+\[
+                   \left\lceil(1+\log R)^3\right\rceil
+\]
+balls of fixed radius with centers on the sphere of radius $R$, selected in advance of the packing. There is a uniform bound on the number of exceptional dyadic scales in terms of the excess. Their individual locations can depend on the packing.
+
+We derive this statement from a finite-scale inequality. Close to the optimal density, the left side also measures disagreement with the known equality examples. The proof passes from a failure of a local color test to a repeated triple of centers, then uses ordinary Fourier series. It gives a sharp bound under extra hypotheses on distant pairs. We have no proof of the required restriction for general packings.
+
+\section{Displacement tests}
+
+A packing $P\subset\R^{16}$ has minimum distance two or larger. Write $B_t(y)$ for an open ball, $B_t=B_t(0)$ and $T_zP=P-z$. The reference family $\RP$ consists of all periodic packings with even squared distances and number density $1/16$, including Barnes--Wall and nonlattices, in all placements. With $d_P(z)=\min(1,\dist(z,P))$, and $d_\varnothing=1$, put
+\[
+ b(P)=\min_{X\in\RP}\sup_{z\in B_{20}}|d_P(z)-d_X(z)|.
+\]
+For constants $W,\epsilon>0$ the test at a displacement $z$ counts as violations the ordered pairs
+\begin{equation}\label{viol}
+       p,q\in P,\qquad |q-p-z|<W,\qquad \dist(|q-p|^2,2\Z)>\epsilon.
+\end{equation}
+Use $\test(z;B)$ for the count with both endpoints in $B$. For periodic $P$, write $\test(z)$ for the count per unit volume, using first endpoints in one cell and second endpoints anywhere.
+
+\newpage
+\subsection*{Choice of directions}
+
+Take a probability measure $\sigma$ on the unit sphere with a smooth density relative to surface measure. It can be supported inside any chosen open cap. One can use the full surface probability measure. At each radius $R\ge1$ use either $\sigma$ or the uniform measure on a selected set of $\lceil (1+\log R)^3\rceil$ directions in its support. The sets exist for all $R$ and depend only on $R$ and $\sigma$. Section~\ref{sample} gives the selection criterion and its proof. For each test allow an additional arbitrary orthogonal map $O$ on the directions, even chosen after seeing the packing.
+
+Given the chosen probability $\sigma_R$, write
+\[
+          L(R,O;B)=\int\test(ROv;B)\,d\sigma_R(v).
+\]
+In the periodic setting use $L(R,O)$ with $\test(ROv)$ instead. A displacement in several windows contributes once for each window in the average. For a ball $B$ put
+\[
+ h(B)=\frac{16\#(P\cap B)+c\int_B b(T_zP)\dd z}{\vol(B)}-1
+\]
+and use $h$ for the periodic version on a cell.
+
+\begin{theorem}\label{main}
+There are absolute $c,W,\eps>0$ and a constant $C$ depending only on $\sigma$ with the following property. Take any $m\ge1$ radii with $R_1\ge1$ and $R_{j+1}\ge2R_j$, and any $O_j$. Every periodic packing satisfies
+\begin{equation}\label{periodic}
+      h\ \le\ C\left(\frac1m+
+                         \sqrt{\frac{1}{m}\sum_{j=1}^m L(R_j,O_j)}\right).
+\end{equation}
+Every packing satisfies, on any ball $B=B_t(y)$ of radius $t\ge1$,
+\begin{equation}\label{finite}
+ h(B)\ \le\ C\left(\frac1m+
+       \sqrt{\frac{1}{m\vol(B)}\sum_{j=1}^m L(R_j,O_j;B)}
+                           +\frac{R_m}{t}\right).
+\end{equation}
+\end{theorem}
+
+Put $H=\limsup_{t\to\infty}\sup_y h(B_t(y))$. For each $R$, let $\overline L(R)$ be the limsup over $t\to\infty$ of the supremum over $y$ of
+\[
+               \inf_O L(R,O;B_t(y))/\vol(B_t).
+\]
+One may take the infimum over both permitted types of measure at that radius as well. If the ball density exceeds $\pi^8/(16\cdot8!)$ by a relative amount $a$, then $H\ge a$.
+
+\begin{cor}\label{exception}
+If $H>0$, then for all but at most $C'/H$ of the intervals $[2^k,2^{k+1})$, $k\ge0$, one has $\overline L(R)\ge c'H^2$ throughout the interval. In particular, if $\overline L(R)$ tends to zero along any sequence of radii tending to infinity, the sharp density bound holds.
+\end{cor}
+
+\newpage
+\begin{proof}
+Take any finite selection of exceptional intervals and in each choose a radius with $\overline L(R)<H^2/(4C^2)$. Keep every second interval starting at the first. The remaining $m$ radii satisfy the doubling condition. Apply \eqref{finite}, optimizing each orientation separately on each ball, then take the supremum and limsup defining $H$. This gives $H\le C/m+H/2$, so the original selection had at most $4C/H$ members.
+\end{proof}
+
+For the continuous average, define $A(R;B)$ to count ordered pairs in $B$ such that
+\[
+        R-W< |q-p| <R+W,\qquad
+                \dist(|q-p|^2,2\Z)>\eps .
+\]
+When $R>2W$ a fixed pair is counted for a set of directions of surface measure $O((W/R)^{15})$. Thus
+\[
+    L(R,O;B)\le C_\sigma R^{-15} A(R;B).
+\]
+We can additionally restrict the direction of $q-p$ to any fixed enlargement of $O\operatorname{supp}\sigma$ once $R$ is large. Corollary~\ref{exception} therefore forces at least a constant times $H^2 R^{15}$ such pairs per volume in the upper-frequency sense, throughout all sufficiently distant thin annuli. Individual successful tests at infinitely many radii suffice, without requiring the same orientation of the cap.
+
+\subsection*{A statement without scales}
+
+There is also a useful test with completely arbitrary displacements $z_1,\ldots,z_m$. In the periodic setting,
+\begin{equation}\label{difference}
+ h\ \le\ C_0\left(
+            \frac1m+\sqrt{\frac1{m^2}\sum_{i\ne j}\test(z_i-z_j)}
+              \right)
+\end{equation}
+for an absolute $C_0$. The finite-ball version has $\test(z_i-z_j;B)/\vol(B)$ in place of each test and an additional term $C_0(1+\max_{i,j}|z_i-z_j|)/t$. In particular the sharp bound follows if all the tests at differences of distinct members of an arbitrary infinite sequence of distinct vectors have zero violations.
+
+The result on arithmetic progressions \cite{steps} gives the sharp bound already for a single fixed finite number of terms when the steps are equal. We do not obtain that conclusion here. On the other hand, \eqref{difference} allows unrelated locations and gives a quantitative convergence rate in the number of terms.
+
+\newpage
+\section{From color to integral products}
+
+We use the local parity theorem of \cite[Theorem 8 and Corollary 9]{color}. It gives absolute $T,c,\eta_0>0$ such that $h\le0$ on periodic packings satisfying a local coloring condition. On each ball of radius $T$ one may color the sites afresh. For this application it suffices to have squared distances within $\eta_0$ of even integers at least four for like colors, and within $\eta_0$ of odd integers at least five for unlike colors.
+
+Fix $0<\eta<1/16$ with $4\eta<\eta_0$. Call a site $p$ bad if some $v,w\in P-p$ of lengths at most $2T$ have
+\begin{equation}\label{bad}
+                     \dist(v\cdot w,\Z)>\eta.
+\end{equation}
+We allow $v=w$. We may take $T\ge2$ by increasing it.
+Let $p_*$ be the number of bad sites per unit volume in a periodic packing.
+
+\begin{lemma}\label{deletion}
+                 $h\le C_1 p_*$ for an absolute $C_1$.
+\end{lemma}
+\begin{proof}
+Delete the bad sites. In any nonempty radius-$T$ ball of the remainder take an anchor $p$ among its sites. Color $p+v$ by the parity of the nearest integer to $|v|^2$. Products $v\cdot w$ and both squared norms are within $\eta$ of integers. Consequently $|v-w|^2$ is within $4\eta$ of an integer of the required parity. Distinct points are at distance at least two, so the lower limits are automatic. The parity theorem gives $h\le0$ for the remainder. Each deleted site could affect $b$ only within distance 21, by at most one. Restoring it costs at most $16+c\vol(B_{21})$ in the unnormalized expression. The same count is valid over a cell by unfolding all images of its deleted sites.
+\end{proof}
+
+Record a single witnessing pair $v,w$ at each bad site, for example the lexicographically first one in fixed coordinates. Mark the site by one of a fixed finite number $M$ of bins according to these two vectors. Take the diameters small enough that for two sites $p,q$ with the same mark and respective witnesses $v,w$ and $v',w'$,
+\[
+                     \dist(v\cdot w',\Z)>\eta/2 .
+\]
+One may take product bins of individual diameter $<\eta/(4T)$.
+
+Among the four displacements from $\{p,p+v\}$ to $\{q,q+w'\}$, at least one has squared norm at distance $>\eps=\eta/4$ from $2\Z$. Indeed the alternating sum of the four squared norms is $-2v\cdot w'$ up to sign, at distance $>\eta$ from $2\Z$. This rectangular identity is the only use of long distances in the proof.
+
+\newpage
+\section{Positive autocorrelations measured by violations}
+
+Take a smooth nonnegative function $\psi$ of integral one supported in $B_{1/2}$, and for each mark $a$ let
+\[
+               f_a(x)=\sum_{p\ \mathrm{marked}\ a}\psi(x-p).
+\]
+In the periodic setting write $\av$ for mean over a cell. For
+\[
+      U(z)=\sum_{a=1}^M\av_x f_a(x) f_a(x+z)
+\]
+we have the following estimates for absolute constants, with $W=4T+2$:
+\begin{align}
+ 0\le U(z)&\le C_2\test(z),\label{upper}\\
+ U(z)&=\sum_{\xi} A_\xi \cos(2\pi \xi\cdot z),\qquad
+ A_\xi=\sum_a|\wh f_a(\xi)|^2\ge0,\label{spectrum}\\
+ A_0&\ge p_*^2/M,\qquad
+                   \sum_{\xi}(1+|\xi|^2)A_\xi\le C_3 p_* .       \label{size}
+\end{align}
+The sum runs over the dual period lattice and Fourier coefficients use normalized volume.
+
+To check \eqref{upper}, any positive integrand gives bad sites near $x$ and $x+z$ with equal marks. The rectangular identity supplies a violating pair in $B_{2T+1}(x)$ and $B_{2T+1}(x+z)$ respectively. The integrand summed over $a$ is at most $\|\psi\|_\infty^2$ by disjoint supports. Integrate first in $x$ for each such pair and bound the possible volume by $\vol(B_{2T+1})$. Counts on the torus include all images. Formula \eqref{spectrum} follows by Fourier expansion. For \eqref{size} use Cauchy on the $M$ mean values, whose sum is $p_*$. Parseval for each function and its gradient gives the final bound since the bump supports are disjoint.
+
+\begin{proof}[Proof of \eqref{difference} on the torus]
+Average \eqref{spectrum} over all $z_i-z_j$ including the diagonal. Each cosine averages to the squared absolute value of a mean of unit complex numbers. Therefore
+\[
+    p_*^2/M\le \frac1{m^2}\sum_{i,j} U(z_i-z_j)
+          \le C_3 p_*/m + \frac{C_2}{m^2}\sum_{i\ne j}\test(z_i-z_j).
+\]
+Use the positive root of this quadratic inequality and Lemma~\ref{deletion}.
+\end{proof}
+
+We will bound averages over individual spheres by summing the possible negative contributions in \eqref{spectrum} across the chosen radii. The total loss on a separated sequence of scales will again be $O(p_*)$ before division by the number of scales.
+
+\newpage
+\section{Directions on each sphere}\label{sample}
+
+For a probability measure $\nu$ on the unit sphere put
+\[
+        m_\nu(y)=\int\cos(2\pi y\cdot v)\,d\nu(v).
+\]
+In particular $m_\nu(y)\ge0$ for $|y|\le1/4$. For our fixed smooth probability $\sigma$ one has
+\begin{equation}\label{decay}
+                     |m_\sigma(y)|\le C_\sigma/(1+|y|).
+\end{equation}
+Indeed, project onto the direction of $y\ne0$. At coordinate $t\in(-1,1)$ the projected density is a constant times $(1-t^2)^{13/2}$ times the mean of the original density over the parallel sphere of radius $\sqrt{1-t^2}$. The derivative of that mean is $O_\sigma((1-t^2)^{-1/2})$ by using one common unit sphere in the perpendicular space. The density vanishes at the endpoints and its derivative is integrable uniformly in the direction. Integrate by parts once.
+
+\begin{lemma}\label{net}
+For each $R\ge1$ put $l=1+\log R$, $n=\lceil l^3\rceil$. One may choose $n$ distinct points in $\operatorname{supp}\sigma$ whose uniform measure $\nu$ satisfies
+\begin{equation}\label{nettest}
+      \sup_{|y|\le R^2}|m_\nu(y)-m_\sigma(y)|\le 26/l .
+\end{equation}
+No part of this choice depends on the packing.
+\end{lemma}
+\begin{proof}
+Sample $n$ times independently from $\sigma$. Repetitions have probability zero. For each fixed $y$ and $t>0$ the probability of an error exceeding $t$ is at most $2\exp(-nt^2/2)$. To see this, the logarithm of the exponential moment of a centered cosine has second derivative the variance of the cosine under exponential reweighting, at most one since its range is $[-1,1]$. Its value and derivative at zero are zero. Apply the exponential Markov inequality to either sign of the sum.
+
+Use a net of mesh radius $1/(32\pi l)$ on the radius-$R^2$ ball. At most $(1+64\pi l R^2)^{16}$ points suffice by taking a maximal separated set and comparing disjoint half-mesh balls. The logarithm of this bound is at most $160l$ since $R\ge1$. With $t=24/l$ the union bound gives failure probability at most $2\exp(-128l)<1$. Each of the two multipliers has Lipschitz constant $2\pi$, proving \eqref{nettest} on the full ball. The conclusion persists under arbitrary common rotation of the sample and original distribution.
+\end{proof}
+
+Use either $\sigma_R=\sigma$ or such a sample at each radius. The missing control beyond $R^2$ in \eqref{nettest} will be handled by the weighted estimate in \eqref{size}.
+
+\newpage
+\section{Summing the loss across scales}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First work with periodic packings. Take $J=\{j:m/2<j\le m\}$. By \eqref{decay}, the sign at small frequencies and doubling, for each $\xi$,
+\begin{equation}\label{lacunary}
+   \sum_{j\in J}\big(-m_\sigma(R_j O_j^t\xi)\big)_+\le C_\sigma'.
+\end{equation}
+Indeed use only indices with $R_j|\xi|>1/4$. The sum of $(R_j|\xi|)^{-1}$ over those indices is at most eight. The additional errors from using $\sigma_{R_j}$ are bounded in sum by an absolute constant for $|\xi|\le R_j$ in the respective terms. For this use \eqref{nettest} and
+\[
+             \sum_{j\in J}(1+\log R_j)^{-1}
+                  \le\sum_{j\in J}(1+(j-1)\log 2)^{-1}\ll 1.
+\]
+For $|\xi|>R_j$ the error is at most two, and
+\[
+              \sum_{j\in J}\sum_{|\xi|>R_j} A_\xi
+                          \le C_3p_*\sum_{j\in J} R_j^{-2}\ll p_*.
+\]
+Combining with \eqref{spectrum}--\eqref{size} gives
+\begin{align*}
+ C_2\sum_{j=1}^m L(R_j,O_j)
+   &\ge\sum_{j\in J}\int U(R_jO_jv)\,d\sigma_{R_j}(v)\\
+   &=\sum_{j\in J}\sum_\xi A_\xi m_{\sigma_{R_j}}(R_jO_j^t\xi)\\
+   &\ge \frac{m p_*^2}{2M}-C_\sigma''p_*.
+\end{align*}
+Here we used all of the zero frequency, whose multiplier is one for every measure. Solving this inequality and using Lemma~\ref{deletion} proves \eqref{periodic}.
+
+For a finite ball let $D=R_m+W+3$. If $D>2t$ the result follows from the uniform packing bound by separation, increasing the constant since $R_m\ge1$. Otherwise take a Barnes--Wall reference and a large multiple of its periods. Use a cell of volume $O(t^{16})$ with $B_{t+D+22}(y)$ inside it. Delete the reference sites in $B_{t+D}(y)$, insert $P\cap B_t(y)$ and repeat periodically. There are no violations between copies or to the retained reference since the gap exceeds every tested length. Only the counted pairs inside $B$ remain. The deleted count is $\vol(B)/16+O(D t^{15})$ and the integral of $b$ on $B$ loses at most $O(t^{15})$ by agreement up to the boundary layer of width 22. Multiply the periodic inequality by the period volume and divide the resulting estimate by $\vol(B)$. This gives \eqref{finite}. Replacing $R_m$ by $1+\max_{i,j}|z_i-z_j|$ proves the finite-ball version of \eqref{difference}.
+\end{proof}
+
+\newpage
+\section{Variants and limitations}
+
+\subsection*{Even fewer directions}
+
+For $0<\alpha\le1$ one may take $\lceil (1+\log R)^{1+2\alpha}\rceil$ samples at each radius instead and replace $1/m$ by $1/m^\alpha$ in Theorem~\ref{main}. Use $t=24/l^\alpha$ in Lemma~\ref{net}. The sum of the sample errors on the last half of the scales is now $O_\alpha(m^{1-\alpha})$. This changes only the coefficient of $p_*$ in the quadratic inequality, giving the assertion.
+
+More generally, let $g(R)\ge1$ tend arbitrarily slowly to infinity. The sharp implication in Corollary~\ref{exception} from a sequence with $\overline L(R)\to0$ still works using $\lceil(1+\log R)g(R)\rceil$ samples per sphere. Replace $g$ by $\min(g,l^2)$ in the error estimate, taking $t=24/\sqrt{\min(g,l^2)}$. The mesh remains sufficient and the probability estimate is unchanged. Along any doubling sequence the mean error tends to zero, which suffices for the limiting implication.
+
+\subsection*{A cost of uniform multiplier control}
+
+A logarithmic factor in the sample size is necessary for the uniform approximation used here. Indeed, take any probability supported on $n$ directions $v_i$. Fix a unit vector $e$ and choose $A\ge1$ so large that $|m_\sigma(y)|\le 1/4$ at $|y|\ge A$. Among $8^n+1$ points
+\[
+             (j A e\cdot v_i\bmod 1)_{1\le i\le n},
+                        \qquad 0\le j\le 8^n,
+\]
+two lie in the same one of $8^n$ equal small cubes of the unit torus. Taking the positive index difference $k$ gives $m_\nu(kAe)\ge\cos(\pi/4)$. If $A8^n\le R^2$, the approximation error on the frequency ball is therefore greater than $1/4$. This concerns the method of Lemma~\ref{net}, with no lower bound asserted on the size of an arbitrary geometric test.
+
+\subsection*{Scope of the reduction}
+
+The local input is a theorem for every packing with local two-color tests and a stability term. We apply it only after removing sites that admit a bounded witness of nonintegrality. Nothing in that step assumes the conclusions on sparse spheres. The constants for detection of nonintegrality, the allowed radius and the quantitative stability coefficient come from that input and are existential.
+
+The estimate $\overline L(R)\gg H^2$ concerns large radii separately for each packing. Even one exceptional dyadic interval could be very far out. The theorem does not show that a test at a single prescribed radius is enough. It also does not put an upper bound on the number of distant violations strong enough for unconditional optimality. For the unrestricted problem one would need a way to control their occurrence or to use further relations among them.
+
+All arguments above are analytical. The proofs, including those in the cited project drafts, require independent review.
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{color} Parity and marked packings, \path{defect/color/color.pdf}.
+\bibitem{steps} Testing pairs along an arithmetic progression, \path{distant/steps/steps.pdf}.
+\end{thebibliography}
+\end{document}

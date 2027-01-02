@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Strict loss for localized changes under a weighted packing bound},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TWO DISTANT CHANGES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\G}{\mathcal G}
+\newcommand{\W}{\mathcal W}
+\newcommand{\bnd}{\mathcal B}
+\newcommand{\cnt}[1]{|#1|_\ga}
+\newcommand{\ce}{\lambda_{\rm e}}
+\newcommand{\csp}{\lambda_{\rm hi}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Strict loss for localized changes\\[2pt]under a weighted packing bound\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN INTERACTION BETWEEN TWO DISTANT COPIES \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Consider sixteen-dimensional packings, with minimum distance two throughout. A proposed strengthening of Barnes--Wall optimality counts each site with a weight at least one, given by a positive matrix inverse. We show that at any positive coefficient, a replacement on a finite set which just breaks even would give a \emph{strict} periodic improvement of this weighted count. The same holds for a change finite modulo a period group of any rank below sixteen. Two far-apart copies profit from unchanged sites in a thick tube joining them. The gain beats the interaction losses by one power of their distance.
+
+We obtain strict descent of the critical coefficients for replacements of bounded size. We do not settle whether the global bound holds even at coefficient zero, the ordinary sphere packing question.
+
+\section{The packing problem with a parameter}
+
+Let $C$ be the signed cardinal function in \cite{card}, radial with $C(0)=1$. Set
+\[
+  K(x)=\begin{cases}-C(x),&|x|\ge2,\\0,&|x|<2.\end{cases}
+  \qquad
+  \ce=128/45,\qquad \csp=4 .
+\]
+This continuous, exponentially decreasing function is nonnegative. At distances at least two it vanishes precisely at even squared distances. Use $0\le\lambda\le\csp$. For a periodic packing $P$ with nonnegative periodic weights $b$ define
+\begin{equation}\label{objective}
+ \W_\lambda(P,b)=
+  \sum_{x\ \mathrm{in\ cell}}\Big(
+    2 b_x-b_x^2+\lambda b_x\sum_{y\in P} b_yK(y-x)\Big) .
+\end{equation}
+The cell has volume $V$ and uses common periods. Images are included. Write $\bnd_\lambda$ for the assertion $\W_\lambda(P,b)\le V/16$ for every such choice.
+
+At $\lambda=0$ the optimal weights are one. Thus $\bnd_0$ is exactly the usual conjecture, since an improvement of upper density can be repeated periodically by leaving room at the faces of a large cube. A reference $X$ is a periodic packing of number density $1/16$ with even squared distances. It attains equality at unit weights for all $\lambda$. Examples include Barnes--Wall and nonlattices.
+
+\newpage
+\subsection*{The range of the coefficient}
+
+The matrix $K_P$ of interactions summed over images has spectral norm at most $45/256$ by \cite{global}. Its inverse series
+\[
+  (I-\lambda K_P)^{-1}=\sum_{j\ge0}\lambda^j K_P^j
+\]
+is entrywise nonnegative and converges throughout our interval, since $4\cdot45/256<1$. The optimizing weights are $(I-\lambda K_P)^{-1}\ones\ge\ones$ and the optimum is their sum, by completing squares. Equivalently $\bnd_\lambda$ asks that
+\[
+  b^t(I-\lambda K_P)b\ \ge\ (16/V)(\ones^t b)^2 .
+\]
+If it holds at all, it holds down to zero.
+
+Dilate Barnes--Wall, multiplying squared distances by $1+h$ for $h>0$. At unit weights the count per site is $1+\lambda (4320\cdot4/6144)h+O(h^2)$, whereas the volume per site divided by sixteen is $1+8h+O(h^2)$. Here the derivative of $-C$ in squared length at four is $1/6144$, all higher shells are double zeros, and the Schwartz estimates justify differentiation. Thus $\bnd_\lambda$ fails for $\lambda>\ce$. Near every reference, $\bnd_{\ce}$ holds under a smallness condition on changes of contact vectors \cite{full}. The upper cutoff four lets us study some coefficients already known to fail.
+
+\subsection*{A change on a reference}
+
+Choose a subgroup $\ga$ of the period lattice $\Lambda=\per X$, with rank $k<16$, possibly zero. Take $\ga$-periodic sets $D\subset X$, $A\subset\R^{16}\setminus X$ of deletions and additions, both finite modulo $\ga$, such that
+\[
+                    P=(X\setminus D)\cup A
+\]
+is a packing. Use $\cnt{A}=\#(A/\ga)$ and similarly for $D$. Call this a change if $\cnt A+\cnt D>0$. In particular moving a site contributes to both sets. Write $Y=X\setminus D$.
+For nonnegative weights $b$ on $A/\ga$ put
+\[
+ L(x)=\sum_{p\in A} b_p K(x-p).
+\]
+The following relative count optimizes over weights on all of $Y$.
+\begin{align}
+ G_\lambda(D,A;b)={}&-\cnt D+\sum_{p\in A/\ga}(2b_p-b_p^2)
+  +\lambda\sum_{p\in A/\ga}\sum_{q\in A} b_p b_q K(p-q)\notag\\
+   &+\sum_{x\in Y/\ga}\left(2\lambda L(x)+\lambda^2 L(x)^2\right).
+                                                        \label{gain}
+\end{align}
+Indeed $K$ vanishes on $X-X$, so the best old weight at $x$ is $1+\lambda L(x)$. By exponential decay the sums converge absolutely. We write $\G_\lambda(D,A)$ for the maximum over $b$.
+
+\newpage
+\section{Results}
+
+\begin{theorem}\label{strict}
+Fix a reference, a subgroup as above and $0<\lambda\le\csp$.
+If a change has $\G_\lambda(D,A)=0$, then two disjoint copies of this very change give strictly positive gain. They may be taken arbitrarily far apart, translated by a period of the reference. In fact one can prescribe any direction perpendicular to $\ga$, up to a bounded error in the translation vector.
+\end{theorem}
+
+Positive gain always gives a strict periodic improvement in \eqref{objective}, hence also one at a slightly smaller coefficient if $\lambda>0$. Conversely if $\bnd_\lambda$ fails, changes of positive gain with $\ga=0$ exist on every reference.
+
+\begin{theorem}\label{bounded}
+Fix $N$ and $0\le\lambda\le\csp$. If every change with $\cnt A\le N$ has strictly negative gain, then their gains are bounded away from zero. The bound is uniform over references, subgroups, locations and numbers of deletions. The conclusion persists on a neighborhood of $\lambda$ within the parameter interval. In particular these assertions apply if $\lambda>0$ and $\bnd_\lambda$ holds.
+\end{theorem}
+
+Define $t_N$ to be the infimum of the coefficients in $[0,\csp]$ admitting a change with $\cnt A\le N$ and $\G_\lambda(D,A)\ge0$. Use $+\infty$ for an empty set. One may also use just one reference and $\ga=0$ throughout, or any fixed reference and fixed subgroup for the first two claims below.
+
+\begin{cor}\label{threshold}
+The infimum, if finite, is attained. Moreover
+\[
+            0<t_N<\infty\qquad\Longrightarrow\qquad
+                             t_{2N}<t_N .
+\]
+When all finite changes with $\ga=0$ on at least one fixed reference are included, the limit $t_\infty$ lies in $[0,\ce]$. If $t_\infty>0$, then $\bnd_\lambda$ holds exactly for $0\le\lambda\le t_\infty$. If $t_\infty=0$, then no positive coefficient works. This last possibility alone would not decide $\bnd_0$.
+\end{cor}
+
+\begin{proof}
+Theorem~\ref{bounded} gives attainment. For positive $t_N$ use Theorem~\ref{strict} if the gain attained at $t_N$ is zero, or the same change if it is positive. Continuity then gives strict descent. The fixed-reference and fixed-subgroup cases use the same compactness argument with those data held fixed. Positive periodic improvements exist above $\ce$. By the two implications following Theorem~\ref{strict}, every coefficient below the limit satisfies $\bnd_\lambda$, and every positive one above it fails. Each individual weighted test is continuous, so a positive limit also works.
+\end{proof}
+
+\newpage
+\section{Maximization and passage to periodic packings}
+
+For a $\ga$-periodic packing, summing $K$ over images in $\ga$ gives a matrix of norm at most $45/256$ on $\ell^2(P/\ga)$. To see this from the whole-space bound, take a finitely supported test on the quotient and repeat in a growing box of translates in a basis of $\ga$. Divide the quadratic form and squared norm by the number of copies. Every fixed difference in the group occurs with relative multiplicity tending to one. Absolute summability for each pair of representatives gives the conclusion by limits. The same argument for $k=0$ needs no repetition.
+
+For the change \eqref{gain}, call the $A,A$ block of this matrix $B$ and the $Y,A$ block $T$. Then $L|_Y=Tb$, and
+\begin{align}
+  G_\lambda(D,A;b)&=-\cnt D+2h^t b-b^t Jb,\notag\\
+   h&=\ones+\lambda T^t\ones,\qquad
+   J=I-\lambda B-\lambda^2 T^t T .                         \label{block}
+\end{align}
+The sum in $h$ is absolutely convergent and each entry is uniformly bounded, since the sites are separated and $K$ decays exponentially. The matrix $J$ is the Schur complement after eliminating the old sites in $I-\lambda K_P$, now with images in $\ga$. Hence
+\[
+             J\succeq (1-4\cdot45/256)I .
+\]
+Evaluate the original quadratic form at $(b,\lambda Tb)$. The spectral radius of the symmetric entrywise nonnegative matrix $I-J$ is at most $4\cdot45/256$, by testing with absolute values. Thus
+\begin{equation}\label{opt}
+ b=J^{-1}h\ge\ones,\qquad
+ \G_\lambda=-\cnt D+h^t J^{-1}h\ \le\ -\cnt D+C_0\cnt A
+\end{equation}
+for an absolute $C_0$. These formulas include an empty addition set. In particular the maximum is attained and is continuous and nondecreasing in $\lambda$.
+
+\subsection*{Periodization}
+
+Extend a basis of $\ga$ by $16-k$ vectors of $\Lambda$ to a real basis. Multiply only the added vectors by a large positive integer $m$ and use the lattice $\Lambda_m$ generated by the resulting basis. The projections of new periods outside $\ga$ on $(\operatorname{span}\ga)^\perp$ have lengths at least a constant times $m$. Repeating the change along these periods preserves separation for large $m$. It has the same numbers of deletions and additions per cell as the original quotient counts. Its optimized excess over $V_m/16$ tends to $\G_\lambda$. Indeed \eqref{block} holds with images in $\Lambda_m$, and in bounded balls about the chosen added representatives the pattern agrees exactly for large $m$. Truncations to those balls give uniform approximations to each matrix entry. We detail this observation in Section~\ref{compact}. Positive gain thus disproves $\bnd_\lambda$.
+
+Conversely, from a periodic packing beating \eqref{objective}'s proposed bound take its weighted sites in a large cube. Remove all reference sites within distance two of the cube. One may first translate the inserted pattern so that its sites avoid the reference. The removed count is the cube volume divided by sixteen up to surface order. The inserted objective restricted to pairs in the cube is its periodic mean times the volume up to surface order by exponential decay. Unit weights on the remaining reference only add nonnegative cross terms. Thus the gain is positive for large cubes.
+
+\newpage
+\section{An exact tail scale}
+
+The zeros of $K$ matter for both sides of the calculation. Put $a_0=\pi\sqrt6$. For $r=|x|$ large we claim
+\begin{equation}\label{tails}
+     K(x)\asymp \sin^2(\pi r^2/2)\,r^{-15/2}\ed^{-a_0 r}
+\end{equation}
+with positive constants independent of the phase. The notation means two inequalities, also at zeros.
+
+Here are details from the integral in \cite{card,inv}. At $\ii t$ let $a,b,c$ be the fourth powers of $\theta_2,\theta_3,\theta_4$. For $v=c/b$ put $J=c/(a^2 b^2)$ and define $\psi$ by
+\[
+  \psi/J=(1-v)\sum_{j\ge4}\frac{j-3}{(j-1)(j-2)}v^{j-4}.
+\]
+For $r>2$,
+\begin{equation}\label{integral}
+ K(x)=\frac{\sin^2(\pi r^2/2)}{2\pi}
+          \int_0^\infty (J/6-\psi)\ed^{-\pi r^2 t/2}\dd t.
+\end{equation}
+Since the first three coefficients in the sum are $1/6,1/6,3/20$, we have $1/6-\psi/J\sim v^2/60$ as $v\to0$. Theta inversion as $t\downarrow0$ gives
+\[
+    v\sim16\ed^{-\pi/t},\quad J\sim16t^6\ed^{-\pi/t},
+ \qquad J/6-\psi\sim (16^3/60)t^6\ed^{-3\pi/t}.
+\]
+Indeed $(a,b,c)(t)=t^{-2}(c,b,a)(1/t)$. At infinity $0<J/6-\psi\ll\ed^{2\pi t}$. Thus the part of the integral with $t$ bounded away from zero is exponentially small in $r^2$, and the part near zero is comparable to the corresponding part of
+\[
+  \int_0^\infty t^6\ed^{-3\pi/t-\pi r^2t/2}\dd t
+   =\left(\frac{\sqrt6}{r}\right)^7
+    \ed^{-a_0 r}\int_0^\infty u^6
+       \exp\left(-\frac{a_0r(u-1)^2}{2u}\right)\dd u .
+\]
+On $[1/2,2]$ the last integral is comparable to $r^{-1/2}$ by Gaussian comparison. On $(0,1/2)$ and $(2,\infty)$ it is exponentially small in $r$, by comparison of $(u-1)^2/u$ with $1/u$ and $u$, respectively. This proves \eqref{tails}.
+
+\subsection*{A recurrence fact}
+
+For any lattice $H$ and character $\chi:H\to\R/\Z$, the elements with $\|\chi(h)\|_{\R/\Z}<\eps$ are relatively dense in $\operatorname{span}H$ for each $\eps>0$. Indeed finitely many $\eps$-neighborhoods centered at image points cover the compact closure of the image. Subtracting one of the corresponding finitely many elements takes any lattice point into the asserted set. The assertion includes rank zero.
+
+\newpage
+\section{Two copies}
+
+\begin{proof}[Proof of Theorem~\ref{strict}]
+Write $E=\operatorname{span}\ga$ and take a unit $e\in E^\perp$. We will choose $\ell\in\Lambda$ with $\ell=Re+O(1)$ as $R\to\infty$. Keep the optimal added weights $b$ in both copies, translating by $\ell$ in the second. Use subscripts $\ell$ for translation, for example $L_\ell(x)=L(x-\ell)$. For large $R$ this gives a packing with retained set $Z=X\setminus(D\cup D_\ell)$. Optimize the old weights afresh.
+
+Put $H(t)=2\lambda t+\lambda^2t^2$. The new gain minus twice the old gain in \eqref{gain} equals
+\begin{align}
+ &2\lambda \sum_{p\in A/\ga}\sum_{q\in A}
+             b_p b_q K(p-q-\ell)
+       +2\lambda^2\sum_{x\in Z/\ga} L(x)L_\ell(x)\notag\\
+ &\hspace{12mm}-\sum_{x\in D_\ell/\ga}H(L(x))
+                    -\sum_{x\in D/\ga}H(L_\ell(x)).
+                                                        \label{double}
+\end{align}
+The ordered cross terms have equal sums by unfolding, and the product comes from expanding $H(L+L_\ell)$. Only the last two sums cost anything.
+
+\subsection*{Cost at the ends}
+
+The absolute cost of those two sums is
+\begin{equation}\label{endestimate}
+                O\left(R^{(k-15)/2}\ed^{-a_0R}\right).
+\end{equation}
+All constants here and below may depend on the fixed change and the coefficient. For each of finitely many pairs of representatives we sum $K(Re+\gamma+O(1))$ over $\gamma\in\ga$. We have
+\[
+ |Re+\gamma|=\sqrt{R^2+|\gamma|^2}
+ \ \ge\ R+\tfrac13\min\{|\gamma|^2/R,|\gamma|\}.
+\]
+Thus \eqref{tails} gives $O(R^{-15/2}\ed^{-a_0R})$ times a sum bounded by $O(R^{k/2})$, by counting points of $\ga$ in balls of radii $j\sqrt R$ for $j=1,2,\ldots$. This proves \eqref{endestimate}, including the squares since the fields tend to zero there.
+
+\subsection*{Gain in the middle}
+
+First suppose there are $p\in A$ and $x_0\in X$ with
+\[
+                \theta=\tfrac12|x_0-p|^2\notin\Z .
+\]
+They need not be a retained pair. The period lattice has even squared norms. Hence for $h\in\Lambda$,
+\[
+   \tfrac12 |x_0+h-p|^2\equiv\theta+\chi(h)\pmod1,
+             \qquad \chi(h)=(x_0-p)\cdot h\bmod1 .
+\]
+Choose $\eps>0$ with $4\eps<\|\theta\|_{\R/\Z}$. Take $\ell$ with $\|\chi(\ell)\|<\eps$ and $\ell=Re+O(1)$ by recurrence.
+
+\newpage
+In the product sum in \eqref{double} we can retain the $p+\ga$ terms from the first field and $p+\ell+\ga$ terms from the second. Unfolding the first sum over $\ga$ gives the lower bound
+\begin{equation}\label{tube}
+ \sum_{x\in Z/\ga}L(x)L_\ell(x)
+   \ \ge\ b_p^2\sum_{x\in Z}\sum_{\gamma\in\ga}
+                 K(x-p)K(x-p-\ell-\gamma).
+\end{equation}
+Use the tube
+\[
+ x-p=te+z,\qquad R/3\le t\le 2R/3,\quad z\perp e,\quad |z|\le\sqrt R.
+\]
+Every site of $X$ in it belongs to $Z$ for large $R$, since the $e$-coordinates of each deleted orbit are constant. The number of points $x=x_0+h$ in the tube with $\|\chi(h)\|<\eps$ is at least a constant times $R^{17/2}$. Indeed the allowed set is relatively dense, so fixed-radius balls about these points cover a tube shrunk by that fixed radius. Independently there are $\gg R^{k/2}$ elements $\gamma\in\ga$ with $|\gamma|\le\sqrt R$ and $\|\chi(\gamma)\|<\eps$, by the same argument in $E$.
+
+For all these choices the two phases are $\theta+\chi(h)$ and $\theta+\chi(h)-\chi(\ell)-\chi(\gamma)$, so both squared sines are bounded below positively. The two distances are comparable to $R$ and sum to $R+O(1)$ since the transverse components have size $O(\sqrt R)$. Therefore \eqref{tails} and $b_p\ge1$ give
+\begin{equation}\label{middleestimate}
+   \sum_{x\in Z/\ga} L(x)L_\ell(x)
+      \gg R^{17/2+k/2}R^{-15}\ed^{-a_0 R}
+       = R^{(k-13)/2}\ed^{-a_0 R}.
+\end{equation}
+For fixed positive $\lambda$ this term wins over \eqref{endestimate} by a factor tending to infinity. Thus \eqref{double} is strictly positive.
+
+\subsection*{Vanishing fields}
+
+There remains the case $|x-p|^2\in2\Z$ for every $p\in A$ and $x\in X$. Then $L$ and $L_\ell$ vanish on $X$. For each $p$ and each $h\in\Lambda$, comparing $x+h$ with $x$ gives $(x-p)\cdot h\in\Z$. Hence for $p,q\in A$
+\[
+              |p-q-\ell|^2\equiv|p-q|^2\pmod{2\Z}.
+\]
+If one such pair has non-even squared distance, the first sum in \eqref{double} is strictly positive for every sufficiently large shift and the proof is complete.
+
+\newpage
+Otherwise the entire resulting packing has even squared distances. All optimal weights are one and zero gain requires $\cnt D=\cnt A>0$. Periodize the change as in Section 3 with $\Lambda_m$. This gives exact references for all sufficiently large $m$. Indeed all squared distances remain even and separated, and the number of sites per cell is unchanged.
+
+Every contact at any site of a reference has its opposite, and its contacts span $\R^{16}$ by the seven-design property \cite{mod,shear}. Thus a contact $x,x+v$ forces the whole line $x+\Z v$. Take $x\in D$ and choose a contact of $X$ there with $v\notin E$. For some fixed large $j$, the sites $x+jv$ and $x+(j+1)v$ avoid $D$. They are also retained in the periodization for all sufficiently large $m$. Their line forces $x$, a contradiction.
+\end{proof}
+
+The proof of strictness uses only positive added weights in the interaction calculation. There is no assumption of stationarity of the new positions, which have inequality constraints at contact. Neither the repeated configuration nor its periodization needs any regularity beyond separation.
+
+\section{Compactness at bounded size}\label{compact}
+
+We record an explicit version of the isolation needed at a limit where added sites coincide with deleted sites. In the next lemma $u$ is a displacement of reference labels, periodic under $\ga$ and nonzero on only finitely many $\ga$-orbits.
+
+\begin{lemma}\label{isolation}
+Suppose every contact $x,y$ satisfies $|y+u_y-x-u_x|\ge2$. Then either all $u$ vanish, or
+\[
+             \max_{x\sim y}|u_y-u_x|\ge
+                           2\left(\sqrt{115/101}-1\right).
+\]
+\end{lemma}
+\begin{proof}
+Put $z=u_y-u_x$, $f=(y-x)\cdot z$, and let $d$ be the maximum in the statement. Sum over directed contacts per quotient. Antipodality gives $\sum f=0$. The contact triangle estimate of \cite[Theorem 3]{star} gives
+\[
+               \tfrac{14}{101}\sum |z|^2\le\sum f^2 .
+\]
+Both statements also follow by periodizing $u$ with large $\Lambda_m$. The nonzero terms per cell then exactly match the quotient terms, since all the edges involved have length two.
+As $-|z|^2/2\le f\le 2d$, the positive and negative parts have equal sums at most $\tfrac12\sum|z|^2$. Thus
+\[
+       \sum f^2\le (d+d^2/4)\sum|z|^2 .
+\]
+If $d>0$ this proves the claim. If $d=0$ then $u$ is constant along each contact line. From each site there is such a line projecting unboundedly on $E^\perp$ for $E=\operatorname{span}\ga$, forcing $u=0$.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{bounded}]
+Suppose changes with $\cnt A\le N$ have gains approaching or exceeding zero at $\lambda_i\to\lambda$. More precisely we take gains at least $-1/i$. Formula \eqref{opt} bounds $\cnt D$ as well. Up to isometry we can use a fixed reference, since there are finitely many by \cite[Theorem 4]{mod}. After passage to a subsequence both cardinalities are constant, and the subgroups $\ga_i\subset\Lambda$ stabilize on every bounded set to a subgroup $\ga_\infty$. This diagonal limit has rank at most fifteen, since sixteen independent elements would eventually all occur.
+
+\subsection*{Separated clusters of the marked orbits}
+
+Order the marked orbits of $D_i$ and $A_i$. Take subsequences so every pairwise distance in the quotient by $\ga_i$ either remains bounded or tends to infinity. Bounded distance defines the clusters. In each cluster lift the representatives within bounded distance of a chosen one. Translate this whole cluster by a period of $X$ to a fixed bounded set. Pass to limits for every representative. The limiting deleted points are fixed points of $X$. The limiting inserted points are separated, including modulo $\ga_\infty$, and meet no retained site within distance strictly below two, since all relevant bounded comparisons stabilize. Some inserted points may coincide with deleted points, in which case cancel the corresponding orbits. This gives one legal change per cluster on $X$ modulo $\ga_\infty$, or an empty change.
+
+\subsection*{The gain splits}
+
+To see this directly, before cancellations use \eqref{block}. For any $p\in A/\ga$, with a lift again denoted by $p$, its linear term has
+\[
+        h_p=1+\lambda\sum_{x\in Y}K(x-p).
+\]
+The two quadratic matrices have entries
+\[
+ B_{pq}=\sum_{\gamma\in\ga}K(p-q-\gamma),\qquad
+ (T^t T)_{pq}=\sum_{x\in Y} K(x-p)
+                    \sum_{\gamma\in\ga}K(x-q-\gamma).
+\]
+Truncating each individual distance at a large radius, with a continuous cutoff, approximates all these entries uniformly. This follows from uniform shell counts by separation and exponential decay. With a fixed cutoff, the cross-cluster entries eventually vanish, and all other entries converge to those of the corresponding limit clusters. In the formula for $h$ the same references and retained sites occur locally after the respective period translations. These observations also justify the limit in Section 3.
+
+Uniform invertibility in \eqref{block} now shows that the gain tends to the sum of the gains of the limit clusters. A coincidence removed by cancellation does not affect a maximized gain. The coincident point was simply being optimized as a new variable rather than among the old ones, with the same subtraction of its original contribution one. This can also be seen by maximizing that coordinate first in \eqref{gain}, since it does not interact with any old site.
+
+\newpage
+All limit clusters therefore cancel completely. Otherwise the sum would be strictly negative by assumption. Match every added orbit to its corresponding deleted orbit in the approximating sequence, adjusting lifts by bounded subgroup elements if necessary. The pairwise errors of this matching tend uniformly to zero. Extend the matching by the identity on the retained sites. This would give nonzero displacements as in Lemma~\ref{isolation} with maximum norm tending to zero, which is impossible. The same proof works with fixed $X$ and $\ga$. Finally if $\lambda>0$ and $\bnd_\lambda$ holds, strict negativity follows from Theorem~\ref{strict} and periodization.
+\end{proof}
+
+\section{Distinguishing the two questions}
+
+At zero coefficient \eqref{gain} reduces to $\cnt A-\cnt D$ at optimal weights. A change with zero value then poses a different problem. It would disprove \emph{every} positive strengthening. Indeed either the new packing has a pair with non-even squared distance and hence strictly positive $K$, or it is impossible by the contact-line argument. But the interaction of two copies at coefficient zero vanishes. We cannot conclude from this argument that a balanced change alone would disprove ordinary optimality.
+
+In the opposite direction, positive critical weight would give strict loss even for ordinary replacements. We give one explicit estimate below.

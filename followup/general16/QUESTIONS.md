@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 12:01 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 12:10 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** Constant-size tests at [arbitrary steps](distant/steps/README.md) force violations at a long list of scales. Derive a quantitative statement about violations in a thin annulus by autocorrelation. Determine what this costs in integral tests for the bulk. Then return to the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md). The signed threshold and the unrestricted moment problem are still open.
+**Current decision.** [The thin-annulus test](distant/spheres/README.md) is quantitative. Can the progression argument sharpen the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md)? Aim at a sharp analytic interaction inequality on all periodic positive masses with bounded positive exceptions of bounded volume placed arbitrarily far away. Quantify which limits can be taken, and which claims of ordinary optimality would require more.
+
+**Previous decision.** Constant-size tests at [arbitrary steps](distant/steps/README.md) force violations at a long list of scales. Derive a quantitative statement about violations in a thin annulus by autocorrelation. Determine what this costs in integral tests for the bulk. Then return to the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md). The signed threshold and the unrestricted moment problem are still open.
 
 **Previous decision.** [The coefficient for actual packings](defect/cardinal/inverse/global/hard/README.md) is finite. A negative value would imply a real packing improvement. At any nonzero value, localized changes strictly lose, including [infinite tails](defect/cardinal/inverse/global/hard/tails/README.md) in codimension at least two. Aim for a structural theorem on a competing configuration at the threshold. In particular look for a mechanism preventing sparse critical deviations, then see how the pressure equations control the positive-frequency case. A separate target is a contradiction to a negative threshold without proving that it is positive.
 

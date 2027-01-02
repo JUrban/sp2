@@ -1,5 +1,7 @@
 # Distant pairs in arbitrarily chosen directions
 
+**[Thin annuli with sparse direction samples](spheres/README.md)** · [Eight-page proof](spheres/spheres.pdf). Any positive relative excess $h$ forces displacements with squared length separated from the even integers on all but $O(1/h)$ dyadic intervals of radii, even in a small set of testing balls on each sphere. Their centers may be rotated together arbitrarily.
+
 **[Constant-size tests at arbitrary distances](steps/README.md)** allow a finite arithmetic progression of window centers with any step. The radius and number of windows are independent of the step. The new theorem tests closeness to even integers within these windows.
 
 [Eleven-page proof](distant.pdf) · [LaTeX source](distant.tex) · [First plan](plan.md) · [Directional extension](regions.md) · [Research notebook](../NOTEBOOK.md)

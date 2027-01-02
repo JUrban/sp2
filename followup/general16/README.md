@@ -1,5 +1,7 @@
 # General sphere packing in dimension sixteen
 
+**[Thin annuli with sparse direction samples](distant/spheres/README.md)** · [Eight-page proof](distant/spheres/spheres.pdf). Any positive relative excess $h$ forces displacements with squared length separated from the even integers on all but $O(1/h)$ dyadic intervals of radii, even in a small set of testing balls on each sphere. Their centers may be rotated together arbitrarily.
+
 **[Uniform tests at distant displacements](distant/steps/README.md)** · [Eleven-page proof](distant/steps/steps.pdf). At any step $u$, test displacements in fixed-radius balls around the first $N$ positive multiples of $u$. If these squared distances are close to even integers, the sharp bound follows. All the test parameters are independent of $u$. The proof uses a three-row congruence and a new application of the 512 bound to the 120 odd classes.
 
 **[How much does an isolated change cost?](defect/cardinal/inverse/global/hard/README.md)** · [Decay at infinity](defect/cardinal/inverse/global/hard/tails/README.md). For separated packings one critical interaction coefficient distinguishes a counterexample (negative), sharpness (zero or higher) and uniform periodic stability (positive). We do not know its sign. At a nonzero threshold a localized change strictly loses, even for infinitely many moved sites under a summability condition. Position errors then decay at least as fast as a Gaussian in codimension two or higher.

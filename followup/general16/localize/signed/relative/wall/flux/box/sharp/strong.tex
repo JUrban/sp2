@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The sharp scaling of local crystal mismatch},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CRYSTAL MISMATCH}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\EEe}{\mathcal E}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\GN}{\mathcal G}
+\newcommand{\rig}{\mathcal R}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\mav}{\mathop{\rlap{\hskip .2em---}\int}}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\om}{\omega}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Lev}{\mathcal N}
+\newcommand{\side}{\operatorname{side}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\Edir}{\mathcal D}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}The sharp scaling of local crystal mismatch\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN ENDPOINT RIGIDITY ESTIMATE \quad / \quad A FINITE SET OF DIRECTIONS}
+
+\medskip
+\noindent
+At each site fit a periodic model up to isometry on a fixed neighborhood. The sum of the local errors bounds the $L^{d/(d-1),1}$ error of a single placement on an entire cube, with no factor depending on the side. The estimate applies to a finite list of models. We use the squared estimate of \cite{box} to control the sum of changes of orientation. One-dimensional variations of the phases of local waves are then summable in their respective directions. This gives a first-order estimate by a finite-direction rigidity argument and the Loomis--Whitney inequality.
+
+\section{Statement}
+
+Let $d\ge2$ and let $P\subset\R^d$ have minimum distance two and covering radius at most six. Fix a finite nonempty list of full-dimensional periodic model packings, up to isometry. A placement is any $Y=U(X+b)$ with $X$ on this list, $U\in O(d)$ and $b\in\R^d$. Use the same definitions as in \cite{box},
+\[
+  \oc_m(P,Y;x)=\min\left(1,\sup_{|z-x|\le m}
+                        |\dist(z,P)-\dist(z,Y)|\right),\qquad
+  e_p=\min_{Y\ni p}\oc_r(P,Y;p)\qquad(p\in P)
+\]
+for a sufficiently large fixed $r$. For $d=16$ the example of interest uses the periodic even optima. As in that paper we may increase $m$ as needed for the local comparisons.
+
+\begin{theorem}\label{main}
+For every fixed $m$ and sufficiently large fixed $H$, on every cube $B$ of side $R\ge1$ there is a placement $Y$ with
+\begin{equation}
+ \boxed{\quad\int_0^1|\{x\in B:\oc_m(P,Y;x)>t\}|^{(d-1)/d}\dd t
+                    \le C \sum_{p\in P\cap (2B)^{+H}}e_p .\quad}     \label{strong}
+\end{equation}
+The constant can depend on the fixed radii, dimension and model list. Here $2B$ is a concentric dilate and $+H$ denotes a closed $H$-neighborhood. In particular
+\begin{equation}
+        \left(\int_B\oc_m(P,Y;x)^{d/(d-1)}\dd x\right)^{(d-1)/d}
+                   \le C\sum_{p\in P\cap (2B)^{+H}}e_p .
+\end{equation}
+\end{theorem}
+
+The second statement follows by writing the error as the integral of its superlevel indicators and using the triangle inequality. These are unnormalized estimates. In particular the \emph{mean absolute} error is at most $C$ times the sum divided by $R^{d-1}$. On an entire packing with finite sum there is a single placement satisfying the corresponding global estimate, by taking a subsequence of the placements on expanding cubes and using Fatou. We discuss the sharpness of the exponent at the end. The density problem remains open.
+
+\section{From mean square to directional variation}
+
+Write
+\[
+        E=R^{1-d}\sum_{p\in P\cap(2B)^{+H}} e_p,\qquad
+        E_C=l^{1-d}\sum_{p\in P\cap(2C)^{+H}}e_p
+\]
+for a subcube $C$ of side $l$. The input from \cite[Theorem 1]{box} is that the minimum root-mean-square error $D_C$ of $\oc_m$ on $C$ satisfies
+\begin{equation}
+                  D_C^2\ll E_C\qquad(l\ge1).                    \label{square}
+\end{equation}
+We use it also on $B$ and may assume $E$ as small as required by the fixed constants. Otherwise \eqref{strong} is immediate. Write $Y=U(X+b)$ for the minimizing placement on $B$.
+
+We recall the notation for frames from \cite[Section 3]{box}. At each site choose a minimizing model $p+U_p(X_p-a_p)$ for $e_p$, with motif label $a_p$ modulo the full period lattice $L_{X_p}$. At $x$ take a nearest site $p(x)$, and write $F(x)=[U_{p(x)}]$ for its orientation modulo the linear parts of model symmetries. The distance on these frames is quotient operator distance on each type and three across types. Representatives in a common sufficiently small chart are chosen close to the same fixed frame. Labels are changed as necessary under the corresponding symmetries.
+
+\begin{lemma}\label{angle}
+In $B$ one can remove a finite union $Z$ of boxes with
+\begin{equation}
+          |\partial Z|_{d-1}\ll R^{d-1}E,\qquad
+          |Z|\ll R^d E^{d/(d-1)}
+\end{equation}
+so that
+\begin{equation}
+             \int_{B\setminus Z}\dist(F(x),[U])^2\dd x
+                       \ll R^{d-1}E .                          \label{anglecost}
+\end{equation}
+Here $|\partial Z|_{d-1}$ denotes boundary area.
+\end{lemma}
+\begin{proof}
+Subdivide $B$ dyadically down to sides in $[1,2)$. Mark any cell with $E_C>\delta$, for a fixed sufficiently small $\delta>0$. Enclose the sets $(2C)^{+H}$ for marked cells in concentric cubes of side $C_H l$. Take a disjoint list of these latter cubes greedily in decreasing size. Their triple enlargements cover all marked cells. For selected sides $l_i$ of the original cells,
+\[
+                     \sum_i l_i^{d-1}\le R^{d-1}E/\delta
+\]
+since their energy supports are disjoint inside $(2B)^{+H}$. Take for $Z$ the union of the tripled cubes intersected with $B$. The area bound follows, including the new faces made by intersection. Use $\sum l_i^d\le(\sum l_i^{d-1})^{d/(d-1)}$ for the volume bound.
+
+For $x\notin Z$ follow the fitting frames on cells containing $x$. Between two consecutive cells $C,C'$ from parent to child the orientation distance is bounded by
+\[
+                     C_d(D_C+D_{C'})/l
+\]
+with a constant also depending on the models and radii. This is the comparison of fits in \cite[Lemma 3]{box}, applied on the child after restricting the parent average. The estimates are in its small-error range by \eqref{square} and choice of $\delta$. At each scale
+\[
+                 \sum_{C:\,\side C=l}|C|D_C^2
+                          \ll l R^{d-1} E                      
+\]
+by bounded overlap. The $L^2(B\setminus Z)$ norm of the successive frame differences at side $l$ is thus at most $C(R^{d-1} E/l)^{1/2}$. These bounds sum geometrically from the smallest scales up. On a final cell the distance of $F$ to its fitting frame has root-mean-square at most $C D_C$ by \cite[(3.5)]{box}. The triangle inequality proves \eqref{anglecost}.
+\end{proof}
+
+\paragraph{Characters on the unit cube.}
+Let $Q=(-1/2,1/2)^d$, $x=x_B+Ry$ for $y\in Q$. Fix a basis $k_1,\ldots,k_d$ of $L_X^*$. For each reciprocal vector $k$ under consideration write $a=Uk$ and put, with $p=p(x)$,
+\begin{equation}
+ z_k(y)=\exp\left(2\pi\ii\big[k\cdot
+                 (b+a_p+U_p^{\mathsf T}(x-p))-a\cdot x\big]\right)
+                                                                  \label{zk}
+\end{equation}
+using representatives in a small fixed chart about $U$. Off the chart use any unit phases satisfying the product identities, for instance $z_k=1$. Thus
+\begin{equation}
+  z_{k+k'}=z_k z_{k'},\qquad \int_Q|z_k-1|^2\ll_k E              \label{mul}
+\end{equation}
+by \cite[(3.5)]{box}, \eqref{square} and multiplication of basis characters.
+
+For a piecewise smooth bounded function $f$ on $Q$ and a direction $a\ne0$, let $V_a(f)$ denote the integral over lines parallel to $a$ of the total variation on the open chord in $Q$, using Lebesgue measure on the orthogonal projection. It suffices to use functions smooth off finitely many flat faces, counting jumps and using either trace at a face. Values exactly on faces do not enter.
+
+\begin{lemma}\label{variation}
+For each fixed $k\ne0$ there is $f_k$ on $Q$ with
+\begin{equation}
+              \int_Q |f_k-z_k|\dd y + V_{Uk}(f_k)\ll_k E .
+                                                                  \label{var}
+\end{equation}
+In addition $|f_k-z_k|$ is bounded by an absolute constant, and outside the removed boxes it is bounded by
+\begin{equation}
+     C_k\left(E_{10}(x)+\ind_{\{\dist(F(x),[U])>\kappa\}}\right),
+           \qquad E_b(x)=\sum_{|p-x|\le b} e_p                   \label{err}
+\end{equation}
+for a fixed $\kappa>0$.
+\end{lemma}
+\begin{proof}
+As in \cite[Section 4]{box}, blend the expressions in \eqref{zk} at sites within eight of $x$ with a smooth partition of unity $\phi_p(x)$ and cutoff $\chi_p$ in the chart, equal to one for orientation distance at most $2\kappa$. Use $\phi_p=\zeta(x-p)/\sum_j\zeta(x-j)$ for a smooth nonnegative bump supported within eight and positive through six. Outside $Z$ take this blend for $f_k$ and on $Z$ take the value one. On overlaps the cut-off expressions agree to order $E_{10}(x)$ by \cite[(3.1)--(3.2)]{box}. Indeed when both terms are in the chart the labels agree after a short rerooting to this accuracy and the frame difference has the same bound. The Lipschitz cutoffs cover the case of one vanishing term. This gives \eqref{err} and bounds the derivative falling on the weights by $C_k E_{10}(x)$ in physical variables, since their derivatives sum to zero. For differentiation of a single exponential use
+\[
+                      a\cdot(U_p-U)k=-\tfrac12|(U_p-U)k|^2.
+\]
+Thus the physical derivative in direction $a$ is bounded by $C_k(E_{10}(x)+\dist(F(x),[U])^2)$ in the retained region, also using the frame comparison at nearby sites. Integrating gives $O_k(R^{d-1} E)$ by Lemma~\ref{angle}. Jumps along lines add at most twice the sum of the areas of the box faces used to form $Z$, with the same bound by the construction. In unit coordinates the integrated variation is therefore $O_k(E)$. The error integral follows from \eqref{err} and Lemma~\ref{angle}.
+\end{proof}
+
+\section{An elementary estimate with finitely many directions}
+
+For $u\in L^1(Q;\R^d)$ put
+\[
+   I_a(u)=\int_Q\int_{\{t:x+ta\in Q\}}
+               |a\cdot (u(x+ta)-u(x))|\dd t\dd x.
+\]
+Rotations of the reciprocal lattice will vary, so we state the uniform version.
+
+\begin{lemma}\label{finite}
+There is a finite list $\mathcal K\subset L_X^*\setminus\{0\}$ such that for every orthogonal $U$,
+\begin{equation}
+       \min_{w\in\rig}\|u-w\|_{L^1(Q)}
+                \le C\sum_{k\in\mathcal K} I_{Uk}(u),          \label{finiteeq}
+\end{equation}
+where $\rig$ is the space of $w(x)=v+Sx$ with $S$ skew.
+\end{lemma}
+\begin{proof}
+Include the basis and pair sums. For each of the $2^d$ open coordinate orthants choose $d$ lists of $d$ directions $Uk$ in that orthant, so that each list is a basis and \emph{every} choice of one direction from each list is a basis. For fixed $U$ this is possible by density of lattice directions, choosing them in general linear position. The choices continue to work on a neighborhood of $U$, with quantitative bounds on determinants and distance to the walls of the orthant. Use a finite cover of the orthogonal group and include all choices in $\mathcal K$.
+
+Suppose \eqref{finiteeq} fails. After subtraction of best rigid motions, normalization and passage to a subsequence take $U_j\to U_*$, $\|u_j\|_1=\dist_{L^1}(u_j,\rig)=1$ and the right side tending to zero. Use the same choices of lists throughout a subsequence, still valid at the limit. We show $u_j$ is precompact. Divide $Q$ at its center into $2^d$ parts and in each use the orthant of directions pointing towards the opposite part. There is a common $h>0$ so small that from any starting point in the part, $d$ successive steps of the form $ta$ in the chosen orthant with $0<t<h$ and $a$ in the chosen lists stay in $Q$.
+
+For a basis list of directions $a$ reconstruct $u_j(x)=\sum_a a^*(a\cdot u_j(x))$, where $a^*$ are its dual vectors. Replacing the terms $u_j(x)$ on the right by the averages of $u_j(x+ta)$ against a fixed smooth probability density supported inside $(0,h)$ costs $o(1)$ in $L^1$ on the part by the corresponding $I_a$. Repeat on the inner occurrences of $u_j$ with each successive list. Each error still tends to zero because for fixed preceding shifts the base variable is just translated and stays inside $Q$. After $d$ substitutions every term is a convolution of the zero-extended $u_j$ with a smooth kernel, restricted to the part, times a bounded matrix. Indeed the $d$ step parameters map to the displacement by a uniformly invertible linear map. The kernels and first derivatives are uniformly bounded. Thus these averages are precompact by equicontinuity, proving the claim on each part.
+
+
+Take a strong $L^1$ limit $u$. The integrals $I_a(u)$ are continuous jointly in $u$ and $a\ne0$, by approximation by continuous fields, translation invariance and boundedness of the step interval on compact direction sets away from zero. Thus $I_{U_* k}(u)=0$ for the selected frequencies. This gives $\partial_a(a\cdot u)=0$ distributionally by constancy along almost every chord. For the basis and pair sums, polarization gives $Eu=0$ where here $Eu$ denotes the symmetric gradient. Hence all second derivatives vanish by
+\[
+ \partial_i\partial_j u_k=\partial_i(Eu)_{jk}
+             +\partial_j(Eu)_{ik}-\partial_k(Eu)_{ij},
+\]
+so $u\in\rig$, contradicting the normalization.
+\end{proof}
+
+\section{Absorbing one rigid motion}
+
+Write $a_i=Uk_i$ and put $2\pi a_i\cdot u=\Im z_{k_i}$ on $Q$. Then $\|u\|_2\ll\sqrt E$ by \eqref{mul}, and for any fixed reciprocal vector $k$,
+\begin{equation}
+            \|z_k-1-2\pi\ii\,Uk\cdot u\|_1\ll_k E .           \label{linear}
+\end{equation}
+This holds on the basis by $|1-\Re z|=|1-z|^2/2$ for a unit phase. For other frequencies expand the finite product of basis phases and their conjugates, separating the constant and linear terms. The remaining terms are $O_k(\sum_i|z_{k_i}-1|^2)$ pointwise. By \eqref{var} and \eqref{linear}, $I_{Uk}(u)\ll_k E$. Indeed variation on a line bounds every difference on the chord up to null sets, and the length and step interval are bounded for the chosen directions. By Lemma~\ref{finite} take $w(y)=v+Sy$, $S$ skew, with
+\[
+              \|u-w\|_1\ll E,\qquad |v|+\|S\|\ll\sqrt E
+\]
+using equivalence of norms on $\rig$.
+
+Set $U'=\exp(-S/R)U$. Take $b'$ modulo $L_X$ satisfying on the basis
+\[
+      k_i\cdot(b'-b)-(U'-U)k_i\cdot x_B=-a_i\cdot v\pmod1 .
+\]
+Call the new placement $Y'=U'(X+b')$. With the \emph{same} choice of local phases as in \eqref{zk}, the new dephased characters and their approximants are
+\[
+  z'_k=m_k z_k,\qquad f'_k=m_k f_k,\qquad
+  m_k(y)=\exp\left(2\pi\ii[k\cdot(b'-b)-(U'-U)k\cdot x]\right).
+\]
+On the discarded part of the chart this simply defines new arbitrary multiplicative phases. By skew symmetry
+\[
+  R(U'-U)k\cdot y=Uk\cdot Sy+O_k(E),\qquad
+  R|(U'-U)k\cdot Uk|\ll_k E.
+\]
+Thus $m_k$ equals $\exp(-2\pi\ii\,Uk\cdot w)$ up to $O_k(E)$ and its derivative in the \emph{old} direction $Uk$ is $O_k(E)$. Equation \eqref{linear} and Lemma~\ref{variation} give
+\begin{equation}
+           \|f'_k-1\|_1+V_{Uk}(f'_k)\ll_k E.                 \label{both}
+\end{equation}
+
+\section{Thresholds in independent directions}
+
+For a function $g$ on the unit cube define
+\[
+           \Lev(g)=\int_0^\infty|\{y\in Q:|g(y)|>t\}|^{(d-1)/d}\dd t.
+\]
+We use the elementary inequalities $\Lev(g+h)\le2\Lev(g)+2\Lev(h)$ and
+\begin{equation}
+                \Lev(g)\le\|g\|_1^{(d-1)/d}\|g\|_\infty^{1/d} \label{holder}
+\end{equation}
+by the union bound and H\"older in $t$, respectively.
+
+\paragraph{Exceptional sets.}
+For each fixed $k$ we have
+\begin{equation}
+            \Lev(z'_k-f'_k)+\Lev(E_{m+30}(x))\ll_k E .         \label{noise}
+\end{equation}
+Here and below physical fields are pulled back to $Q$ before taking $\Lev$. For a fixed local sum the $L^1(Q)$ norm is at most $C E/R$ and the supremum at most $C R^{d-1}E$, so use \eqref{holder}. The indicator of $Z$ is handled by its volume bound. Outside $Z$ the exceptional frame indicator in \eqref{err} has integral at most $C E/R$ by \eqref{anglecost}. Moreover, if it is nonempty then $R^{d-1}E$ is bounded below by a fixed positive number. Indeed, along any unmarked chain,
+\[
+      D_C\ll (R^{d-1}E/l^{d-1})^{1/2} .
+\]
+Sum the successive orientation differences as in Lemma~\ref{angle}, now pointwise, using the additional $1/l$ factor. At the final cell the frame differs from the local fit by $O(D_C)$ everywhere, by choosing one good comparison point whose window covers the whole cell as in \cite[Section 5]{box}. This gives a pointwise angle bound $C(R^{d-1}E)^{1/2}$ outside $Z$. Thus \eqref{holder} applies to the indicator as well. This proves \eqref{noise} by \eqref{err}.
+
+\paragraph{Projection to lines.}
+Write $Z_*(y)=\max_i |z'_{k_i}(y)-1|$. On each of the $2^d$ parts of $Q$ from Lemma~\ref{finite}, choose $d$ reciprocal vectors $h_j$ so that every choice of one vector from each of
+\[
+               \{h_j,h_j+k_1,\ldots,h_j+k_d\}\qquad(1\le j\le d)
+\]
+gives independent directions after applying $U$, all pointing into the opposite orthant. The choices use only a fixed finite list, with quantitative determinant bounds. Indeed choose independent lattice directions strictly in the required orthant, then take large integer multiples to accommodate the additions. Compactness in $U$ gives the finite list as before. Let $\mathcal L$ be the combined list. At a point where $Z_*>t$ choose $i$ attaining this maximum. For each $j$ at least one of $h_j,h_j+k_i$ has phase error greater than $t/2$ by the product identity. Thus unless
+\[
+                 \max_{k\in\mathcal L}|z'_k-f'_k|>t/4
+\]
+there is a tuple of $d$ independent directions for which $|f'_k-1|>t/4$ at this point.
+
+For such a direction $Uk$ define $G_k$ on its orthogonal complement by integrating $|f'_k-1|$ along the chord and adding the total variation there. The integral of $G_k$ is $O(E)$ by \eqref{both}. The length of the chord through the chosen part of the cube is bounded below when measured in the full cube, by the inward choice. Hence $G_k$ at the orthogonal projection of our point is at least $c t$, outside null sets. For a fixed independent tuple this bounds the volume of the intersection by
+\[
+             C\prod_{k\ {\rm in\ tuple}}
+                      |\{G_k>c' t\}|^{1/(d-1)}
+\]
+with a smaller $c'>0$, by Loomis--Whitney in these coordinates. To see the version used here change variables by the matrix of directions. Each projection becomes deletion of one coordinate followed by an invertible linear change with controlled volume factors. For coordinate deletion the inequality for products of indicators follows by repeated H\"older. More explicitly integrate first in the last coordinate, applying H\"older with exponent $d-1$ to the $d-1$ factors that use it. Separate the last factor by H\"older with exponents $d-1$ and $(d-1)/(d-2)$ and apply the same inequality in dimension $d-1$ to the remaining functions. This proves the integral inequality for nonnegative factors with their $L^{d-1}$ norms, starting with Fubini in dimension two.
+
+Raise the volume bound to $(d-1)/d$. The product becomes a geometric mean bounded by the arithmetic mean. Sum the finitely many choices and integrate in $t$. The integral of the exceptional term costs $O(E)$ by \eqref{noise}. We conclude
+\begin{equation}
+                              \Lev(Z_*)\ll E.                  \label{end}
+\end{equation}
+
+\section{Returning to the site set}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We detail the local comparison for thresholds. Outside $Z$ and the exceptional frame set in \eqref{err}, suppose at $x=x_B+Ry$ that
+\[
+           \oc_m(P,Y';x)>t,\qquad E_{m+30}(x)\le c_0t,
+                 \qquad 0<t<1 .
+\]
+Then in a subset of volume at least $c_1$ of the physical unit ball about $x$ intersected with $B$ one has $Z_*>c_2t$ in rescaled coordinates. All three constants can be fixed positive.
+
+Indeed consider on that intersection the basis phase exponentials from the single local frame at $p(x)$, dephased by $U',b'$. They agree with the corresponding $z'_{k_i}$ to $O(c_0 t)$ by the fixed-distance comparison \cite[(3.2)]{box}. The frame chart is valid throughout by taking $\kappa$ and $c_0$ small. The maximum over these exponentials of their distances from one at $x$ plus the sizes of their phase gradients must exceed $c_3 t$ for a fixed $c_3>0$. Otherwise the gradients bound $\|U_p-U'\|$, and the phases at $x$ bound the label error modulo the period lattice by the inverse basis comparison. The placement at $p(x)$ then agrees with $Y'$ throughout the window to $O_m(c_3 t)$, and with $P$ to $O_m(c_0 t)$ by the fixed-ball comparison in \cite[Section 3]{box}, a contradiction for small constants. On the intersection an affine phase exponential of bounded slope has distance from one at least a constant times the sum of its central error and slope on a fixed positive volume. To verify this restrict to a coordinate orthant of radius $1/2$ about $x$ inside the cube. For small sums use the positive definite mean square of an affine function there and its trivial supremum bound. For sums away from zero use compactness, since an exponential identically one forces zero slope and central error. This gives the assertion after decreasing $c_0$.
+
+Fubini now bounds the volume fraction of the indicated points by $C|\{Z_*>c_2t\}|$ since each physical point has potential witnesses only within distance one. The discarded sets and larger local sums have $\Lev$ cost at most $C E$ by the proof of \eqref{noise}. Apply \eqref{end}, then multiply by $R^{d-1}$, proving \eqref{strong}.
+\end{proof}
+
+\newpage
+\section{Sharp exponent}
+For a single periodic model of separation two and covering radius less than four, insert a nonperiod translate of that model inside a cube of side $l$ and keep the original model outside the cube enlarged by two on each face. These two portions are separated but there may be holes in the intervening strip. To enforce covering radius at most six, add points if needed at distances greater than six from all existing points until this is impossible. Only a fixed-width bounded strip needs additions, and the number of additions is bounded by separation and volume. Local cost is $O(l^{d-1})$. On a concentric cube of side $R\ge4l$, for $l$ sufficiently large, every placement has error at least a fixed $c>0$ on volume at least $c l^d$, for sufficiently large fixed $m$.
+
+Here are details of the last assertion. Otherwise along a sequence $l\to\infty$ there would be placements with errors tending to zero in measure relative to $l^d$ on both the concentric cube of side $l/2$ and an exterior cube of that same size within distance $2l$ of the center, safely outside the strip. By Lemma 3 of \cite{box} on the exterior cube, the fitting orientation differs from the original one by $o(1/l)$ modulo symmetries. Matching at one point of small error there gives translation agreement modulo periods up to $o(1)$ after centering coordinates at the cubes' common scale, by the local basis comparison. The placement therefore agrees with the original on the inner cube up to $o(1)$ as well. This contradicts the positive periodic mean error against the chosen nonperiod translate. Thus replacing $d/(d-1)$ by a larger power in the estimate of the normalized norm by $C E$ is impossible as $l/R\to0$. This example applies to a Barnes--Wall model.
+
+\begin{thebibliography}{B}
+\bibitem{box} Project paper, \emph{One crystal on a large box},
+\path{followup/general16/localize/signed/relative/wall/flux/box/box.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,7 @@
 # A single crystal at each end
 
+**[One crystal on a single large box](box/README.md)** uses the fluxes in a different way to remove the logarithm in the deterministic problem too. It gives a quantitative result at the sharp exponent.
+
 [Seven-page proof](flux.pdf) · [LaTeX](flux.tex) · [Plan](plan.md) · [Periodization details](../wall.pdf) · [Sign question](../../README.md)
 
 **The logarithmic assumption for the wall theorem can be dropped entirely.** Use a packing of separation two and covering radius at most six. Its law is stationary under horizontal translations. For each site measure the disagreement with a fixed finite list of periodic models, in a large fixed ball and with independent choices of orientation and placement. Suppose the expected sum per unit horizontal area is finite through all heights.
@@ -13,6 +15,6 @@
 
 No computations enter. For a reciprocal frequency attach a local phase to each site using its fitted model and its place within the motif. Compare the phases near $x$ and $x+h$. Their local wave vectors $a,b$ have equal norm. Consequently the phase difference is constant in the direction $a+b$. Multiply the absolute chord error by that direction. This gives a vector field with zero divergence. Blending across sites produces an error of the order of the local mismatch at the two ends of the comparison.
 
-In Section 4 the expected vertical flux vanishes at infinity for each **fixed** shift. Integrating back gives an estimate **uniform in** that shift. For the infinite measure version, check integrability before differentiating in distributions. The higher codimension argument uses exactly that extension. The proof leaves the earlier deterministic box theorem unchanged.
+In Section 4 the expected vertical flux vanishes at infinity for each **fixed** shift. Integrating back gives an estimate **uniform in** that shift. For the infinite measure version, check integrability before differentiating in distributions. The higher codimension argument uses exactly that extension. This argument bypasses the deterministic box estimate. The two newer proofs above address it separately.
 
 The first version, Git commit `68ecc78e`, used the Helmholtz equation and gave a mean-square comparison. The current flux works directly with absolute error. Rebuild with two passes of pdfLaTeX. The arguments need independent review.

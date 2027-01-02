@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp interactions for arbitrary masses in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHARP INTERACTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+\newcommand{\refset}{\mathscr X}
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Sharp interactions for arbitrary masses\\[2pt]in dimension sixteen\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}A FINITE PENALTY FOR THE SIGNED ENERGY \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Consider sites and positive masses with both allowed to vary freely. We give a family of pair interactions with the exact Barnes--Wall lower energy bound. They have oscillating tails, and the same periodic optimizers as the even-distance packing problem. We allow arbitrarily large periods, no spacing condition and even diffuse mass. The key estimate is a comparison between a signed quadratic form and two nonnegative ones, one in physical space and the other in Fourier space. The Fourier cost needed in the proof is finite but not explicit. Removing that cost in one special case would prove ordinary sphere packing optimality.
+
+\section{Statement}
+
+Use the real radial Schwartz functions of \cite{mod,card}
+\[
+      M=2f/\pi,\qquad U(x)=\wh M(x/\sqrt2)/16,\qquad C(x),
+\]
+with Fourier kernel $\ed^{-2\pi\ii x\cdot\xi}$. All three have value one at zero and integral sixteen. We recall the needed properties in Section~\ref{inputs}. Put
+\[
+           c=45/128,\qquad P=C-(1-c)U .
+\]
+For a periodic, locally finite nonnegative Borel measure $\mu$ of period volume $V$ and mass $m$ per cell write
+\[
+ H[\mu]=\int_{\rm cell}\int_{\R^{16}} H(x-y)\,d\mu(y)\,d\mu(x),\qquad
+ B=\sum_{x\ \mathrm{in\ cell}}\mu(\{x\})^2.
+\]
+Only atoms enter $B$. Use half-open cells and allow signed periodic measures in the bracket as well. With uniform background $\bg=dx/16$ define
+\[
+ \delta=\mu-\bg,\qquad F=P[\delta],\qquad
+ S=U[\mu]-B\ge0,\qquad Q=M[\delta]\ge0.
+\]
+Here $U\ge0$ and $\wh M\ge0$.
+
+\begin{theorem}\label{main}
+For every $\eps>0$ there is $T_\eps<\infty$ such that
+\begin{equation}\label{target}
+                  \boxed{\quad |F|\le\eps S+T_\eps Q\quad}
+\end{equation}
+for every such $\mu$, uniformly in the periods.
+\end{theorem}
+
+\newpage
+\section{An exact family and the open endpoint}
+
+We call the periodic packing measures of number density $1/16$, unit masses and even squared distances between distinct sites the \emph{references}. They include Barnes--Wall and nonlattices. As usual the minimum distance must be at least two.
+
+\begin{cor}\label{sharp}
+For every $\alpha>0$ and all sufficiently large finite $t$ depending on $\alpha$, set
+\[
+           K=C-(1-c-\alpha)U+t M .
+\]
+Then every periodic nonnegative measure satisfies
+\begin{equation}\label{family}
+          \boxed{\qquad K[\mu]-\alpha B\ \ge\
+                          16(c+t)m^2/V.\qquad}
+\end{equation}
+For nonzero mass equality holds exactly at positive multiples of references. In particular the coefficient on the right is best possible.
+\end{cor}
+\begin{proof}
+Normalize $m=V/16$ by multiplying the masses, which scales both sides quadratically. The difference in \eqref{family} is then
+\[
+          F+\alpha S+tQ\ \ge\ (\alpha/2)S+(t-T_{\alpha/2})Q .
+\]
+Use $t>T_{\alpha/2}$. Simultaneous vanishing of $S,Q$ characterizes the references by Section~\ref{inputs}.
+\end{proof}
+
+The value charged for an atom interacting with itself is $K(0)-\alpha=c+t$. At $\alpha=1-c$ the assertion sought at $t=0$ is
+\begin{equation}\label{wish}
+         C[\mu]-(1-c)B \ \ge\ 16c m^2/V .
+\end{equation}
+Since $C(x)\le0$ at $|x|\ge2$, unit masses in a packing would then give $m\le V/16$. This would bound arbitrary packing density by periodic approximation. A uniform squared dilation of Barnes--Wall changes $C[\mu]-(1-c)B-16c m^2/V$ to first order by zero, and this fixes the diagonal value $c$ \cite{law}. There is a local proof of \eqref{wish} near the references \cite{elastic}.
+
+\medskip
+The penalty in \eqref{family} cannot simply be ignored. On squared distances in $(6,8)$, for instance, $M$ is positive. We will also see that $T_\eps$ in \eqref{target} must tend to infinity as $\eps\to0$. The one-sided problem at $\alpha=1-c$ remains open. This paper gives no improvement to the numerical upper bound for ordinary sphere packings.
+
+\medskip
+For small $\alpha>0$, the conclusion is a crystallization statement for a kernel with a small downward jump on the diagonal. The Fourier transform of its smooth part can change sign even arbitrarily far along the family as $t$ grows.
+
+\newpage
+\section{Inputs and normalization}\label{inputs}
+
+By Theorem 3 of \cite{mod}, $\wh M$ is positive except at squared frequencies $2,3,\ldots$, where it has double zeros. The function $M(\sqrt s)$ has simple zeros at $4,6,\ldots$ and has the sign of $-\sin(\pi s/2)$ for $s>2$. Thus $U$ is positive except at the even squared lengths from four on, with double zeros there. Its Fourier transform
+$\wh U(\xi)=16 M(\sqrt2\,\xi)$ has simple zeros at squared frequencies $2,3,\ldots$.
+
+The signed cardinal function is $C=U-K_{\rm vis}/(24\pi)$ with $K_{\rm vis}$ of \cite{vis}. By Proposition 3 of \cite{card}, $C(\sqrt s)$ vanishes simply at four with derivative $-1/6144$ in $s$, and doubly at all even $s\ge6$. Its Fourier transform has simple zeros at squared frequencies $2,3,\ldots$. In particular
+\begin{equation}\label{contact}
+ P(0)=c,\qquad P(x)=0\ \ (|x|^2=4,6,\ldots),\qquad
+ \nabla P(x)=
+ \begin{cases}-x/3072& |x|^2=4,\\0& |x|^2=6,8,\ldots.\end{cases}
+\end{equation}
+
+Write $X$ also for the measure of unit atoms on a reference. For every reference
+\begin{equation}\label{reference}
+       C*X=U*X=1,\qquad
+       \sum_{\substack{y\in X\\|y-x|=2}}(y-x)^{\otimes2}
+                           =1080 I\quad(x\in X).
+\end{equation}
+Indeed, equality in the periodic bound with $M$ restricts all nonzero visible frequencies to the squared radii $2,3,\ldots$. The contact shell has $4320$ members and is a spherical two-design by the shell calculation in \cite[Section 3]{shear}. We use the recognition theorem in \cite{card}: a nonempty separated unit-weight set with $C*X=1$ is a reference. Up to isometry there are finitely many rooted references by \cite{mod}. All have covering radius at most two by the sign of $C$. Here separated always means by at least two.
+
+The two nonnegative costs vanish on references. Conversely $Q=0$ forces $m=V/16$ and $U*\mu=C*\mu=1$ by the Fourier coefficients. Also
+\begin{equation}\label{nonnegative}
+ S=\int_{\rm cell}\big((U*\mu)(x)-\mu(\{x\})\big)\,d\mu(x).
+\end{equation}
+If $S=0$ too, all mass is in unit atoms, and distinct atoms have even squared distances from four on. This gives exactly the references, without an a priori separation condition.
+
+\newpage
+\subsection*{Control of both fields}
+There exists $K_0<\infty$ such that
+\begin{equation}\label{multiplier}
+  (1+|\xi|^2)^9\big(|\wh C(\xi)|^2+|\wh U(\xi)|^2\big)
+                          \le K_0\wh M(\xi) .
+\end{equation}
+The zero multiplicities suffice on bounded sets. We include the elementary estimates at infinity. For $s=|\xi|^2>1$ the Laplace formulas of \cite{color,card} give
+\begin{align*}
+ \wh M(\xi)&=(8/\pi)\sin^2(\pi s)\int_0^\infty \psi(\ii v)\ed^{-\pi s v}\,dv,\\
+ (\wh U(\xi),\wh C(\xi))&=-\tfrac{64}{\pi}\sin(\pi s)
+             \int_0^\infty (L(v),L(v)-\beta(v)/6)\ed^{-2\pi s v}\,dv.
+\end{align*}
+Both kernels in the second line are positive, with the latter smaller, and
+\[
+ \psi(\ii v)\sim \tfrac83 v^6\ed^{-\pi/v},\qquad
+ L(v)\sim \tfrac{512}3 v^6\ed^{-\pi/(4v)},\qquad
+ \beta(v)\sim 6L(v)\qquad(v\downarrow0).
+\]
+For the first equivalent use $\psi/J\to1/6$ in \cite{card} and the inversion of the theta constants in $J$. For the others write $\theta_3(-1/2+\ii/(4v))^4=A-\ii D$. Then $A\to1$, $D\sim8\ed^{-\pi/(4v)}$. The formulas there are
+\[
+ L(v)=64v^6\,\frac{D-A\arg(A+\ii D)}{D^2(A^2+D^2)},\qquad
+ \beta(v)=64v^6\,\frac{2D}{(A^2+D^2)^2}.
+\]
+Use the cubic term in the arctangent series.
+
+The first integral has a lower bound of order $s^{-4}\exp(-2.1\pi\sqrt s)$ for large $s$, by restricting to $[1,1.1]/\sqrt s$. The second is bounded above in absolute value by a constant times $\exp(-\pi\sqrt{2s})$ by $1/(4v)+2sv\ge\sqrt{2s}$ on $0<v<1$. The discarded upper tail here is exponentially small in $s$ by convergence at $s=2$. This proves \eqref{multiplier}. The ratio $\wh C/\wh U$ with the common sine removed tends to zero at infinity. Indeed $(L-\beta/6)/L\to0$ at zero, and every fixed neighborhood of zero eventually dominates the positive Laplace integral for $L$.
+
+Consequently $P$ has simple Fourier zeros at all sufficiently large integer squared radii. This last property also explains a limitation of \eqref{target}, discussed in Section~\ref{lower}.
+
+\newpage
+\section{Measuring local errors}\label{loc}
+
+Here is the plan for the proof. Put $p=P*\delta$, so that
+\[
+                        F=\int_{\rm cell} p\,d\delta .
+\]
+In regions far from a reference, $p$ itself is controlled by the Fourier cost. Near a reference, a bound linear in $p$ could lose an entire power of the error. We prove that the local error of the atomic pattern is controlled linearly by local versions of $S$ and $\sqrt Q$. Then we cancel the first variation of $F$ by moving contributions between sites. The cancellation uses exactly the value $c$ in \eqref{contact}.
+
+\medskip
+Let $W=C*\mu$, $Z=U*\mu$, and define a positive periodic measure and a nonnegative function by
+\[
+ d\sigma(x)=(Z(x)-\mu(\{x\}))\,d\mu(x),\qquad
+ e(y)=\sum_{j=0}^9\big(|\nabla^j(W-1)|^2+|\nabla^j(Z-1)|^2\big)(y).
+\]
+With $h(x)=(1+|x|)^{-80}$ set
+\[
+           s=h*\sigma,\qquad q=(h*e)^{1/2},\qquad A=s+q.
+\]
+We have
+\begin{equation}\label{budget}
+   \int_{\rm cell}s\,dx\ll S,\quad \int_{\rm cell}q^2\,dx\ll Q,\quad
+   A(y)\le (1+|y-z|)^{80} A(z).
+\end{equation}
+The first two assertions use \eqref{nonnegative}, Parseval on the period torus and \eqref{multiplier}. The last assertion holds also for $s,q$ separately by the triangle inequality. If $A$ ever vanishes, $\mu$ is a reference. We assume otherwise. Throughout, implied constants are independent of $\mu$ and its periods.
+
+Split $\mu=\heavy+\light$ at atom mass $1/2$, putting all atoms of at least that mass in $\heavy$ and all the rest, including any diffuse mass, in $\light$. Write $Y=\supp\heavy$. For every fixed $R>0$ the following estimates hold in the ball $B_R(z)$ with constants depending on $R$:
+\begin{align}
+  \sup_{B_R(z)}(|W-1|+|Z-1|+|p|)&\ll_R q(z),\label{field}\\
+  \mu(B_R(z))+\#(Y\cap B_R(z))&\ll_R 1+q(z),\label{mass}\\
+  \light(B_R(z))&\ll_R s(z)+q(z)^2,\qquad
+               \light(B_R(z))\ll_R A(z),\label{dust}\\
+  |b_x-1|&\ll_R A(z)\qquad(x\in Y\cap B_R(z)).\label{atom}
+\end{align}
+Here $b_x=\mu(\{x\})$. Indeed local Sobolev embedding of order nine gives \eqref{field}, and $U$ is nonnegative and positive near zero, giving \eqref{mass} by a finite covering. If $q(z)$ is small, $Z\ge3/4$ on the ball, so $\sigma$ pays for at least one quarter of the light measure. Otherwise use \eqref{mass}. Finally $b_x|Z(x)-b_x|\le\sigma(\{x\})$ gives \eqref{atom}.
+
+\newpage
+\section{The linearized observation on a reference}\label{observe}
+
+\begin{lemma}\label{null}
+Let $X$ be a reference and let $u_x\in\R^{16}$ grow at most polynomially on $X$. If
+\begin{equation}\label{silent}
+                 \sum_{x\in X}u_x\cdot\nabla U(z-x)=0
+                      \qquad(z\in\R^{16}),
+\end{equation}
+then $u_x=v+Bx$ for a constant vector $v$ and a skew-symmetric $B$.
+\end{lemma}
+\begin{proof}
+Differentiate at each $y\in X$. The identity $U*X=1$ gives
+\[
+             \sum_{x\ne y}\nabla^2 U(y-x)(u_x-u_y)=0.
+\]
+Every displayed matrix is a strictly positive multiple of $(y-x)^{\otimes2}$ by the double zeros of $U$. The coefficients decrease rapidly. Choose a full period lattice $\Lambda$ of $X$ and write $X=\bigcup_i(x_i+\Lambda)$.
+
+Take the discrete Fourier transform of this system on $\R^{16}/\Lambda^*$ in the sense of distributions, one vector component for each site class. The matrix multiplier is smooth. Up to overall sign its Hermitian quadratic form at a character $\chi$ is
+\[
+    \tfrac12\sum_{i,j,\ell}
+       \big(\chi(\ell)z_j-z_i\big)^*\,\nabla^2 U(x_j+\ell-x_i)
+                            \big(\chi(\ell)z_j-z_i\big)
+\]
+where $\ell\in\Lambda$ and the zero displacements are omitted. Its kernel consists of fields $u_{x_i+\ell}=\chi(\ell)z_i$ preserving every squared distance to first order. Such fields are rigid even over $\mathbb C$. Indeed the values on an affine basis determine one infinitesimal isometry by the equations on that basis, then the remaining values are forced by their equations against the basis. Boundedness forces the skew part to vanish. Thus the symbol is invertible off the trivial character, where its kernel consists precisely of common translations.
+
+By local inversion all component distributions are supported at the trivial character. They are finite sums of derivatives of a point mass, so on each class the field is polynomial in the site coordinates. In the system the coefficients of highest degree belong to the kernel at the trivial character. Thus the top homogeneous part $T(x)$ of degree $k$ is common to all classes. If $k=0$ we are done.
+
+
+Take now the ordinary Fourier transform of \eqref{silent}. Near any nonzero visible frequency $\xi_0\in\Lambda^*$, the vector transform of $\sum_x u_x\delta_x$ is a nonzero common scalar times $T(\partial_\xi)\delta_{\xi_0}$ plus derivatives of order below $k$. This follows by transforming the polynomial times each periodic comb. The homogeneous variable in $T$ uses the actual Euclidean coordinates, so the common scalar includes $(-2\pi\ii)^{-k}$. Pair this vector distribution with the multiplier $\xi\wh U(\xi)$. Its value at $\xi_0$ is zero and its derivative is a nonzero multiple of $\xi_0\otimes\xi_0$ by the simple Fourier zero. The order $k-1$ terms in the product must vanish, which reads
+\[
+                     \xi_0^t(DT(x))\xi_0=0
+                       \quad\text{as a polynomial in }x.
+\]
+Every reciprocal direction has a visible multiple. Indeed along integer multiples the finitely many phases of the $x_i$ return simultaneously arbitrarily close to one by compactness of the torus. By density of reciprocal directions $DT$ is skew everywhere. Commuting second derivatives and using skew symmetry gives $D^2T=0$, so $k=1$ and $T$ is an infinitesimal rotation. It satisfies \eqref{silent} by rotating the whole reference in its partition of unity. Subtract it to reduce to the constant case.
+\end{proof}
+
+\section{Matching on large balls}\label{match}
+
+Use clipped distance functions $d_Y(w)=\min(4,\dist(w,Y))$, including the value four for the empty set. For fixed sufficiently large $r$ define
+\[
+    D_r(z)=\min\left(1,\inf_X\sup_{w\in B_r(z)}
+                                      |d_Y(w)-d_X(w)|\right)
+\]
+where $X$ ranges over all placements of all references. This family is compact in the topology of local convergence by the finite list and periodicity. We need
+\begin{theorem}\label{linear}
+\[ D_r(z)\ \ll_r\ A(z). \]
+\end{theorem}
+
+First note the qualitative assertion. Along a sequence with $A(0)\to0$, \eqref{mass} gives local compactness of the measures with a uniform polynomial bound at infinity. Pass to a vague limit. In every fixed ball the light mass vanishes by \eqref{dust}, and all heavy masses approach one by \eqref{atom}. Distinct heavy sites cannot coalesce since $U$ is positive near zero and $\sigma$ tends to zero locally. Indeed every limiting distance of two such sites has to be a zero of $U$. The limit thus consists of unit atoms with all mutual squared distances even and at least four. By rapid decay, both limiting fields equal one everywhere. Hence the limit is a reference. It follows also that throughout sufficiently small $A$, say in a fixed ball around a point of small $A$, the heavy sites have spacing at least $3/2$ and covering radius at most three on a smaller ball.
+
+\subsection*{What the linear estimate rules out}
+Merely using the positive field $Z$ at the heavy sites and the double zeros of $U$ bounds each short radial error by order $\sqrt A$. This is insufficient here. An error quadratic in that estimate could consume a fixed fraction of $S$. We need the coefficient of $S$ to be arbitrarily small. Observing the field also between the sites will give order $A$ instead.
+
+\newpage
+\subsection*{Consistency of identifications}
+
+We give details on how the errors on a fixed ball can be propagated. This is a version of the argument of \cite[Lemma 4]{signed}. Only the heavy sites are labeled. Suppose at the origin we have $0<\tau\ll1$ and, for fixed $m_0\ge80$,
+\begin{equation}\label{slow}
+    D_r(w)+A(w)\le 2\tau(1+|w|)^{m_0}.
+\end{equation}
+For $R=\tau^{-1/(4(m_0+4))}$, we may use the minimizing reference $X$ at zero to label the heavy sites throughout $B_R(0)$ with a margin of two at the boundary. In these coordinates
+\begin{equation}\label{matched}
+                x\in X\ \longmapsto\ x+u_x\in Y,\qquad
+                |u_x|\ll\tau(1+|x|)^{m_0+2}.
+\end{equation}
+Here and below a matching on a ball with margin means that all labels and all sites in the smaller ball are accounted for. The two sets of paired points need not cut the boundary at the same place.
+
+To verify this choose a fixed recognition radius $l$. Two rooted references agreeing through $l$ agree everywhere, and the same is true of an isometry identifying the patches. Indeed the finite rooted list admits only finitely many matches once the patch spans affinely, since one can follow an affine basis, and any nonextending match is eventually excluded. Use a radius off the distance spectrum, so small errors cannot change the cutoff when rooted at a matched site. For sufficiently close matches, the resulting identification of labels is still exact and unique. This follows by taking a convergent subsequence of the isometries on the finite list, with distinct sites well separated. The exact isometry differs from the approximate one by $O(\text{error})$ on the fixed patch by solving on an affine basis.
+
+Choose $r$ much larger than $l+20$. In the ball of radius $2R+r$ use local charts of radius $r$ centered at grid points of the unit cubic grid. Small $D_r$ gives a unique point-to-label correspondence on the ball of radius $r-5$ in a chosen chart, by evaluating clipped distances at the sites and labels themselves. The preceding spacing and covering assertions apply uniformly here. Charts at neighboring grid points agree up to a unique exact isometry of references, identified on their overlap about a common matched site. The same holds around a grid square since all four charts share such a patch. Consequently their exact identifications compose consistently on a grid box containing $B_R$ if the box stays in the chart region. Equivalently, use coordinate paths to grid points of norm $\le R+5$. Exchanging neighboring coordinate steps uses only grid squares in that region enlarged by a fixed constant. Paths with a backtracking pair can cancel it. This supplies consistent labels without going outside $2R$.
+
+
+After these identifications, the isometries placing neighboring charts in physical space differ in linear part by $O(\tau(1+j)^{m_0})$ along paths of length $O(1+j)$ to distance $j$. Their translation discrepancy in coordinates about the common label has the same bound. In coordinates about the origin it costs another factor $O(1+j)$: the label used for each step is a bounded label distance from that for the previous step. Summing these bounds proves \eqref{matched}. In particular the position errors are uniformly small out to the stated radius. If we start instead at a nearby center, the labelings agree on a common smaller ball up to a single exact reference isometry. To see this, identify the two central overlaps first, then use separation and the small placement errors on the common ball. For centers a bounded distance apart the two placing isometries, after identification, differ by $O(\tau)$ on any fixed ball, hence by $O(\tau(1+j))$ at distance $j$.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{linear}]
+If it fails, translate a sequence so $D_r(0)/A(0)$ tends to infinity. In each pattern maximize
+\[
+                        D_r(w)/(1+|w|)^{100}
+\]
+over $w$. The maximum exists by continuity and decay. At a maximizer the ratio to $A$ is still at least that at zero by \eqref{budget}. Translate this maximizer to zero and put $\tau=D_r(0)$. Then $A(0)=o(\tau)$, $\tau\to0$ by the qualitative result, and \eqref{slow} holds with $m_0=100$. Use \eqref{matched}.
+
+By moving coordinates a bounded amount and rotating we may fix the reference $X$ along a subsequence. Indeed choose a nearest label as origin of reference coordinates and use the finite list. The original observation ball stays bounded. By diagonal extraction $u_x/\tau$ converges at every label to a field $v_x$ of polynomial growth. Divide $Z-1$ by $\tau$. By \eqref{field} this tends to zero locally uniformly. The limit obtained by termwise differentiation is
+\[
+                   -\sum_{x\in X}v_x\cdot\nabla U(\,\cdot-x).
+\]
+Here are details on the tails. In unit balls about $w$ the mass error in the light part is $O((1+|w|)^{80} A(0))$ by \eqref{dust}, and the same holds for each heavy weight error by \eqref{atom}. There are boundedly many labels per unit ball. On the matched part, divided displacement errors obey \eqref{matched} and all kernel derivatives are rapidly decreasing. Beyond radius $R-O(1)$ both sums before division are $O_N(R^{-N})$ for every $N$ by \eqref{mass} and \eqref{budget}. This is sufficient since $R$ is a fixed positive power of $1/\tau$.
+
+Lemma~\ref{null} now makes $v$ rigid. Applying the translation and rotation with that infinitesimal motion times $\tau$ to the reference improves the distance-function match on the fixed observation ball to $o(\tau)$. This contradicts the definition of $\tau$.
+\end{proof}
+

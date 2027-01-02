@@ -1,5 +1,7 @@
 # Global bounds for the smooth interaction
 
+**[Sharp bounds with a Fourier penalty](price/README.md)** for arbitrary nonnegative measures, [ground states](free/README.md) and an [exact reformulation by clipping](level/README.md) follow the estimates below.
+
 [Seven-page draft](global.pdf) · [LaTeX](global.tex) · [Plan](plan.md) · [Rigorous checker](check.py) · [Inputs](small.txt) and [second input](large.txt) · [Log](check.log) and [finer log](strict.log)
 
 Take the [cardinal function](../../cardinal.pdf) with $C(0)=1$ and integral 16. Use $c=45/128$ on the diagonal instead of one, keeping $C(y-x)$ for every interaction of distinct sites. In one cell of volume $V$ the sharp target for the energy of arbitrary nonnegative masses of total mass $M$ is $(45/8)M^2/V$. The inner sum includes all images in other cells. The [local theorem](../elastic/full/README.md) applies near every known periodic even optimum.

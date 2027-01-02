@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 09:52 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 10:38 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** Resume the [global energy question](defect/cardinal/inverse/global/plan.md). Seek necessary conditions on a bulk counterexample, including one where the positions and weights are free. The [four-point experiment](READER10.md) led to two all-range limitations on low angular degrees. Keep unrestricted quadratic counts in view, particularly [two-shell harmonic tests](uniqueness/torus/axes/tenth/README.md). Pause the low-degree midpoint fits.
+**Current decision.** [The signed interaction with a finite Fourier penalty](defect/cardinal/inverse/global/price/README.md) is sharp unconditionally for all nonnegative measures. The main question is the smallest admissible penalty when the diagonal adjustment is $1-c$. If it is positive, what configurations force it? Look for an extremizer in the space of measures of local deviations, allowing defects of zero spatial density. Seek a contradiction from their first and second variations. Measure the effect of constraints such as uniform dilations, individual mass changes and replacement by a reference at random phase. The exponent in the small-diagonal-adjustment estimate is secondary unless it opens a way to remove the penalty.
+
+**Previous decision.** Resume the [global energy question](defect/cardinal/inverse/global/plan.md). Seek necessary conditions on a bulk counterexample, including one where the positions and weights are free. The [four-point experiment](READER10.md) led to two all-range limitations on low angular degrees. Keep unrestricted quadratic counts in view, particularly [two-shell harmonic tests](uniqueness/torus/axes/tenth/README.md). Pause the low-degree midpoint fits.
 
 **Previous decision.** Following [the tenth reader note](READER10.md), prioritize a numerical four-site test coupling neighborhoods. First pin down the relationship between Euclidean moment laws and finite graphs at exactly the same order. Distinguish genuine upper bounds using finitely many tests, lower bounds from feasible data and mixed truncations useful for diagnosis only. Keep the energy route as a second line.
 

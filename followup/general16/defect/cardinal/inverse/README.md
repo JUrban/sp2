@@ -1,5 +1,7 @@
 # Interpolating on an arbitrary packing
 
+**[Global estimates](global/README.md)** improve the normalized spectral bound to one half at the endpoint $128/45$. A [sharp family of interactions](global/price/README.md) holds on arbitrary nonnegative measures in dimension sixteen. It includes a finite additional term that still obstructs an ordinary sphere packing bound.
+
 [Seven-page draft](inverse.pdf) · [TeX](inverse.tex) · [Plan](plan.md) · [Input kernel](../cardinal.pdf)
 
 A uniform estimate in dimension sixteen without a periodicity, arithmetic or structural assumption. For any packing $P$ of minimum separation two, the signed cardinal function $C$ satisfies

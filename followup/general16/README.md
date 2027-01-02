@@ -1,5 +1,9 @@
 # General sphere packing in dimension sixteen
 
+**[Sharp interactions for arbitrary masses](defect/cardinal/inverse/global/price/README.md)** · [18-page proof](defect/cardinal/inverse/global/price/price.pdf). For any positions and positive masses with arbitrary periods, a family of kernels gives the exact Barnes–Wall energy bound. This includes diffuse measures. The proof uses the field between the sites and a cancellation of the first variation. At separation two the extra positive overlap is controlled by the Fourier error alone. The unknown penalty on that error prevents a sharp ordinary packing bound. The [general upper bound](tapered/README.md) remains **0.022327639050894**.
+
+**[Packing as a nonlinear integral inequality](defect/cardinal/inverse/global/level/README.md)** · [Global energy bounds](defect/cardinal/inverse/global/README.md) · [Free ground states](defect/cardinal/inverse/global/free/README.md). The true packing density in centers equals a supremum over smooth compactly supported densities. In dimension sixteen the required sign and a stronger signed interaction conjecture are both open.
+
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
 **[A rotation average can hide a negative square](uniqueness/torus/axes/halfway/README.md)** · [Seven-page proof](uniqueness/torus/axes/halfway/halfway.pdf). Pair squares quadratic in direction at the midpoint, at arbitrary ranges and even in conjunction with the full marked test through six, still admit a formal density over 1.001129 times Barnes–Wall. The obstruction requires mixing orientations for this particular example.

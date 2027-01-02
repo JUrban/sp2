@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A quadratic estimate for the density of sphere packings in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}QUADRATIC ESTIMATE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\wb}{\widetilde}
+\newcommand{\Ga}{\mathcal R}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\Ann}{\mathcal A}
+\newcommand{\prc}{\mathcal U}
+\newcommand{\tilA}{\widetilde A}
+\newcommand{\tilZ}{\widetilde Z}
+\newcommand{\Sm}{\mathcal S}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A quadratic estimate for the density of\\[3pt]
+sphere packings in dimension sixteen}\\[7pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+In dimension sixteen we bound the excess of center density over
+$1/16$ by a weighted mean square of the errors in rounding squared
+distances to even integers. The weight may be any fixed inverse
+power above the dimension. The same cost controls the mean
+stretch of the contacts, signed errors on each shell, changes
+in all fixed shell populations and a positive spectral term.
+The comparison holds globally, with no prescribed nearby
+reference packing, and uses moments only through order four.
+It does not exclude packings with a substantial rounding error.
+\end{abstract}
+
+\section{Main statements}\label{statement}
+
+Consider a stationary packing of minimum distance two in
+$\R^{16}$ with number density $\rho>0$. This includes every
+periodic packing under uniform random translation. Write
+$\eta=\delta_0+\nu$ for the mean site count from a typical site,
+including itself. The reference $\eta_*$ is the rotation average
+of the comb of the Barnes--Wall lattice $B$ of covolume sixteen.
+Put $\rho_*=1/16$, $I_j=\{x:2j-1\le |x|^2<2j+1\}$, and
+\begin{gather*}
+ d(x)=|x|^2-2\lfloor(|x|^2+1)/2\rfloor,\qquad
+ X_j=\eta(I_j),\qquad X_j^*=\eta_*(I_j),\\
+ b_j=\int_{I_j}d(x)\dd\eta(x),\qquad
+             \lambda=\frac{b_2}{4\cdot4320}\ge0 .
+\end{gather*}
+Thus $X_2^*=4320$. The one-sided sign of $b_2$ uses separation.
+Define for any fixed $k>16$
+\begin{equation}\label{Q}
+  Q=\int (1+|x|)^{-k} d(x)^2\dd\eta(x),\qquad
+         \prc=Q+(1-16\rho)_+.
+\end{equation}
+Use the band function $f$ in \cite{band,reverse}, normalized to
+$f(0)=1$. With the Fourier transform of phase $-2\pi i x\cdot\xi$
+set
+\begin{equation}\label{E}
+   S=\mh\eta-\rho\delta_0\ge0,\qquad
+   \Sq=\int\mh f\dd S\ge0,\qquad H=Q+\Sq .
+\end{equation}
+
+\begin{theorem}\label{main}
+There are finite constants depending only on the indicated
+parameters such that
+\begin{align}
+  (16\rho-1)_+ +\Sq+b_2 &\le C_k Q+C_k(1-16\rho)_+,
+                                                        \label{main1}\\
+            |X_j-X_j^*|+|b_j|&\le C_{k,j}\prc\qquad(j\ge2).
+                                                        \label{main2}
+\end{align}
+In particular every packing at or above the target density
+satisfies
+\begin{equation}\label{global}
+  16\rho-1+\Sq+\int_{4\le|x|^2<5}(|x|^2-4)\dd\eta(x)
+                                                  \le C_k Q .
+\end{equation}
+The same statements hold under the formal fourth-order moment
+assumptions of Section~\ref{inputs}.
+\end{theorem}
+
+For example, the density of unit balls under these assumptions
+is at most $\pi^8/(16\cdot8!)$ times $1+C_k Q$. No cutoff,
+bound on the errors, or assumed values of the contact count
+are needed. The constants are not optimized or evaluated.
+Some other consequences are given at the end of the paper.
+
+The argument proves a single signed estimate that still sees
+a uniform dilation. Write
+\[
+  \Ga=Q^{1/4}H^{3/4},\qquad
+       A(dx)=d(x)\eta(dx),\qquad A_*(dx)=|x|^2\eta_*(dx).
+\]
+Thus $Q\le\sqrt{QH}\le\Ga\le H$.
+
+\begin{theorem}\label{signed}
+Let $\Phi$ be radial Schwartz. Suppose $\mh\Phi$ has double
+zeros at squared radii $2,3,\ldots$ and for some $c>\pi$
+its derivatives of each fixed order are bounded by
+$\pol(|\xi|)e^{-c|\xi|}$. Then
+\begin{align}
+    \big|A(\Phi)-\lambda A_*(\Phi)\big|&\ll_{k,\Phi}\Ga,
+                                                        \label{signed1}\\
+               |16\rho-1+\Sq+8\lambda|&\ll_k\Ga .
+                                                        \label{signed2}
+\end{align}
+\end{theorem}
+
+For $B$ dilated by a factor $\sqrt{1+t}$ with small $t>0$,
+$\lambda=t$ and $16\rho=(1+t)^{-8}$. Here $Q=O(t^2)$
+if $k>20$ and $\Sq=O(t^2)$ by Poisson summation and the
+double zeros. This checks the sign and factor of eight.
+The earlier asymptotic result \cite{variation} has a finite
+form with arbitrarily small linear cost plus a quadratic cost.
+The purpose of the present argument is to remove the linear
+cost altogether.
+
+\section{Inputs at order four}\label{inputs}
+
+We use exactly the moment assumptions of \cite{opposition}.
+Stationary symmetric nonnegative factorial measures through
+order four have polynomial growth, intensity $\rho$ and support
+on mutual separation at least two. Expectations expand products
+by identifying equal sites and using these measures for distinct
+sites, with $\EE 1=1$. Require positivity on squares of
+expressions of degree at most two in the sites, allowing arbitrary
+pair weights. At a root $0$ and at almost all pairs of marks
+$0,x$ require positivity on squares of affine linear counts in
+the other sites. We use complex absolute squares by linearity.
+All relative measures may be averaged over rotations, as we
+do throughout. This preserves the hypotheses and all assertions.
+
+Write $\EE_0$ for expectation per root and $\EE_x$ for the
+two-mark expectation, including the convention at $x=0$.
+Counts include the marks. Let $\TT$ be the measure of rooted
+triangles with repetitions,
+\[
+ \EE_0\sum_{x,y}h(x,y)=\int h\dd\TT,\qquad
+ \EE_0\sum_x g(x) F_x=\int g(x)\EE_x F_x\dd\eta(x).
+\]
+The second formula is used for fields $F_x$ of degree at most
+two after marking. One can reanchor any tuple. Write $N_g$
+for $\sum_w g(w)$ and
+\[
+                 V_r(F)=\int_{|x|\le r}\EE_x|F|^2\dd\eta(x)
+\]
+for a field at the marks. We recall the following estimates.
+
+\begin{enumerate}
+\item A count in a set of diameter less than two is idempotent.
+At either one or two marks the first and second moments of a
+count in a ball of radius $r$ are $O((1+r)^{16})$ and
+$O((1+r)^{32})$ by partition and Cauchy. At these marks
+\begin{equation}\label{cell}
+   \EE'\left|\sum_w g(w)\right|^2\ll
+                   (1+r)^{16}\EE'\sum_w|g(w)|^2
+\end{equation}
+for weights in such a ball, possibly depending on the marks.
+On tuples of diameter $O(r)$ and size at most four, the
+integrated cost per root of $d(u-v)^2$ on any one edge is
+$\ll\pol(r) Q$, by reanchoring at that edge. Here and below
+$\pol$ denotes a constant times a fixed positive power of one
+plus its arguments, with constants and powers allowed to depend
+on $k$.
+
+\item We have $f(\sqrt{2j})=0$ for $j\ge2$,
+$\mh f(0)=16$ and $\mh f\ge0$ with zeros precisely on
+$\Sigma=\{\xi:|\xi|^2=2,3,\ldots\}$, all double.
+Fourier pairing gives
+\begin{equation}\label{basic}
+       16\rho-1+\Sq=\int f\dd\nu=O_k(\sqrt Q).
+\end{equation}
+For the last bound use the zeros, Schwartz decay, and Cauchy.
+Hence $H$ is bounded and $|\rho-\rho_*|\ll\sqrt H$.
+
+\item The sampling lemma \cite[Lemma 3]{opposition} gives
+\begin{align}
+ V_r(N_g-\rho\int g)&\ll(1+r)^{16}\Lambda(g)\Sq,\notag\\
+ \Lambda(g)&=\sup_{\xi\notin\Sigma}
+                   \frac{(1+|\xi|)^{18}|\mh g(\xi)|^2}{\mh f(\xi)} .
+                                                        \label{sample}
+\end{align}
+For smooth families with a parameter in a fixed ball in
+$\R^{16}$ one may evaluate the parameter at a measurable
+function of $x$ if the cost uses the sum of the suprema of
+$\Lambda$ on parameter derivatives through order nine in a
+slightly larger ball. This uses Sobolev evaluation after
+applying the unmarked square test. We also use the physical
+estimate
+\begin{equation}\label{physical}
+ V_r(N_g)\ll C^2(1+r)^{16} Q
+ \quad\text{if}\quad |g(w)|\le C(1+|w|)^{-k-20}|d(w)|
+\end{equation}
+on the allowed sites, by \eqref{cell} with dyadic summation
+or \cite[Section 2]{opposition}.
+
+\item Put $I=\{z:4\le|z|^2\le4.01\}$. By the short counts of
+\cite[Lemma 4]{opposition}, applied in degrees zero and two,
+\begin{equation}\label{tensor}
+     V_r\Big(\sum_{z\in I}zz^t-1080\,\mathrm{Id}\Big)
+                                         \ll(1+r)^{16}H .
+\end{equation}
+Here $V_r$ on a vector or tensor sums the coordinate estimates.
+The difference from normalizing to radius two costs
+$O((1+r)^{16}Q)$ by \eqref{physical}.
+For every odd Schwartz $g$ we have for a fixed $l=l(k)$
+\begin{equation}\label{odd}
+ V_r(N_g)\ll (1+r)^{16}H\,\|g\|_l^2,\qquad
+ \|g\|_l=\sup_w(1+|w|)^l(|g(w)|+|\nabla g(w)|),
+\end{equation}
+by \cite[Corollary 2]{opposition}. That paper's
+Theorem 1 bounds the missing opposites and the integrated
+squared bend, a bound used quantitatively below.
+\end{enumerate}
+
+\section{Cancellation on a triangle}\label{cancel}
+
+Use the rounded product error
+\[
+           B(x,y)=\tfrac12\big(d(x)+d(y)-d(x-y)\big),
+               \qquad B(x,y)\equiv x\cdot y\pmod1 .
+\]
+
+\begin{lemma}\label{prod}
+For even Schwartz $g,h$ and some fixed $L=L(k)$,
+\[
+  \left|\int B(x,y)g(x)h(y)\dd\TT(x,y)\right|
+                           \ll_k \|g\|_L\|h\|_L\Ga .
+\]
+\end{lemma}
+
+\begin{proof}
+First suppose the functions are supported on $B_R$, $R\ge3$,
+with values and gradients bounded by one. We allow a factor
+$\pol(R)$ in all bounds in the proof. In particular every
+integral of a squared error $B$ on a bounded tuple of the type
+in Section~\ref{inputs} costs $O(\pol(R) Q)$.
+
+Take $\delta=1/(10R)$. At $0,x$, $x\ne0$, let $J_x$ count
+sites $w$ with $|a|<\delta$, where $a=x+w$. In sums below
+$w\sim x$ denotes this condition. The marks $0,x$ themselves
+are excluded by the inequality. The count is idempotent.
+For $0<|x|\le R+1$ we have
+\begin{equation}\label{miss}
+      \int \EE_x(1-J_x)^2\dd\eta(x)\le\pol(R) H .
+\end{equation}
+Indeed use Theorem 1 of \cite{opposition} on this ball and
+charge every partner with $\delta\le|x+w|<1/4$ at most
+$\delta^{-2}$ times its squared bend. Set
+\[
+             M_x=\sum_{w\sim x}aa^t,\qquad
+                   T=\sum_{z\in I}zz^t .
+\]
+In integrals over the same marks,
+\begin{align}
+ \int\EE_x\|M_x\|_{\rm F}^2\dd\eta(x)&\le\pol(R)Q,\label{fourth}\\
+ \int\EE_x\Tr M_x\dd\eta(x)&\le\pol(R)\sqrt{QH}.\label{bend}
+\end{align}
+Indeed at most one partner contributes even in the square, and
+\[
+ |a|^2=2|x|^2+2|w|^2-|x-w|^2<1
+     \quad\Longrightarrow\quad
+ |a|^2\le2|d(x)|+2|d(w)|+|d(x-w)|.
+\]
+This gives \eqref{fourth}. For the second estimate, pair $M_x$
+with $T$ in the trace inner product and use \eqref{tensor}
+and \eqref{fourth} to replace $T$ by $1080\,\mathrm{Id}$ at
+cost $O(\pol(R)\sqrt{QH})$. Before replacement each term
+is $(a\cdot z)^2$. Since $|a\cdot z|<1/2$, this is
+at most $2B(x,z)^2+2B(w,z)^2$ by the congruence modulo one.
+The sum costs $O(\pol(R)Q)$ on the four sites $0,x,w,z$.
+
+We also need the bound
+\begin{equation}\label{extra}
+       \int\EE_x\Big[(\Tr M_x)\sum_{|y|\le R}1\Big]\dd\eta(x)
+                                            \le\pol(R)\sqrt{QH}.
+\end{equation}
+To see this take a nonnegative Schwartz majorant $P_R$ of the
+indicator of $B_R$ with Fourier support in $B_{1/2}$ and integral
+$O((1+R)^{16})$, by convolving the indicator of $B_{R+1}$
+with a fixed nonnegative bandlimited Schwartz function of
+integral at least one on $B_1$. This replacement only increases
+the sum by positivity of the tuple measure. Split $N_{P_R}$
+into $\rho\int P_R$ and the centered field. For the constant
+use \eqref{bend}, and for the centered field use Cauchy at
+$0,x$ with \eqref{fourth}, \eqref{sample} and
+$\Lambda(P_R)\le\pol(R)$.
+
+Now write the desired integral as
+\[
+        \int_{x\ne0}g(x)\EE_x\sum_y B(x,y)h(y)\dd\eta(x) .
+\]
+Inserting $J_x$ in front of the sum costs at most
+$O(\pol(R)\sqrt{QH})$ by \eqref{miss} and \eqref{cell}.
+Expand, keeping all coincidences with $y$. Interchange $x,w$
+in half of the sum, using symmetry of the partner relation.
+We get one half of the integral of
+\[
+           \big(g(x)B(x,y)+g(w)B(w,y)\big)h(y)
+\]
+on $w\sim x$, using the four-site measure per root.
+The support allows restriction to $|x|,|w|\le R+1$.
+Replace $g(w)$ by $g(x)$ at cost $O(\pol(R)\Ga)$.
+Indeed $|g(w)-g(x)|\le|a|$ by evenness, and Cauchy with
+\eqref{extra} and the squared product error bound gives
+$O(\pol(R)Q^{3/4}H^{1/4})$.
+
+The sum $B(x,y)+B(w,y)$ now agrees with $a\cdot y$ modulo one.
+Since $|a\cdot y|\le1/10$, it agrees exactly except where
+$|B(x,y)|+|B(w,y)|\ge1/2$. This exceptional set has mass
+$O(\pol(R)Q)$ and bounded integrand. What remains up to
+a factor of two is
+\[
+       \int g(x)\EE_x\left[
+             \Big(\sum_{w\sim x} a\Big)\cdot
+             \Big(\sum_y y h(y)\Big)\right]\dd\nu(x).
+\]
+The two integrated second moments for $|x|\le R$ are
+$O(\pol(R)\sqrt{QH})$ and $O(\pol(R)H)$ by \eqref{bend}
+and \eqref{odd}. Their geometric mean gives the asserted
+$Q^{1/4}H^{3/4}$, up to $\pol(R)$. No square at three
+marks has been used.
+
+Finally split both functions into smooth even dyadic pieces on
+balls of radii $2^i$, allowing the first radius to be four.
+For a pair of pieces take $R$ equal to the larger radius.
+The loss is polynomial in $R$ with exponent independent of
+the functions. The supremum norms and first derivatives of
+the pieces carry inverse powers of their respective radii
+of arbitrarily high fixed order with costs $\|g\|_L,\|h\|_L$.
+Take $L$ large and sum.
+\end{proof}
+
+\section{Two estimates on a signed triangle measure}
+
+Put
+\[
+                        Z(dx,dy)=d(x-y)\TT(dx,dy).
+\]
+Tests on bounded frequency balls are smooth compactly supported
+functions. We use $|h|_L$ for maximum suprema of all their
+derivatives of orders at most $L$, including order zero.
+Different estimates may require different fixed $L$.
+
+\begin{lemma}[Even fields]\label{even}
+Let $h(\xi)=P(\xi)u(|\xi|)$ be supported on $B_R$, $R\ge2$,
+with $P$ a fixed homogeneous harmonic polynomial of degree zero
+or two and $u$ a smooth even profile. Then for $r\ge1$
+\[
+ V_r\big(N_{\mh h}-\eta_*(\mh h)\big)
+      \le(1+r)^{16}\pol(R)e^{2\pi R}|h|_L^2 H .
+\]
+\end{lemma}
+\begin{proof}
+Normalize $|h|_L\le1$ and put $p=\deg P$. From the reciprocal
+value columns $B_s^{(16+2p)}$ of \cite{tails} form
+\[
+      g(w)=i^p P(w)\sum_{2\le s\le R^2}
+                              u(\sqrt s)B_s^{(16+2p)}(|w|).
+\]
+We may assume $P\ne0$, so $|u(\sqrt s)|$ is bounded, by
+evaluation along a fixed ray. The harmonic Fourier formula
+gives
+\[
+  \mh g(\xi)=P(\xi)\sum_{2\le s\le R^2}
+                          u(\sqrt s)\mh B_s^{(16+2p)}(|\xi|).
+\]
+In particular $g$ vanishes at squared lengths $4,6,\ldots$,
+and $\mh g=h$ on $\Sigma$. Each fixed Schwartz seminorm of
+$g$ is bounded by $\pol(R)$. Hence $g$ away from the origin
+on the allowed sites is bounded by
+$\pol(R)(1+|w|)^{-k-20}|d(w)|$, and
+$V_r(N_g-g(0))\le(1+r)^{16}\pol(R)Q$ by \eqref{physical}.
+Also $\eta_*(g)=g(0)$.
+
+Since $h$ is even, $a=\mh h-g$ has transform $h-\mh g$.
+We claim
+\begin{equation}\label{high}
+                       \Lambda(a)\le\pol(R)e^{2\pi R}.
+\end{equation}
+By Theorem 1 and the spectral lower estimate of \cite{tails},
+the first derivatives and values of $h-\mh g$ at radius $t$
+are bounded by
+$\pol(R,t)\min(1,e^{2\pi(R-t)})$, while
+\[
+       \mh f(t)\gg(1+t)^{-8}\sin^2(\pi t^2)e^{-2\pi t}
+                                           \quad(t\ge\sqrt2).
+\]
+Use the radial derivative and the zeros on $\Sigma$ to cancel
+the sine factor in the quotient. More explicitly, on
+$|t^2-s|\le1/2$, $s\ge2$ integral, the mean value theorem gives
+the same bound on the numerator before squaring with an extra
+factor $|t^2-s|$. The change in the exponential over the
+interval is bounded by a constant. On the remaining compact
+ball $\mh f$ is positive. Now
+$\pol(R,t)e^{2\pi t}\min(1,e^{4\pi(R-t)})$
+has supremum at most $\pol(R)e^{2\pi R}$, proving \eqref{high}.
+
+By Poisson summation on $B$ and rotation averaging,
+$\eta_*(a)=\rho_*\int a$ since $B^*\setminus\{0\}$ lies on
+$\Sigma$. Use \eqref{sample}, \eqref{high},
+$|\rho-\rho_*|\ll\sqrt H$, and the polynomial bound for
+$\int a$ to finish.
+\end{proof}
+
+\begin{lemma}[Two angular degrees]\label{project}
+For $h_1,h_2$ as in Lemma~\ref{even}, with a common upper bound
+$R$ on the radii, we have
+\[
+ \left|(\mh Z-\mh A\otimes\mh\eta_*-\mh\eta_*\otimes\mh A)
+                          (h_1\otimes h_2)\right|
+     \le\pol(R)e^{\pi R}|h_1|_L|h_2|_L\Ga .
+\]
+\end{lemma}
+\begin{proof}
+For normalized tests, every needed finite Schwartz seminorm of
+$\mh h_i$ is bounded by $\pol(R)$ by integration by parts,
+taking $L$ sufficiently large. By Lemma~\ref{prod} replace
+$d(x-y)$ by $d(x)+d(y)$ at cost $O(\pol(R)\Ga)$.
+For the term with $d(x)$ replace the count of $\mh h_2$ at
+$0,x$ by $\eta_*(\mh h_2)$. Cauchy with $Q$ and
+Lemma~\ref{even} bounds the error by
+$\pol(R)e^{\pi R}\sqrt{QH}$. Here a fixed power of
+$(1+|x|)$ from the Cauchy weight and the factor $(1+r)^{16}$
+are absorbed by the decay of $\mh h_1(x)$ on dyadic balls.
+The $d(y)$ term is symmetric.
+\end{proof}
+
+\begin{lemma}[The sum frequency]\label{sum}
+Suppose $K(\xi,\zeta)$ has support in
+$|\xi|,|\zeta|,|\xi+\zeta|\le R$, $R\ge2$, and vanishes
+whenever $\xi+\zeta\in\Sigma$. Put $K^\flat(\xi)=K(\xi,-\xi)$.
+Then
+\[
+   \left|\mh Z(K)-\rho_*\mh A(K^\flat)\right|
+       \le\pol(R)e^{\pi R}|K|_L\sqrt{QH}.
+\]
+\end{lemma}
+\begin{proof}
+Normalize $|K|_L\le1$. Use $v=x-y$, $w=-y$, moving the root
+to $y$. Then
+\[
+ \mh Z(K)=\int d(v)\EE_v N_{g_v}\dd\eta(v),\qquad
+ g_v(w)=\mh K(v-w,-w),\quad
+ \mh g_v(\theta)=\int e^{-2\pi i v\cdot\xi}K(\xi,\theta-\xi)\dd\xi .
+\]
+The transform has support in $B_R$ and vanishes on $\Sigma$.
+For any chosen $D$ and $L$ sufficiently large, its values and
+first $\theta$ derivatives, also after up to nine $v$
+derivatives, are bounded by
+$\pol(R)(1+|v|)^{-D}$ by integration by parts. The $v$
+derivatives still give transforms vanishing on $\Sigma$.
+As in \eqref{high}, this controls their $\Lambda$ by
+$\pol(R)e^{2\pi R}(1+|v|)^{-2D}$.
+
+Apply \eqref{sample} to the parameter $v$ on unit balls
+covering each dyadic annulus, evaluating at the mark.
+For example at scale $T\ge4$ there are $O(T^{16})$ such balls
+and the marked integration costs another $O(T^{16})$ by using
+the full ball of radius $O(T)$. The suprema in the parameter
+estimate on balls of radius two still give $O(T^{-2D})$.
+Choose $2D>k+32$ to conclude
+\[
+ \int (1+|v|)^k\EE_v|N_{g_v}-\rho\int g_v|^2\dd\eta(v)
+                     \le\pol(R)e^{2\pi R}\Sq.
+\]
+Use Cauchy against $d(v)$. The remaining term is
+$\rho\mh A(K^\flat)$, and replacing $\rho$ by $\rho_*$
+costs $O(\pol(R)\sqrt{QH})$ by the same integration by parts
+for $\mh g_v(0)$.
+\end{proof}
+

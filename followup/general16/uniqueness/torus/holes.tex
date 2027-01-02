@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Obstructions through six points for sphere packing in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}OBSTRUCTIONS THROUGH SIX POINTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Obstructions through six points for sphere packing\\[3pt]
+in dimension sixteen\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN EXACT FINITE CONSTRUCTION \quad / \quad NO DEGREE OR RANGE CUTOFF}
+
+\medskip
+\noindent
+The Euclidean $k$-point bounds of Cohn, de Laat and Salmon exceed the density of the Barnes--Wall lattice in dimension sixteen for every $2\le k\le 6$. We give a single small graph and three sets of rational weights. At six points the margin is $37/32768$ of the target. At three points it is over $60\%$. The construction leaves open the strength of four-point tests allowing general squares of pair counts.
+
+\section{Statement}
+
+Use minimum distance two and write $V=\pi^8/8!$ for the volume of a unit ball. Write $\Delta_k$ for the Euclidean density bound $\Delta_{k,\R^{16}}$ of \cite[Definition 2.2]{CDLS}.
+In particular the kernel for each fixed set of up to $k-2$ marks may have unbounded range and the sign condition sums over all choices of marks.
+
+\begin{theorem}\label{main}
+The bounds satisfy
+\[
+\begin{array}{c|c|c}
+ k & \text{lower bound on }\Delta_k/(V/16)&\text{decimal}\\\hline
+ 2,3 & 6561/4096 &1.601806640625\\
+ 4,5 & 19683/16384 &1.20135498046875\\
+ 6 & 32805/32768 &1.001129150390625
+\end{array}
+\]
+On every compact region $U\subset\R^{16}$ of positive volume the same lower bounds hold for the compact $k$-point bound on the number of centers, divided by $\vol(U)/16$.
+\end{theorem}
+
+The problem of whether $V/16$ is optimal among arbitrary packings remains open here. The theorem concerns what specific upper bounds can prove. For instance, to prove the Barnes--Wall conjecture by the Euclidean hierarchy just defined would require at least seven points or additional constraints. The theorem does not impose that requirement on a hierarchy allowing general squares of pair counts.
+
+The proof uses $256$ classes of points with a common period lattice of covolume $16(4/3)^8$. The question becomes whether one can take $65536/6561\simeq9.989$ classes. In the actual graph only nine fit. At six points, formal weights make ten fit. At three points the same graph admits sixteen.
+
+\section{From a finite model to Euclidean space}\label{transfer}
+
+Let $L$ be a full rank lattice of covolume $v$ and minimum distance at least two. Let $t_i+L$ be distinct cosets indexed by a finite set $P$. Call a pair of different labels compatible if their cosets are mutually separated by at least two. It suffices to declare some such pairs compatible. A clique is a set of pairwise compatible labels.
+Assign weights $m_S$ for all $S\subset P$ of size at most $k$, with
+\[
+ m_\varnothing=1,\qquad m_S\ge 0,\qquad
+ m_S=0\text{ if }S\text{ is not a clique},\qquad \sum_i m_{\{i\}}=n>0 .
+\]
+Use commuting idempotents $X_i^2=X_i$ and put $\EE X_S=m_S$, $X_S=\prod_{i\in S}X_i$. This defines a linear functional up to degree $k$. Require
+\begin{equation}\label{pos}
+ \EE\, X_J\Big(a+\sum_i b_i X_i\Big)^2\ \ge 0
+ \qquad(|J|\le k-2,\ a,b_i\text{ real}).
+\end{equation}
+There is no requirement that the weights come from a probability distribution.
+
+\begin{lemma}\label{lift}
+These data imply $\Delta_k\ge Vn/v$ and the compact bound on $U$ is at least $n\vol(U)/v$.
+\end{lemma}
+\begin{proof}
+Translate the entire family by one shift $t$ uniform modulo $L$. Give each possible site $x$ in a bounded Borel window $U$ the variable $Y_x=X_{i(x)}$ of its label. For any finite set $S$ of these sites write $Y_S=\prod_{x\in S}Y_x$. Repetitions of a label do not change the product. Every set violating separation has expectation zero in the available degrees. The formal counting measure $\mu=\sum_x Y_x\delta_x$ has mean $\rho\,1_U\dd x$ with $\rho=n/v$, including the average over the shift.
+
+Write $B_kF(S)$ for the sum of $F(x,y,J)$ over all $x,y\in S$, $J\subseteq S$, $|J|\le k-2$, with $\{x,y\}\cup J=S$. Assume $F$ is a positive semidefinite kernel in $x,y$ for each separated $J$. Then for fixed shift
+\begin{equation}\label{sum}
+ \sum_{1\le |S|\le k} (\EE Y_S)B_k F(S)
+    =\sum_J\sum_{x,y} F(x,y,J)\,\EE(Y_J Y_x Y_y)\ \ge 0 ,
+\end{equation}
+where $S,J$ run over separated subsets of the candidate sites. The equality uses the vanishing moments. For each fixed $J$ the matrix of expectations is positive semidefinite by \eqref{pos}, proving the inequality term by term in $J$.
+
+For the compact bound in \cite[Section 2]{CDLS}, the sign constraints for a feasible objective $M$ give upper bounds $M-1,-2,0$ for $B_kF(S)$ according as $|S|=1,2,\ge3$. Thus $M\EE \mu(U)\ge\EE\mu(U)^2$.
+Average in $t$ and use \eqref{pos} with $J=\varnothing$ and then ordinary variance to get $M\ge\rho\vol(U)$.
+
+For the Euclidean problem, translation invariance gives $B_kF(\{x\})=b$ and $F(x,y,\varnothing)=f(x-y)$, where $f$ is integrable with integral one. All terms for $|S|\ge 2$ on the left of \eqref{sum} are nonpositive. Retain the empty-mark term on the right, discard the others, and average. This gives
+\[
+ b\rho\vol(U)\ \ge\ \rho^2\int_U\int_U f(x-y)\dd x\dd y .
+\]
+Indeed the empty-mark term dominates the quadratic form evaluated on the mean measure. First use the positive semidefinite covariance of the site weights at each shift. Then use positivity of the $f$-energy on differences of finite measures of bounded support, by continuity and approximation by finite sums. Only the two retained expressions have to be measurable. Take growing cubes for $U$ and divide by $\vol(U)$. By dominated convergence $b\ge\rho$. The objective is $Vb$.
+\end{proof}
+
+\section{The cosets}
+
+Index the coordinates of Euclidean space by $z\in\F_2^4$. Write $H$ for the five-dimensional binary space of affine linear functions of $z$ and $C=H^\perp$ for its binary orthogonal complement. We use $0,1$ representatives of words inside real vectors. Put
+\[
+ B=2\Z^{16}+C+\{0,\tfrac12\ones\},
+ \qquad G=B^*,
+ \qquad \lambda=2/\sqrt3 .
+\]
+We give the elementary lattice checks, so no classification is needed. The weights of $H$ are $0,8,16$ and $H\subset C$ by the intersection sizes of affine hyperplanes. Words of $C$ have even weight and a nonzero word has weight at least four, since linear functions distinguish any two coordinates. In particular $B$ is a lattice of covolume $2^{16}/(2\cdot2^{11})=16$, with even squared norms and minimum squared norm four. It has the Barnes--Wall density $V/16$.
+Direct duality gives
+\[
+ G=\{a+\tfrac12 h:a\in\Z^{16},\ \sum a_i\text{ even},\ h\in H\}.
+\]
+Thus $2G\subset B\subset G$, $G$ has integral squared norms and any nonzero vector has squared norm at least two.
+
+The eight-dimensional binary vector space $P=G/B$ has a quadratic form
+\[
+ q(g+B)=|g|^2\bmod 2,\qquad
+ b(g+B,g'+B)=2g\cdot g'\bmod 2 .
+\]
+The assertions follow from duality and evenness of $B$. The polar form $b$ is nonsingular, since a vector in its radical lifts to an element of $G^*=B$. The sign $(-1)^{q}$ has mean $1/16$. Indeed modulo $2\Z^{16}$ one may average over even binary words $a$ and $h\in H$ independently. Here $q=a\cdot h\bmod 2$, so only the two constant words $h$ contribute.
+
+Take $L=\lambda B$ and the $256$ classes of $\lambda G$ modulo $L$. Declare distinct labels $x,y$ compatible when $q(x+y)=1$. This suffices because the squared norm before scaling is then an odd integer at least three. In fact every nonzero singular class contains a vector of squared norm two.\footnote{If $h$ is constant reduce to $h=0$ by subtracting $\ones/2$. For the even word $a$ the syndrome $\sum a_z z$ is then nonzero and is realized by a pair of indices. For nonconstant $h$, $q=0$ means that the syndrome lies in the linear hyperplane parallel to the support of $h$. Realize it by an even subset of that support of size zero or two. Subtract its indicator from $h/2$ to obtain the desired representative.}
+The ratio of the density in Lemma~\ref{lift} to $V/16$ is
+\begin{equation}\label{ratio}
+                n(3/4)^8 .
+\end{equation}
+
+\section{Small extension graphs}
+
+For an affinely independent clique $J$ of $j$ labels, let $P_J$ be the labels extending it to an affinely independent clique of size $j+1$. Put $d_j=|P_J|$. On $P_J$ join distinct $x,y$ if $J\cup\{x,y\}$ is an affinely independent clique of size $j+2$, with adjacency matrix $A_J$.
+
+\begin{lemma}\label{extension}
+The extension graphs are regular of degree $d_{j+1}$ and have the following parameters. The last column gives lower bounds on their least eigenvalues.
+\[
+\begin{array}{c|rrr}
+ j& d_j &d_{j+1}&\lambda_{\min}(A_J)\ \ge\\ \hline
+0&256&120& -8\\
+1&120&56& -4\\
+2&56&27& -3\\
+3&27&16& -2\\
+4&16&10& -2
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+After translating one clique vertex to zero, the others $u_i$ have $q(u_i)=1$ and $b(u_i,u_j)=1$ for $i\ne j$. The Gram matrix under $b$ on $r$ such vectors has zero diagonal and ones off it. It is nonsingular for $r$ even and for odd $r$ the only possible relation is the sum of all the vectors. Their sum has $q$-value $r(r+1)/2$ modulo two. In particular a clique of size at most six can be dependent only at size four. A dependent four-clique admits no further vertex, since pairing a new vector with the relation would give $1=0$.
+
+Write $\mathsf J$ for an all-ones matrix of the appropriate size. A nonsingular binary quadratic space of dimension $2a$ has sign sum $\epsilon 2^a$ with $\epsilon=\pm 1$, by squaring the sum and using character orthogonality. Translating gives
+\[
+ \sum_z (-1)^{q(z)+b(v,z)}=\epsilon 2^a(-1)^{q(v)}.
+\]
+Signs multiply under orthogonal direct sums. The full Walsh matrix $\HH_{xy}=(-1)^{b(x,y)}$ squares to $2^{2a}\Id$.
+
+For $j=0$ the matrix is $(\mathsf J-\HH)/2$ with $a=4,\epsilon=1$, proving the first row. For $j=1$ the vertices are $D=\{q=1\}$, of size $120$. The same matrix formula holds with $\HH$ restricted to $D$. Now
+\[
+ \HH_D\ones=8\ones,\qquad \HH_D^2=128\Id-8\HH_D
+\]
+by the translated sum. Its eigenvalues are $8,-16$, proving the second row.
+
+For $j=2$ take marks $0,u$ and restrict the previous graph to the neighbors of $u$. In this restriction $X$, vertices are paired by the involution $x\mapsto x+u$, with permutation matrix $M$. The partner is precisely the forbidden dependent completion. Thus $A_J=X-M$. Each vertex has exactly one neighbor in every pair because $b(x,u)=1$, so $X(\Id+M)=\mathsf J$. On the symmetric subspace perpendicular to constants $X$ vanishes, and on the antisymmetric subspace $X\ge-4\Id$ by restriction. Subtracting $M$ proves the third row.
+
+For $j=3$ write the marks as $0,u,v$. The plane $\langle u,v\rangle$ has sign $-1$. Its orthogonal complement $W$ has dimension six and sign $-1$. Every extension has the form $u+v+w$ for $w\in W$ with $q(w)=0$, $w\ne0$. There are $27$ such $w$. On the full zero set $Z$ of $W$, including zero, the translated sum gives
+\[
+    \HH_Z^2=32\Id-4\HH_Z .
+\]
+Thus $(\mathsf J-\HH_Z)/2\ge-2\Id$. Its zero row and column may be deleted. At a nonzero $w\in Z$ the row sum of $\HH_Z$ is $-4$, giving degree $16$.
+
+Finally for $j=4$ we are in this last graph with a fixed nonzero singular $w$. Choose a singular $w'$ with $b(w,w')=1$, adding $w$ if necessary. Their plane has sign $+1$ and its four-dimensional orthogonal complement $T$ in $W$ has sign $-1$. The neighbors of $w$ are
+\[
+          w'+z+q(z)w,\qquad z\in T.
+\]
+Their adjacency is $q(z+z')$ for the two parameters $z,z'$. There are ten nonsingular elements of $T$, and the full Walsh norm is four. This proves the final row.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $n=16$ for $k=2,3$, $n=12$ for $k=4,5$, and $n=10$ for $k=6$. Assign zero weight except to affinely independent cliques. For those cliques use weights $m_S=p_{|S|}$ with
+\[
+ p_0=1,\qquad p_{j+1}=p_j(n-j)/d_j\quad(0\le j<k).
+\]
+For a set of $j\le k-2$ marks of positive weight, divide the moments with these marks by $p_j$. The marked variables are constant one, and all single variables off the marks and the extension set have zero rows. The remaining variables have common mean $\alpha=(n-j)/d_j$ and second moment matrix
+\[
+                 \alpha(\Id+\beta A_J),\qquad \beta=(n-j-1)/d_{j+1}.
+\]
+The covariance annihilates constants since $1+\beta d_{j+1}=n-j$. On their orthogonal complement positivity follows from Lemma~\ref{extension}. Indeed the corresponding upper limits on $n$ from rows $0$ to $4$ are respectively
+\[
+                         16,\quad16,\quad12,\quad12,\quad10 .
+\]
+The zero-weight mark sets give only zero rows. This proves \eqref{pos}. Lemma~\ref{lift} and \eqref{ratio} finish the proof.
+\end{proof}
+
+\begin{remark}
+In an actual clique there are at most nine labels. After translation, nine nonzero vectors would have to sum to zero by the rank bound and the Gram matrix in the proof. But $9\cdot 10/2$ is odd. Conversely one can take a basis with $q(u_i)=b(u_i,u_j)=1$ for $i\ne j$. Indeed the form in those coordinates has value $r(r+1)/2\bmod 2$ at weight $r$, so is nonsingular with $120$ ones. Two nonsingular binary quadratic spaces of the same dimension and sign are isometric. To see this, split off a plane generated by two singular vectors of mutual pairing one, as in the proof, whenever a nonzero singular vector exists. The remaining nonsingular space without such a vector has dimension zero or two and is determined by the sign and dimension. This gives a nine-clique.
+\end{remark}
+\begin{thebibliography}{CDLS}\raggedright
+\bibitem[CDLS]{CDLS}
+H. Cohn, D. de Laat and A. Salmon, \emph{Three-point bounds for sphere packing}, \arx{2206.15373}.
+\end{thebibliography}
+\end{document}

@@ -40,3 +40,5 @@ Here $\mathcal E$ is the nonnegative Fourier error for the band function. The ch
 The constants are finite and unevaluated. This is a global estimate of error terms. In particular a hypothetical excess proportional to the frequency of substantial defects is compatible with every estimate here. No new unconditional numerical upper bound follows. None of these proofs has received outside review yet.
 
 **Stronger range conclusion.** [The finite-range paper](finite/README.md) shows that in the main estimate one can replace the whole weighted error by its integral on some fixed ball.
+
+**Range estimates in both variables.** [The spectral argument](spectral/README.md) controls every radial Schwartz test, with polynomial dependence on the radius for individual shells. [The low frequency proof](spectral/odd/README.md) shows that the physical squared error is bounded by a constant times the Fourier error, using four-point data alone.

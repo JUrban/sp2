@@ -337,3 +337,343 @@ Apply Lemma~\ref{sampling}, \eqref{phys} and
 $|\rho-1/16|^2\ll H$.
 \end{proof}
 
+\section{Moving a probe}\label{gaussian}
+
+Fix $a\ge1$ and put
+\[
+  G(w)=e^{-a|w|^2},\qquad G_t(w)=G(w-t),\qquad
+  F_t=N_{G_t-G_{-t}},\qquad X(t)=\EE_0 |F_t|^2 .
+\]
+Constants with subscript $a$ can also depend on $k$.
+
+\begin{lemma}[Two phase identities]\label{move}
+We have $X(t)\ll_a H$ for $|t|\le64$. For $|t|\le R$,
+$R\ge64$, and integral $|j|\le R$,
+\begin{equation}\label{translate}
+  \int_I\EE_x|F_t-F_{t-2jx}|^2\dd\eta(x)
+             \ll_a (1+R)^{2+\max(k,18)} H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $W$ be multiplication by $e^{\pi i |w|^2}$ and let $U$
+be the Fourier multiplier $e^{2\pi i|\xi|^2}$. Then
+\begin{equation}\label{chirp}
+                  (WU)^2 g(w)=g(-w).
+\end{equation}
+Indeed $U$ is convolution with $2^{-8}e^{-\pi i|w|^2/2}$
+by Gaussian transformation, taking a limit from positive real
+damping. Consequently $WU$ is conjugate by multiplication by
+$e^{\pi i |w|^2/2}$ to $g\mapsto 2^{-8}\mh g(-w/2)$.
+The conjugating multiplier is even.
+
+Expand $1-WUWU$ by removing the left factors successively.
+Each summand applied to $G_t$ is $(1-W)g$ or $(1-U)g$
+for a complex Gaussian $g$. Here and below these Gaussians
+have positive real damping both in space and frequency,
+with parameters ranging in a compact set for bounded translations.
+This follows directly by completing squares, or from the action
+of the Fourier transform and imaginary quadratic multipliers
+on Gaussians with positive real damping. The first type is
+bounded by a rapidly decreasing envelope times $\pi |d(w)|$.
+For the second, the integral is zero and
+\[
+ \Lambda((1-U)g)\le
+   4\sup_{\xi\notin\Sigma}\frac{(1+|\xi|)^{18}
+           \sin^2(\pi|\xi|^2)|\mh g(\xi)|^2}{\mh f(\xi)}<\infty .
+\]
+Use \eqref{phys}, Lemma~\ref{sampling} and \eqref{lower} to get
+the first assertion. Directly using \eqref{chirp} at large $t$
+would incur a large frequency shift.
+
+For a marked neighbor $x$ use $M_x g(w)=e^{2\pi i x\cdot w}g(w)$.
+By polarization,
+\[
+ |1-e^{\pm 2\pi i x\cdot w}|\le
+           \pi(|d(w)|+|d(w-x)|+|d(x)|).
+\]
+The commutator is given by
+\begin{equation}\label{weyl}
+      UM_xU^{-1}M_x^{-1}g(w)=e^{-2\pi i|x|^2}g(w+2x)
+\end{equation}
+by the ratio of the two Fourier multipliers at $\xi$ and
+$\xi-x$. The same polarization estimate with $w-x$ holds for
+$M_{-x}$ as well.
+
+Telescope the word in \eqref{weyl} on $G_{t-2hx}$,
+where $h$ is an integer with $|h|\le R$, using $x$ or $-x$
+in the word. Terms of type $(1-M_{\pm x})g$ satisfy
+\eqref{markphys} up to a constant depending on $a$, with
+$T\ll1+R$. Indeed the trailing factors are Fourier multipliers
+commuting with translation and modulations passing through it
+up to a scalar of modulus one. After the translation is removed,
+all Gaussian parameters are bounded for $|x|\le4$.
+For a term $(1-U^{\pm1})g$ the multiplier vanishes at zero and
+on $\Sigma$. Apply the parameter form of Lemma~\ref{sampling}
+with the parameter $x$. Its cost is $O_a((1+R)^{18}\Sq)$.
+To check the exponent, on the Fourier side the translated
+Gaussian initially has the factor
+$e^{-2\pi i (t-2hx)\cdot\xi}$, and the trailing modulations
+only replace $\xi$ by $\xi$ plus a bounded multiple of $x$.
+Each parameter derivative therefore costs at most one factor
+$O(1+R)$ times a polynomial in $|\xi|$, absorbed in the
+Gaussian for \eqref{lower}. The outer multiplier is independent
+of the parameter. The scalar discrepancy
+$1-e^{-2\pi i|x|^2}$ at the end of \eqref{weyl} costs
+$O_a(Q)$ in integrated square, by \eqref{env}.
+We have proved the one-step estimate on the count of a single
+translated Gaussian in either direction. Sum over $|j|$ steps
+and use Cauchy, then repeat for the oppositely translated
+Gaussian. This gives \eqref{translate}.
+\end{proof}
+
+\section{Comparing squares with and without a short mark}
+
+We record an estimate that avoids asking for positivity of
+squares of degree two after marking a site. Let $F=N_h$,
+$X=\EE_0 |F|^2$, and let $P\ge |h|$ be a nonnegative integrable
+majorant with Fourier support in $B_{1/2}$ and adequate decay.
+Write
+\[
+ M=\EE_0 N_P |F|^2,\qquad
+ \mathcal V_P(W)=\int P(y)\EE_y |W|^2\dd\eta(y).
+\]
+By \eqref{dis} both are nonnegative for linear $W$.
+We use Schwartz majorants and limits of such majorants specified
+below.
+
+\begin{lemma}[Removing a weight]\label{major}
+For any affine linear count $W$,
+\begin{align}
+  \big|\EE_0\big[W|F|^2\big]\big| &\le\sqrt{\mathcal V_P(W)M},\label{major1}\\
+  M &\le 2\rho\Big(\int P\Big) X+
+            \mathcal V_P(N_P-\rho\int P).\label{major2}
+\end{align}
+\end{lemma}
+\begin{proof}
+Expand one factor $F$ to make its site the extra mark $y$.
+The resulting integral has integrand $h(y)\EE_y W\overline F$.
+Use marked Cauchy and then Cauchy in the weight $P$, noting
+$\mathcal V_P(F)=M$. Apply \eqref{major1} to $N_P-\rho\int P$
+and use $2\sqrt{uv}\le u+v$.
+\end{proof}
+
+Here are sufficient majorants. Take a nonnegative Schwartz
+function $\psi$ of integral one, positive near zero, with
+Fourier support in $B_{1/2}$, by squaring a bandlimited function.
+Let $P_0$ be a fixed large multiple of $\psi*\wt{64}$, so
+\[
+             \wt{64}\le P_0\ll\wt{64}.
+\]
+It suffices in applications to multiply $P_0$ by constants or
+add translates. Estimates using Lemma~\ref{sampling} on $P_0$
+hold by approximation, truncating $\wt{64}$ smoothly inside
+the convolution. The transforms stay uniformly bounded with
+the same support. Passage in all marked second moments follows
+by \eqref{env} (its proof works for any envelope exponent
+greater than sixteen) and dominated convergence. In particular
+if $V_r(W)\le A(1+r)^{16}$ for $r\ge1$, then
+\begin{equation}\label{weighted}
+             \mathcal V_{P_0(\cdot-t)}(W)
+                      \ll A(1+|t|)^{16}
+\end{equation}
+by dyadic shells around $t$. This also controls the tails
+in the uses of \eqref{major1}--\eqref{major2}.
+
+Apply this with $F=F_t$, $P=C_0(P_0(\cdot-t)+P_0(\cdot+t))$
+and a fixed $C_0$ sufficient for all $a\ge1$. Since
+$\Lambda(P)\ll1$ and $\rho\int P\ll1$,
+\begin{equation}\label{M}
+                 M\ll X(t)+(1+|t|)^{16}\Sq .
+\end{equation}
+In particular Lemma~\ref{short} and \eqref{major1} give, for
+fixed $\delta>0$,
+\begin{equation}\label{compare}
+ \left|\EE_0\big[(W_p-c_p)|F_t|^2\big]\right|
+       \le\delta X(t)+C_\delta (1+|t|)^{16}H ,
+\end{equation}
+where $p$ is either polynomial in the next paragraph. The constant is uniform in
+direction. This uses only moments through order four.
+
+\section{Polynomial growth by successive translations}
+
+For a unit direction $e$ use the two polynomials $1$ and
+\[
+  p_e(u)=\big((e\cdot u)^2-1.02^2\big)
+                          \big((e\cdot u)^2-1/8\big)^2.
+\]
+The mean of $p_e$ on the sphere of radius two is $0.004275$
+by the second, fourth and sixth moments $1/4,1/6,1/6$,
+respectively \cite{lines}. Thus $c_{p_e}>18$, while $p_e\le45$
+there. For $t\ne0$ take $e=t/|t|$ and call $x\in I$ good for
+$t$ when $|2x\cdot e/|x||>1.02$. From \eqref{compare} with
+$\delta=1$, discarding negative contributions by two-mark
+positivity, we get
+\begin{align}
+ X(t)&\le 3\int_{\mathrm{good}(t)}
+              \EE_x |F_t|^2\dd\eta(x)+O((1+|t|)^{16}H),
+                                     \label{cone}\\
+ \int_I\EE_x |F_t|^2\dd\eta(x)&\le
+          4321 X(t)+O((1+|t|)^{16}H).\label{upper}
+\end{align}
+
+\begin{lemma}\label{ball}
+With $b=\max(96,k+20)$, for $R\ge1$ we have
+\[
+                     \int_{|t|\le R}X(t)\dd t
+                            \ll_{k,a}(1+R)^b H.
+\]
+\end{lemma}
+\begin{proof}
+Write $A(R)$ for the integral. Take $R\ge64$,
+$.88R<|t|\le R$, and $j=\lceil R/8\rceil$. For good $x$ put
+$s=\operatorname{sign}(x\cdot t)$. Then
+\[
+ |t-2sjx|^2\le |t|^2-4j(1.02)|t|+4j^2(4.01)
+                         \le (.88R)^2 .
+\]
+Indeed the middle expression increases with $|t|$ on the
+given interval and is convex in $j$, so at $|t|=R$ check
+$j/R=1/8,9/64$.
+
+Integrate \eqref{cone} over the annulus. Replace $F_t$ by
+$F_{t-2sjx}$ with factor two on the square and additive cost
+$O_{k,a}(R^{18+\max(k,18)}H)$ after integration by
+Lemma~\ref{move}, considering the two signs separately.
+For each fixed $x,s$ translate the variable of integration
+and enlarge the new domain to $B_{.88R}$. Applying
+\eqref{upper} yields
+\[
+ A(R)\le(1+12\cdot4321)A(.88R)+O_{k,a}(R^{18+\max(k,18)}H).
+\]
+Since $(1+12\cdot4321)(.88)^{96}<1$, iteration down to
+$R\le64$ and Lemma~\ref{move} give the result.
+\end{proof}
+
+\section{Recovering missing mass and displacement}\label{last}
+
+For $g$ Schwartz write
+\[
+       D_g=\sum_x(g(x)-g(-x)).
+\]
+For the proof of Theorem~\ref{main} we may average the data
+with their reflections. This preserves $Q,\Sq,\Obs_m$ and
+$\EE_0|D_g|^2$ for every $g$ since the field changes sign.
+Thus assume $J_1$ is reflection invariant.
+If $g$ is supported on a ball of diameter less than $1/4$,
+separation gives the identity
+\begin{equation}\label{identity2}
+ \EE_0|D_g|^2=2\int |g|^2\dd(\eta-J_1)+
+                   \int |g(x)-g(-y)|^2\dd J(x,y).
+\end{equation}
+Indeed, in each of the two single squares only identical
+points contribute. Every mixed term has $|x+y|<1/4$ and
+is integrated against $J$. For the diagonal
+terms use symmetry of $J$ in its arguments and reflection
+invariance of $\eta,J_1$.
+
+Fix $m=b+2$, with $b$ as in Lemma~\ref{ball}, and define
+\[
+              \mathcal L(g)=\int\wt m(t)\EE_0|D_{g(\cdot-t)}|^2
+                         \dd t .
+\]
+Take $u$ to be any fixed real nonzero smooth bump supported
+in a ball about zero of diameter less than $1/4$. We claim
+\begin{equation}\label{equiv}
+   \mathcal L(u)\gg_{m,u}\Obs_m,\qquad
+   \mathcal L(g)\ll_m\|g\|_l^2\Obs_m,\qquad
+   \EE_0 |D_g|^2\ll_m\|g\|_l^2\Obs_m
+\end{equation}
+for sufficiently large $l=l(m)$.
+To see the first bound, integrate \eqref{identity2}. The first
+term controls the first summand of \eqref{op} by translation
+of the bump on a bounded set about $x$. In the second term,
+for $|h|\le1/4$,
+\[
+                 \|u-u(\cdot-h)\|_{L^2}^2\gg_u |h|^2 .
+\]
+A compactly supported nonzero bump has no nonzero period, and
+its directional derivative is nonzero in $L^2$ in every unit
+direction. This gives the estimate by compactness, including
+the limit at zero. Use $h=x+y$ and the comparability of
+$\wt m(t)$ and $\wt m(x)$ where the difference is nonzero.
+
+For the other bounds take a smooth partition of unity
+$\chi_j$ subordinate to fixed small balls of diameter less
+than $1/4$, with uniformly bounded gradients and centers $j$
+in a fixed fine lattice. Apply \eqref{identity2} to
+$\chi_j(\cdot)g(\cdot-t)$. Its right side is bounded by
+\[
+  C_l\|g\|_l^2\wt{2l}(j-t)\,B_j,\quad
+  B_j=(\eta-J_1)(B_1(j))+
+            \int_{x\in B_1(j)} |x+y|^2\dd J(x,y).
+\]
+This follows from the gradient bound on the product, since
+$x,-y$ are within $1/4$ on $J$. Sum the fields by Cauchy with
+weights $\wt{20}(j-t)$. The square is at most
+\[
+            C_l'\|g\|_l^2\sum_j\wt{2l-20}(j-t)B_j .
+\]
+For $2l-20>m+16$ the convolution with $\wt m(t)$ is bounded
+termwise by a constant times $\wt m(j)$, as is evaluation at
+$t=0$. Bounded overlap proves \eqref{equiv}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $G^{(a)}$ be the Gaussian above, now normalized to
+integral one. By Lemma~\ref{ball} and summation over dyadic
+balls, $\mathcal L(G^{(a)})\ll_{k,a}H$. By Cauchy in the
+convolution, using bounded shifts of the weight,
+$\mathcal L(G^{(a)}*u)\ll_{k,a,u}H$ as well.
+As $a\to\infty$ the convolution converges to $u$ in every
+Schwartz seminorm. Crucially $m$ and $l$ are independent of $a$.
+Apply \eqref{equiv} to $u-G^{(a)}*u$ and choose $a$ once,
+large enough to absorb this remainder in
+\[
+ \Obs_m\ll_{m,u} 2\mathcal L(G^{(a)}*u)+
+                    2\mathcal L(u-G^{(a)}*u).
+\]
+This proves the assertion, with $m=\max(98,k+22)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{odd}]
+Normalize $\|g\|_l\le1$ with $l\ge64$. By the last inequality
+of \eqref{equiv}, $X=\EE_0|N_g|^2\ll H$ since $D_g=2N_g$.
+Use Lemma~\ref{major} with $F=N_g$ and $P=P_0$ to get
+$M\ll H$. Now take $P_R=C\psi*\ones_{B_{R+1}}$ for a fixed
+$C$ such that $P_R\ge1$ on $B_R$. We have
+$\int P_R\ll(1+R)^{16}$ and $\Lambda(P_R)\ll(1+R)^{32}$.
+By \eqref{dis}, Lemma~\ref{major}, \eqref{weighted} and
+Lemma~\ref{sampling},
+\[
+ V_R(N_g)\le\EE_0 N_{P_R}|F|^2
+       \le \rho\Big(\int P_R\Big) X+
+         \sqrt{M\mathcal V_{P_0}(N_{P_R}-\rho\int P_R)}
+                     \ll (1+R)^{16}H .
+\]
+This holds before any averaging, since $X$ for an odd test is
+unchanged by reflection averaging. For smooth odd families
+$g_u$ with $u$ in a fixed ball in $\R^{16}$, evaluate at
+$u=u(x)$ by the parameter argument of Lemma~\ref{sampling},
+using the sum of the suprema of $\|\partial_u^\alpha g_u\|_l^2$
+for $|\alpha|\le9$ on a slightly larger ball in place of
+$\|g\|_l^2$.
+\end{proof}
+
+\medskip
+The spectral error $\Sq$ is still present. A density comparison
+needs a small coefficient on it or further cancellation.
+
+\small\raggedright\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\itemsep0pt
+\bibitem{band} Project draft on the modular pair,
+\path{followup/solo16/modular.pdf}, Theorem 3.
+The following drafts are in \path{followup/general16/}.
+\bibitem{reverse} Switching the allowed distance bands,
+\path{defect/interpolate/full/even/quad/reverse/reverse.pdf}.
+\bibitem{lines} Propagation along contact lines,
+\path{uniqueness/lines/lines.pdf}, Section on projections.
+\bibitem{arc} First variations of shell distances at four-point
+level, \path{uniqueness/lines/shear/arc/variation.pdf},
+Lemmas 3 and 4.
+\end{thebibliography}
+\end{document}

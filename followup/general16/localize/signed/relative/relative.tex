@@ -136,8 +136,10 @@ measure is equivalent to an exact finite-range volume
 inequality with a linear stability term. There is no uniform
 numerical margin in the hypothesis. The positive alternative
 implies sharpness at some finite level of the Euclidean moment
-hierarchy. We have not proved the required sign for all the
-measures.
+hierarchy. An equivalent test uses one walk on the sites.
+In the negative case there is a starting packing defeating
+every bounded stopping rule for the associated score.
+We have not proved the required sign for all measures.
 \end{abstract}
 
 \section{The alternative}\label{statement}
@@ -512,98 +514,270 @@ corresponding two calibrations to vanish on the models,
 Lemma~\ref{cycle} gives independence.
 \end{proof}
 
-\section{Separation relative to the models}\label{sep}
+\section{A walk on the sites}\label{walk}
 
-\begin{proof}[Proof of the equivalences of Theorem~\ref{alt}]
-Condition 2 implies 1 by \eqref{growth} and the observation
-following it. Given 3, the left side minus sixteen in
-\eqref{cert} has period mean zero at each model. Thus it
+We prove the remaining implication using one averaging
+operator, also obtaining a pointwise version. Its stationary
+probabilities will account for all measures of defects.
+
+\subsection{The score}
+
+Use $W$ from \eqref{near}, $g_l$ from \eqref{prop}, and
+$C_l=C'(1+l)^{16}$. Fix $\alpha>0$ so small that
+$\alpha\sum_l 2^{-l}C_l\le c_0/2$. For $m\le\infty$ put
+\[
+  w_m=\sum_{1\le l\le m}2^{-l}D_l,\quad
+  W_m'=W+\alpha\sum_{1\le l\le m}2^{-l}\trn g_l,\quad
+  v_m=\max(W_m',\alpha w_m).
+\]
+The three functions converge uniformly as $m\to\infty$ by
+the polynomial count bounds. Omit the subscript at infinity.
+In a fixed open neighborhood of $\Models$ we have, for
+every $m$ including infinity,
+\begin{equation}\label{spread}
+       W_m'\ge\tfrac12 c_0D+\alpha w_m .
+\end{equation}
+This follows immediately from \eqref{near} and \eqref{prop}.
+Put
+\[
+        F_m=\begin{cases}
+           W_m'/v_m,& v_m>0,\\
+           1,&v_m=0 .
+        \end{cases}
+\]
+We take $m$ sufficiently large. On the compact complement of that neighborhood $w_m$ is
+then bounded below by a uniform positive constant since
+$w>0$ on $\spc$. Thus $F_m$ is continuous, $F_m=1$ near
+the models and $F_m\to F$ uniformly. Also, for $m\ge r$,
+$v_m\ge\alpha 2^{-r}D$. By
+\eqref{growth} and the formulas above we have
+\begin{equation}\label{intw}
+ \int v\,d\Pi\ll\int D\,d\Pi,\qquad
+                  \int Fv\,d\Pi=\Ent(\Pi).
+\end{equation}
+Indeed the absolute integrals of the outgoing and incoming
+sums for $g_l$ are at most a polynomial in $l$ times $\int D$,
+and cancel by \eqref{balance}. We will not use any uniform
+comparison of $v$ with its translates.
+
+\subsection{The averaging operator}
+
+Fix a continuous radial $h\ge0$ positive on $B_{13}$ and
+vanishing outside $B_{14}$. On a bounded continuous function
+$u$ put
+\begin{equation}\label{walkdef}
+ Pu(X)=u(X)+\gamma\sum_{y\in X}h(y)v(X-y)
+                              \big(u(X-y)-u(X)\big).
+\end{equation}
+Here $X$ denotes the packing, and $P$ in this formula is the
+operator. Choose $\gamma>0$ so small that the total probability
+of moving is at most $1/2$, also when $v$ is replaced by any
+$v_m$. This uses the uniform boundedness of the weights and
+separation. Write $p(X,y)$ for the step probabilities including
+the holding probability at $y=0$. The operator takes
+continuous functions to continuous functions. Each reference
+is absorbing. On $\spc$ the graph is connected in each packing. To see this,
+sample a segment with mesh at most one, choose nearest sites
+and use the covering radius six. Consecutive sites have distance
+at most thirteen.
+
+\begin{lemma}\label{reverse}
+The stationary probabilities of \eqref{walkdef} on $\spc$
+are exactly
+\begin{equation}\label{tilt}
+                   \frac{v\,d\Pi}{\int v\,d\Pi}
+\end{equation}
+for measures of defects. In particular every stationary
+probability on $\spc$ is reversible, with displacement labels
+retained.
+\end{lemma}
+
+\begin{proof}
+The edge weight $\gamma h(y)v(X)v(X-y)$ is symmetric,
+so the forward construction follows from \eqref{intw} and
+\eqref{balance}. We prove the converse even for arbitrarily
+small $v$.
+
+Let $\lambda$ be stationary on $\spc$. Reverse the step
+measure $\lambda(dX)p(X,y)$ by $(X,y)\mapsto(X-y,-y)$
+and disintegrate it as $\lambda(dX)q(X,y)$.
+Use Shannon entropy of the discrete site choices,
+averaged over the starting law, denoted by $H(p)$ and
+$H(q)$. They are finite by the bounded number of possible
+steps. We claim
+\begin{equation}\label{entropy}
+                         H(p)=H(q).
+\end{equation}
+In a path of $n$ steps starting at $X$, retain the whole
+list of displacements. The entropy of this list conditioned
+on the initial packing, averaged in $\lambda$, is $nH(p)$
+by the chain rule and stationarity. For the reversed path
+it is $nH(q)$, since the reversed step process is Markov
+with probabilities $q$. The latter fact follows also by
+successively applying the one-step reversal identity.
+
+Condition further on the total displacement. The residual
+entropies of the lists in the two directions agree because
+the endpoint data $(X,y)$ and $(X-y,-y)$ determine each
+other, and reversing the list and changing all signs is
+a bijection of the paths. The number of possible total
+displacements from any fixed packing is at most
+$(1+14n)^{16}$ by separation. Thus
+$|nH(p)-nH(q)|\le16\log(1+14n)$, proving \eqref{entropy}.
+This argument uses distinct positions even when some
+rerootings give identical rooted packings.
+
+For an edge of positive probability,
+\[
+           \log\frac{p(X,y)}{p(X-y,-y)}
+                         =\log v(X-y)-\log v(X)
+\]
+including the holding step. The positive and negative parts
+of this last difference have equal expectation under the
+forward law, possibly infinite, by stationarity and clipping
+$\log v$ from below. The negative part is at most
+$-\log p(X,y)$ and hence integrable. Thus the difference
+has integral zero. It follows that
+\[
+  \int\sum_y q(X,y)\log\frac{q(X,y)}{p(X,y)}\,d\lambda(X)
+       =-H(q)+\int\sum_y p(X,y)(-\log p(X-y,-y))\,d\lambda(X)
+       =0 .
+\]
+The supports allow this calculation since $v$ is positive
+on $\spc$ and the cutoff is symmetric. By strictness of
+the relative entropy inequality, $q=p$ almost everywhere.
+
+Dividing the symmetric step measure on edges $|y|\le13$
+by $\gamma h(y)v(X)v(X-y)$ off the diagonal gives
+\eqref{balance} on these edges for $\Pi=v^{-1}\lambda$.
+The diagonal already balances. For general edges one may
+iterate the short-edge counting kernel. The measure on
+paths obtained by counting all such steps is invariant by
+path reversal, by successive applications of the short-edge
+identity. The number of length $n$ paths between any two
+given sites is finite and symmetric, so dividing by it
+gives balance on all pairs connected in $n$ steps.
+Use holding steps to make these sets increasing, and then
+connectivity. Finally $\Pi$ is locally finite on $\spc$ and
+$\int D\,d\Pi\le 2^r/\alpha$. This proves the claim.
+\end{proof}
+
+\section{A pointwise version and a prescribed transfer}\label{pointwise}
+
+Define $u_0=0$ and
+\begin{equation}\label{stop}
+                 u_{n+1}=\max(0,F+P u_n).
+\end{equation}
+This is the best expected sum of scores when one can stop
+before a step and must stop within $n+1$ steps. The score for
+a step is evaluated at its starting point. All these functions
+are continuous and nondecreasing in $n$.
+
+\begin{theorem}\label{walkthm}
+The following are equivalent to the conditions of
+Theorem~\ref{alt}.
+\begin{enumerate}
+\item Every stationary probability of the walk has strictly
+positive mean score $F$.
+\item For one integer $n\ge1$,
+$\sum_{j=0}^{n-1}P^jF$ is strictly positive on all of $\Om$.
+\item For every individual $X\in\Om$ there is some $n=n(X)$
+with $u_n(X)>0$.
+\end{enumerate}
+If these conditions fail, there is a single rooted packing
+$X\in\spc$ on which \emph{every} bounded stopping rule from
+the root has nonpositive expected sum. On its sites there
+is a finite-valued function $U\ge0$, with $U(0)=0$, satisfying
+\begin{equation}\label{ground}
+ F(X-x)+\sum_{y\in X}p(X-x,y-x)U(y)\le U(x)
+                               \qquad(x\in X).
+\end{equation}
+No bound on $U$ uniform over sites is asserted.
+\end{theorem}
+
+\begin{proof}
+Condition 1 of Theorem~\ref{alt} is equivalent to the first
+condition here by Lemma~\ref{reverse} and \eqref{intw}.
+The references are absorbing with score one and no other
+site can transition to a reference. If the second condition
+fails, take for each $n$ a starting state with nonpositive
+expected sum through $n$ steps. The laws averaged over times
+$0,\ldots,n-1$ have a weakly convergent subsequence by
+compactness. Its limit is stationary by \eqref{walkdef}
+and telescoping, with nonpositive mean score. This proves
+the first implication. The second implies the third by
+taking a deterministic stopping time.
+
+For the converse, if the third condition holds then
+compactness and monotonicity give one $N$ and $\epsilon>0$
+such that $u_N\ge\epsilon$ everywhere. Use the same recursion
+with score $F-\epsilon/(2N)$. Its values through time $N$
+differ from the original ones by at most $\epsilon/2$.
+Thus the maximum with zero at the last step selects the
+second branch everywhere. Denote the modified values by
+$t_j$. By monotonicity
+\[
+           F-\epsilon/(2N)+P t_{N-1}=t_N\ge t_{N-1}.
+\]
+Integration proves the first assertion.
+
+In the negative case some $X$ has $u_n(X)=0$ for all $n$.
+Put $U(x)=\lim_n u_n(X-x)$. This is finite at zero, and
+by \eqref{stop} it is finite at any site reachable in one
+step from one where it is already finite. Use connectivity
+to reach every site. Passing to the limit gives
+\eqref{ground}. Conversely such an inequality dominates
+every $u_n$ on this packing by induction.
+\end{proof}
+
+\begin{proof}[Proof of the equivalences in Theorem~\ref{alt}]
+Condition 2 implies 1 by the observation after
+\eqref{growth}. In condition 3 the left side minus sixteen
+in \eqref{cert} has period mean zero at each model. Thus it
 vanishes there pointwise. Proposition~\ref{fourier} and
 \eqref{cert} give condition 2.
 
-Assume 1. Take $W$ from \eqref{near}. Use the positive
-continuous weight off the models
+Assume condition 1. Take $n$ from the second condition
+of Theorem~\ref{walkthm}. Let $P_m$ be the walk
+\eqref{walkdef} with $v_m$ in place of $v$. As $m\to\infty$
+it converges in operator norm on continuous functions by
+the uniform bound on the number of short steps. Since
+$F_m\to F$ uniformly we can fix a finite $m\ge r$ with
 \[
-                  w=\sum_{l\ge1}2^{-l}D_l.
+               \frac1n\sum_{j=0}^{n-1}P_m^j F_m
+                                       \ge\epsilon>0
 \]
-Let $C_l=C'(1+l)^{16}$ as in \eqref{prop}, and choose
-$\alpha>0$ so small that
-$\alpha\sum_l 2^{-l}C_l\le c_0/2$. For $m\le\infty$ put
-\[
-         W_m'=W+\alpha\sum_{1\le l\le m}2^{-l}\trn g_l,
-          \qquad W'=W_\infty'.
-\]
-These sums converge uniformly by the polynomial counts
-in \eqref{prop}. Near the models the same neighborhood
-works for every $m$ in
-\begin{equation}\label{spread}
-      W_m'\ge \tfrac12 c_0D+
-                   \alpha\sum_{1\le l\le m}2^{-l}D_l .
-\end{equation}
-Set $v=\max(W',\alpha w)$. It is positive on $\spc$,
-and $W'/v$ extends continuously by one on the models.
-
-Consider the subspace in $C(\Om,\R)$ of
-$(\trn p)/v$, extended by zero at the models, using all
-real local transfers $p$ which vanish on an open neighborhood
-of the models. Both ends are away from the models on the
-support, since rerooting preserves the model set and the
-arrow lengths are bounded. For the separation step these
-transfers need not be invariant under orthogonal maps.
-
-If the translate by $W'/v$ of this subspace misses the open
-positive cone, Hahn--Banach separation and the representation
-of positive functionals give a probability $\lambda$ on
-$\Om$ annihilating the subspace, with
-\[
-                         \int W'/v\,d\lambda\le0 .
-\]
-In fact the separating functional is nonnegative by
-unbounded positive scaling in the cone, and kills the subspace
-by scaling it in both directions. Its mass off the models
-must be positive. Define
-\[
-                       d\Pi=v^{-1}d\lambda|_{\spc}.
-\]
-It is locally finite on $\spc$, and \eqref{cost} holds
-as $v\ge\alpha 2^{-r}D$.
-
-To check \eqref{balance} first use the annihilation on
-local transfers supported off the models. These determine
-the two Radon measures on the space of marked edges over
-$\spc$. In detail, continuous compactly supported tests
-there extend by zero over the models. On a compact range of
-arrow lengths they can be uniformly approximated by local
-functions, using coordinates of the marked site and the
-distance function at finitely many arguments, by
-Stone--Weierstrass. Multiply by a fixed arrow cutoff and a
-fixed local cutoff in some $D_l$ equal to one on the original
-support and zero near the models. Such an $l$ exists by
-compactness and the increasing open cover $\{D_l>0\}$.
-Both measures are finite on the common enlarged compact
-support. Passing to the limit proves equality for all compact
-continuous tests and hence \eqref{balance}.
-
-Each $\trn g_l$ integrates to zero against $\Pi$ and has
-$L^1(\Pi)$ norm at most a polynomial in $l$ times $\int D$,
-by \eqref{prop} and \eqref{balance}. Thus
-\[
-             \Ent(\Pi)=\int W\,d\Pi=\int W'\,d\Pi
-                       =\int_{\spc} W'/v\,d\lambda\le0,
-\]
-contrary to 1.
-
-We conclude that $W'+\trn p\ge\epsilon v$ on $\spc$
-for some local $p$ as above and some $\epsilon>0$.
-Average $p$ over the orthogonal group. On a common open
-neighborhood of the models $\trn p=0$ and \eqref{spread}
-holds. On its compact complement $v$ has a positive minimum.
-Uniform convergence thus permits replacing $W'$ by $W_m'$
-with finite $m$ there, retaining at least $\epsilon v/2$.
-Inside the neighborhood use \eqref{spread} again. This proves
-\eqref{cert} with the sum of $g_0$, the finite spreading
-transfer and $p$. Each is regular and local.
+on all of $\Om$. Here compactness gives the initial strict
+margin. Put
+\begin{align*}
+   t&=\frac1n\sum_{j=0}^{n-2}(n-1-j)P_m^j F_m,\\
+   p_*(X,y)&=\gamma h(y)v_m(X)v_m(X-y)t(X-y).
+\end{align*}
+By telescoping,
+\begin{align}
+  W_m'+\trn p_*&=v_m(F_m+P_m t-t)
+        =v_m\frac1n\sum_{j=0}^{n-1}P_m^j F_m
+           \ge\epsilon\alpha2^{-r}D .\label{explicit}
+\end{align}
+This identity also holds where $v_m=0$. All functions used
+here are local, with the radius increased only finitely many
+times. In particular $p_*$ is regular because the first
+factor $v_m(X)$ vanishes to first order or faster on the
+models and the other factors are bounded. The required
+transfer is $g_0+\alpha\sum_{l\le m}2^{-l}g_l+p_*$.
+This proves the claim without choosing any further
+correcting functions.
 \end{proof}
+
+The score of the walk uses the arbitrary initial choices of
+a local calibration in \eqref{near}, the cutoffs, and a
+sufficiently small step factor. The yes or no answer is
+independent of these choices. In particular the existence
+of a stable certificate forces a certificate in the
+two-integer family \eqref{explicit} for any one set of
+choices. This says nothing quantitative about the necessary
+integers or the difficulty of verifying positivity.
+
 
 \section{Consequence at a finite level}\label{moment}
 
@@ -724,3 +898,28 @@ equal to one. Thus \eqref{cert} implies
 $16\rho'\le1$ for the completed intensity $\rho'\ge\rho$.
 No global joint law on all bounded windows was used.
 \end{proof}
+
+\paragraph{What remains.}
+For a finite measure of defects, after normalization the
+charge is the mean assigned volume minus sixteen.
+Indeed all transfers in \eqref{near} are bounded on arrows
+of bounded length and their divergences average to zero.
+Thus any periodic improvement or additional periodic
+equality case would violate the strict sign. Infinite
+measures put a separate requirement on the total cost of
+defects against the reference background. The argument
+does not establish the sign even for all finite measures.
+In particular it gives no new numerical upper bound.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{band} Project draft on the modular pair and the
+classification, rigidity and stability of even optima,
+\path{followup/solo16/modular.pdf}.
+\bibitem{signed} A local signed estimate for arbitrary
+sixteen-dimensional packings,
+\path{followup/general16/localize/signed/signed.pdf}.
+\bibitem{odd} A low frequency obstruction to infinitesimal motion,
+\path{followup/general16/uniqueness/lines/shear/arc/quant/spectral/odd/odd.pdf}.
+\end{thebibliography}
+\end{document}

@@ -20,6 +20,8 @@ The ratios are exact. Each number limits an upper bound method. The construction
 
 [The direct Euclidean proof](product/wave/README.md) computes the exact value of the stronger relaxation for the two supports of these examples, without a prescribed grid, label system or mixture of orientations. On this class the upper density in that relaxation is less than 95.32% of Barnes–Wall. See also the [orientation test](rotate/README.md), the [binary quadratic argument](product/README.md) and the [version for actual packings](product/spectral/README.md).
 
+[Separation of the two spectra](mixture/README.md) treats the union of the supports of Barnes–Wall and the six-point obstruction. It gives the sharp upper bound there for actual configurations and their limiting pair measures. It leaves unrestricted distances open.
+
 ### Reproduce
 
 No code is needed for either proof. Run the independent arithmetic check with Python 3.10+ and assertions enabled.

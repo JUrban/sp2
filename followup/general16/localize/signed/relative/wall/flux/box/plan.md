@@ -9,3 +9,12 @@ January 2, 06:57 UTC, after the [wall law proof](../README.md). Aim for the dete
 5. For each reciprocal frequency $k$, the weak limit in one chosen frame is invariant on lines parallel to $Uk$. On a set belonging to another frame its modulus is either zero or one, depending on whether the difference of the rotated frequencies times the side goes to infinity. Two positive-volume sets can be joined in positive measure in an open cone of directions. Choose a lattice direction avoiding the kernel of a normalized difference of two frames. This should exclude unbounded drift, hence give strong convergence in one frame. The torus rigidity lemma then gives one placement.
 
 After the fixed tolerance result, repeat at vanishing total surface energy to get qualitative convergence. Look for an estimate linear in the surface energy by using the same elliptic estimate in a small patch and controlling the exceptional cells.
+## January 2, 07:00 UTC
+
+A simplification which may also give a quadratic bound. On a good cube with good descendants except for a stopped set of volume fraction $b$, let $D$ be the best RMS error. Fit to a single model. The fourth moments of its dephased differences and of orientation errors cost $O(\eta^2 D^2+b)$ by small dyadic oscillation. For the orientation one only needs the second moment in the product. Use the flux of $z_k-1$ so all coefficient errors contain an extra factor of a small quantity. The basis of directions and pair sums give a field $u$ with
+$$ Eu=G+\operatorname{div}L,\qquad
+\|G\|_1\lesssim E,\qquad
+\|L\|_2^2\lesssim \eta^2D^2+b+E $$
+on the unit cube. Prove a symmetric gradient estimate in exactly these norms by averaging projections along chords with the other endpoint sampled by a smooth cutoff inside. The resulting operator on $u$ is a positive multiplication operator minus a finite-rank term, with kernel the rigid motions. Its dual on strains maps bounded functions to bounded tests, and $L^2$ to $H^1$, by a direct Fourier calculation.
+
+One gets $D^2\lesssim E+b$ by absorbing the nonlinear errors. Thus a fixed-scale packing approximation along good descendants has strong phase convergence on the surviving sets by telescoping the angles and piecewise approximation. The variance lemma will not be needed. After the fixed tolerance result stop only on cubes of energy above a fixed positive number, so $b=O(E)$. This would prove a deterministic squared error at most a constant times normalized surface energy, with no stationarity.

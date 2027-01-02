@@ -1,0 +1,5 @@
+# Let a few short pairs into the polar model
+
+The free signed energy conjecture allowed no separation assumption. Instead of quantizing the search by cliques, minimize $\|b\|_2^2+\lambda b^t A b$ on the probability simplex for the forbidden graph $A$ of the 256 labels. Projected descent found **sixteen** labels whose forbidden pairs are a matching, with density high enough to pay for them and violate the free energy target. At squared scale $1.372$ the numerical energy divided by the target is about $0.8786$.
+
+A realization with exactly the same distance data is obtained from the Nordstrom–Robinson binary code, with 256 cosets of the scaled integer lattice. Its average shell counts have the same reciprocity as a unimodular lattice. For $a=4/3$ even the short shell alone, dropping all negative contributions, should suffice. For $a=11/8$ prove the stronger ratio below $0.88$ by including negative shells. For $a=15/11$ try to show the critical coefficient exceeds $1/4$. Evaluate $M$ by Poisson on the formally self-dual distance distribution, so all signs are positive on the reciprocal side.

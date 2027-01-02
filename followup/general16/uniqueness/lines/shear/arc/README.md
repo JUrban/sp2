@@ -16,3 +16,5 @@ Consider a sequence of stationary packings in dimension sixteen, or merely stati
 4. **Section 7.** Differentiate on an actual uniformly expanded lattice to fix the sign and factor of eight. Check the use of [the reversed kernel](../../../../defect/interpolate/full/even/quad/reverse/README.md) to identify the near-contact deficit.
 
 The proof is analytic. Independent review is needed, including on the preceding drafts. For a numerical check of the arcs run `python3 -B arc_check.py` with mpmath. This integrates the Gaussian transform directly before changing paths. The test only checks six sample cases. Rebuild the draft with two runs of pdfLaTeX.
+
+See also [the quantitative estimates](quant/README.md) for all-range bounds on missing and bent opposites.

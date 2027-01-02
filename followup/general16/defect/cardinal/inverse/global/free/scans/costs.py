@@ -94,7 +94,8 @@ def coefficients():
     R = [arb(1)]
     for j in range(1, stop * grid + 1):
         if j * 10 < grid:
-            P.append(arb(1) / 10**16)
+            v = arb(j) / grid
+            P.append(12 * v**6 * (-pi / v).exp())
             R.append(arb(1))
         else:
             p, r = theta(arb(j) / grid)
@@ -152,7 +153,8 @@ def spectral(N, P):
         s = arb(j) / a
         h = (-pi * s / grid).exp()
         ampl = (1 - h) / (pi * s) * P(h) + 4 * tail(pi * (s - 1))
-        first += N[j] * s.sin_pi() ** 2 / (2 * pi) * ampl
+        first += N[j] * s.sin_pi() * s.sin_pi() / (2 * pi) * ampl
+        assert first.is_finite(), (j, s, h, P(h), ampl, s.sin_pi())
     u = arb(limit) / a
     assert u > 180
     assert 2**8 * (-2 * pi * u.sqrt() * (arb(2).sqrt() - 1)).exp() < arb(1) / 2
@@ -190,6 +192,7 @@ def main():
     print("critical t lower", ((rho * c - E) / (M - rho)).str(10))
     assert M > rho
     assert E + M / 4 < rho * (c + arb(1) / 4)
+    assert E + M * arb(257) / 1000 < rho * (c + arb(257) / 1000)
 
 
 if __name__ == "__main__":

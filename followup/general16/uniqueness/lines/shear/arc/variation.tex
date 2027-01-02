@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={First variations of shell distances at four-point level in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}SHELL VARIATIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} First variations of shell distances at four-point\\[3pt]
+level in dimension sixteen}\\[8pt]
+{\small\sffamily\color{leaf}RESEARCH DRAFT\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+We study stationary sphere packing moments through degree four
+near the even shells of Barnes--Wall. To first order, the mean
+squared distances on all shells can change only by one common
+dilation. No site correspondence or prescribed displacement field
+is needed. At density at least that of Barnes--Wall even this
+variation disappears. We obtain a finite-range inequality with
+arbitrarily small linear error and a quadratic remainder. The
+argument uses a signed triangle measure, the angular projections
+of orders zero and two, and mixed Fourier interpolation.
+It leaves open the possibility of large defects or cancellation
+within each shell.
+\end{abstract}
+
+\section{Results}
+
+The minimum distance is two in $\R^{16}$. Density means number
+density. Write $\rho_*=1/16$, and let $\eta_*$ be the rotation
+average of the comb of the Barnes--Wall lattice $B$ of covolume
+sixteen, including the origin. Put
+\[
+  N_m^*=\eta_*\{|x|^2=2m\},\qquad N_2^*=4320 .
+\]
+Our $\eta=\delta_0+\nu$ is the mean count of sites from a typical
+site of a stationary packing of density $\rho$, including that site.
+We also allow formal moment data as in Section~\ref{mom}.
+For $s\ge0$ put
+\[
+  e(s)=s-2\lfloor (s+1)/2\rfloor,\quad
+  u(s)=|e(s)|=\dist(s,2\Z),\quad d(x)=e(|x|^2).
+\]
+Use the statistics
+\begin{align*}
+ A_j(r)&=\int_{|x|\le r}|d(x)|^j\dd\eta(x)\quad(j=1,2),\\
+ I_m&=\{x:2m-1\le |x|^2<2m+1\},\qquad
+ b_m=\int_{I_m}d(x)\dd\eta(x),\\
+ n&=\eta\{4\le|x|^2\le4.01\},\qquad
+ D=4320-n+K A_1(5),
+\end{align*}
+where $K$ is a fixed sufficiently large constant from the
+contact-line estimate \cite{lines}. That estimate gives
+\begin{equation}\label{poly}
+         D\ge A_1(5),\qquad A_1(r)\le c(1+r)^a D
+\end{equation}
+for absolute constants $c,a$.
+In particular errors at arbitrarily large radii are allowed.
+
+Let $f$ be the band kernel, normalized to $f(0)=1$,
+$\mh f(0)=16$, recalled below. Define
+\begin{equation}\label{E}
+   S=\mh\eta-\rho\delta_0\ge0,\qquad
+               \Sq=\int\mh f\dd S\ge0 .
+\end{equation}
+We use $e^{-2\pi i x\cdot\xi}$ in the Fourier transform.
+
+\begin{theorem}[First variation]\label{first}
+On any sequence of the indicated moments with
+\begin{equation}\label{assume}
+     0<D\longrightarrow0,\quad
+     16\rho\ge1-O(D),\qquad
+     A_2(r)=o(D)\ \text{for every fixed }r,
+\end{equation}
+write $\lambda=b_2/(4N_2^*)\ge0$. Then for every fixed $m\ge2$,
+\begin{equation}\label{answer}
+    b_m=2mN_m^*\lambda+o(D),\qquad
+                16\rho-1+\Sq=-8\lambda+o(D).
+\end{equation}
+If $\rho\ge\rho_*$, then
+\[
+  \rho-\rho_* =o(D),\qquad \Sq=o(D),\qquad
+  n-4320=o(D),\qquad b_m=o(D).
+\]
+\end{theorem}
+
+A dilation of $B$ by squared factor $1+t$ has
+$\lambda=t$ for small $t>0$, and $16\rho=(1+t)^{-8}$.
+For fixed $m$, the formula for $b_m$ is exact there when $t$
+is sufficiently small. In \eqref{assume} the errors need only
+be small in aggregate. For example, support in shrinking bands
+on every fixed ball gives the last condition by \eqref{poly}.
+
+\begin{cor}[A finite test]\label{finite}
+Given $\eps>0$ and an integer $M\ge2$, there are finite $R,H>0$
+such that whenever $\rho\ge\rho_*$,
+\begin{equation}\label{cost}
+  16\rho-1+\Sq+|4320-n|+\sum_{m=2}^M |b_m|
+                     \le\eps A_1(5)+H A_2(R).
+\end{equation}
+In particular, given any $\theta>0$, the sharp bound holds
+under both of the following restrictions for sufficiently large
+finite $R$ and sufficiently small $\delta>0$:
+\begin{enumerate}
+\item the pair measure through radius $R$ has $|d(x)|\le\delta$,
+\item $\sum_{m=2}^{12}|b_m|\ge\theta A_1(5)$.
+\end{enumerate}
+The second condition permits both signs on every shell.
+\end{cor}
+
+There is no implication here that the two restrictions follow
+from density. The point of the corollary is that any remaining
+violation near the even shells must balance the positive and
+negative errors on \emph{each} fixed shell to first order,
+even for degree-four moment data. Stronger support results for
+actual packings are available in \cite{cone}.
+
+
+\section{Moment conditions and Fourier inputs}\label{mom}
+
+Assume stationary factorial moments through order four, supported
+on separation two, symmetric and nonnegative. They give a linear
+expectation $\EE$ on sums over tuples of sites, expanding products
+by identifying coincident indices before using the measure on
+distinct sites. Take $\EE 1=1$ and first intensity $\rho>0$.
+Assume polynomial growth. With $\EE_0$ denoting expectation per
+center at the origin we use $\eta,\TT$ for the moment measures
+including repetitions. In particular
+\begin{align*}
+ \EE_0\sum_x g(x)&=\int g\dd\eta, &
+ \EE_0\sum_{x,y}F(x,y)&=\int F\dd\TT,\\
+ \EE\sum_{p,q,r}\Phi(p,q-p,r-p)&=
+            \rho\int_{\R^{16}}\int\Phi(t,x,y)\dd\TT(x,y)\dd t .
+\end{align*}
+We write $\EE_x$ for expectation given two marks $0,x$, $x\ne0$,
+using disintegration as in \cite[Section 2]{lines}.
+In particular integration over the nonzero mark always uses
+$\nu(dx)$. Unless excluded, sums include the marks.
+Permutation of the sites followed by reanchoring is available
+on all the relative measures.
+
+Assume the following positivities, extending to complex fields
+by taking the two real parts separately.
+\begin{enumerate}
+\item $\EE_0 |L|^2\ge0$ and $\EE_x |L|^2\ge0$ at almost every
+second mark for affine linear counts $L$ in the other points.
+\item $\EE |P|^2\ge0$ when $P$ is a linear combination of a
+constant, a count on sites and a count on pairs.
+\end{enumerate}
+Bounded Borel tests on bounded sets suffice. We also use
+rapidly decreasing tests by approximation. All conditions hold
+on actual stationary packings, including any periodic packing
+randomly translated. We may and do average everything over
+rotations. These tests are preserved since they are linear
+positivities on the measures before disintegrating.
+
+For a set of diameter less than two a count on it is idempotent.
+A count with weights in $[0,1]$ in a ball of radius $r$ satisfies
+\begin{equation}\label{count}
+  \EE' X^2\ll (1+r)^{16}\EE' X,\qquad
+                   \EE' X\ll (1+r)^{16}
+\end{equation}
+at one or two marks by partition and Cauchy. We use repeatedly
+the following consequence from \cite[Lemma 4]{lines}. For a
+nonnegative cost on any one ordered edge of a tuple of up to
+four points with bounded diameter, the total per site is bounded
+by a constant times the pair integral of the cost. The constant
+grows at most polynomially in the allowed diameter. Reanchor at
+that edge and use \eqref{count}. For a repeated endpoint in this
+rule our cost is zero.
+
+Write $\Sigma=\{\xi:|\xi|^2=2,3,\ldots\}$. By the variance of a
+linear count the measure $S$ in \eqref{E} is nonnegative. More
+precisely for $L_g(t)=\sum_p g(p-t)$ one has
+\begin{equation}\label{var}
+   \EE|L_g(t)-\rho\int g|^2=\rho\int|\mh g|^2\dd S .
+\end{equation}
+The real radial Schwartz kernel $f$ of \cite[Theorem 3]{band},
+renormalized, has
+\begin{align}
+  f(0)=1,\quad f(\sqrt{2m})=0\quad(m=2,3,\ldots),\notag\\
+  \mh f(0)=16,\quad \mh f\ge0,\quad\{\mh f=0\}=\Sigma ,
+                  \qquad\text{with double zeros}.\label{band}
+\end{align}
+For every $c>0$ it satisfies
+\begin{equation}\label{lower}
+      \mh f(\xi)\gg_c \sin^2(\pi|\xi|^2)e^{-c|\xi|^2}.
+\end{equation}
+Indeed on $s=|\xi|^2>1$ the formula in
+\cite[Section 2]{reverse} is a positive constant times
+$\sin^2(\pi s)$ times a Laplace integral of a strictly positive
+function against $e^{-\pi s y}\dd y$. Integrate over a fixed
+interval in $(0,c/\pi)$. Use \eqref{band} on the remaining
+compact set.
+
+By Fourier pairing we have
+\begin{equation}\label{bandineq}
+        16\rho-1+\Sq=\int f\dd\nu=O(D),
+\end{equation}
+using \eqref{poly} and
+$|f(x)|\ll_m(1+|x|)^{-m}|d(x)|$ for $|x|\ge2$.
+Hence $\rho-\rho_*=O(D)$ and $\Sq=O(D)$ under \eqref{assume}.
+For any Schwartz $g$ with $\mh g=0$ on $\Sigma$ and with
+$\mh g$ and its first derivatives bounded by a Gaussian,
+\begin{equation}\label{sobolev}
+       \int (1+|\xi|)^{2l}|\mh g|^2\dd S\ll_{g,l}D
+                        \qquad(l\ge0).
+\end{equation}
+In fact the integrand is bounded by a constant times $\mh f$
+using \eqref{lower} and the derivative bound on the intervals
+nearest the integral squares. This applies in particular to
+smooth compactly supported Fourier transforms vanishing on
+$\Sigma$.
+
+
+\section{Sampling at one and two marks}\label{sampling}
+
+\begin{lemma}\label{sample}
+For any $g$ as in \eqref{sobolev} and fixed $r$, put
+$F(t)=L_g(t)-\rho\int g$. Then
+\[
+      \EE_0|F(0)|^2+
+       \int_{0<|x|\le r}\EE_x|F(0)|^2\dd\nu(x)\ll_{g,r}D .
+\]
+\end{lemma}
+\begin{proof}
+Let $U,V$ count sites in two bounded sets of diameter less than
+two. Fix the point $t$ in space independently. For any partial
+derivative $J=\partial^\beta F(t)$, including order zero, Cauchy
+on $UJ,VJ$ gives
+\[
+   \EE UV |J|^2\le
+      (\EE U|J|^2\,\EE V|J|^2)^{1/2}\le\EE |J|^2\ll D .
+\]
+We used idempotence of $U,V,1-U,1-V$, the unmarked square
+test of degree two, and \eqref{var}--\eqref{sobolev}.
+In the expansion of the left side, each term with marks held
+fixed is nonnegative by the marked tests, also when the two
+marks coincide.
+
+Partition a ball containing $B(0,r+1)$ into finitely many
+such sets. Integrate the resulting estimates over $|t|\le2$
+and sum over derivatives through order nine. For each fixed
+pair of marks $p,q$ with $|p|\le1$ and $|q-p|\le r$, possibly
+coincident, this controls the corresponding conditional square
+of $F(p)$ by Sobolev evaluation on the unit ball at $p$.
+Here one applies the ordinary inequality to the Hilbert space of
+linear expressions with inner product given by the marked test,
+after factoring out its null space. The fields are smooth there
+by \eqref{count} and Schwartz decay. Equivalently one can first
+project onto a finite dimensional subspace, then take the
+supremum for the value at $p$. Integrate in the marks and
+use stationarity, dividing by $\rho\vol B(0,1)$, bounded below
+along the sequence.
+\end{proof}
+
+We give explicit Gaussian functions to which the lemma applies.
+This also explains the role of the two periods in the
+triangle-count proof \cite{shear}.
+
+\begin{lemma}[Finite arcs]\label{arc}
+Let $P$ be homogeneous harmonic of degree $j$, let $m\ge2$,
+and assume $j$ is odd or $j<4m$. There is a Schwartz function
+$g(x)$ of the form $P(x)$ times a radial function, with
+$\mh g$ zero on $\Sigma$, such that
+\[
+   g(x)=P(x)\qquad(|x|^2=2m),\qquad
+   g(x)=0\qquad(|x|^2=2l,\ l>m).
+\]
+The two functions $g,\mh g$ and each of their derivatives have
+Gaussian decay. For odd $j$, $g$ can also be taken to vanish
+on the smaller even shells.
+\end{lemma}
+\begin{proof}
+Put $E(z)(x)=P(x)e^{\pi i z|x|^2}$, $\kappa=8+j$, and use
+the weight $\kappa$ slash action for
+$\Trn:z\mapsto z+1$ and $\SSg:z\mapsto -1/z$.
+By harmonic Gaussian transformation
+\[
+                         \mh E(z)=(E|_\kappa\SSg)(z).
+\]
+First let $j$ be even. Let $a,b,c$ denote the fourth powers of
+$\vartheta_2,\vartheta_3,\vartheta_4$ at $z$ with $q=e^{\pi i z}$.
+Use the standard theta transformations, in the convention of
+\cite[Section 2]{band},
+\[
+  (a,b,c)(z+1)=(-a,c,b)(z),\qquad
+  (a,b,c)(-1/z)=-z^2(c,b,a)(z).
+\]
+None of the three vanishes in the upper half-plane. Put
+\[
+  l=2m-1-j/2,\qquad
+       H(z)=\frac{(b+c)^l}{a^{2m}bc},\qquad
+       z_0=(-1+i)/2 .
+\]
+The weight of this quotient is $2-\kappa$. Its period is one,
+and its first term at infinity is $2^l16^{-2m}q^{-2m}$.
+Up to normalization take
+\[
+                  g=\int_{z_0}^{z_0+1} H(z)E(z)\dd z .
+\]
+The physical samples follow by extraction of Fourier coefficients.
+On Fourier transformation change variables to $w=-1/z$.
+Up to a sign the result is
+\[
+         \int_{1+i}^{-1+i}(H|_{2-\kappa}\SSg)(w)\,E(w)\dd w .
+\]
+The path can be straightened by holomorphy. The new quotient
+is, up to sign, $(b+a)^l/(c^{2m}ba)$ in the variable $w$.
+It has period two and a pole of order one in $e^{\pi i w}$
+at infinity. Thus the Fourier samples on $\Sigma$ vanish.
+Both segments are compact in the upper half-plane.
+
+For odd $j$ we give the omission of the weight restriction
+explicitly. The difference $E|\Trn-E$ vanishes on all physical
+even shells. The difference
+$E|\SSg\Trn^2-E|\SSg$ has Fourier transform zero on $\Sigma$,
+since the Fourier transform squared is reflection.
+Right slash by $\SSg^{-1}$ gives the same property for
+$E|U-E$, $U=\SSg\Trn^2\SSg^{-1}$. These pointwise vanishing
+properties are unaffected by any further right slash on
+the differences. Telescope $E|(\Trn U)^2-E$ using these two
+types of differences. Since
+\[
+      \Trn U=\begin{pmatrix}-1&1\\-2&1\end{pmatrix},
+      \qquad (\Trn U)^2=-I ,
+\]
+the result is $-2E$. Hence for each $z$, $E(z)$ is a sum
+of two finite Gaussian combinations, one vanishing on the
+physical even shells and the other having Fourier transform
+zero on $\Sigma$. Keep just the latter, multiply it by
+$e^{-2\pi i m z}$ and integrate across any horizontal period
+of length one in the upper half-plane. Its values on the
+even shells are the same as those obtained with $E(z)$,
+giving exactly the desired samples. All transformed paths
+again stay in a compact subset of the upper half-plane.
+\end{proof}
+
+
+\begin{lemma}[Shell moments]\label{shell}
+Use a homogeneous harmonic $P$ of odd degree, or even degree
+at most six. For each fixed shell $I_m$, $m\ge2$, let
+\[
+  W_m(P)=\sum_{y\in I_m}P(y)-
+                       \int_{I_m} P\dd\eta_* .
+\]
+Then for every fixed $r$,
+\begin{equation}\label{W}
+  \EE_0|W_m(P)|^2+
+       \int_{0<|x|\le r}\EE_x|W_m(P)|^2\dd\nu(x)\ll_{P,m,r}D.
+\end{equation}
+One may replace $I_m$ by any fixed smaller concentric band
+containing a neighborhood of squared radius $2m$,
+including the one-sided short band at four.
+\end{lemma}
+
+\begin{proof}
+For $g$ in Lemma~\ref{arc} subtract its sampled version, given
+on $I_l$ for $l\ge2$ by $a_l P$ where $g=a_lP$ at squared
+radius $2l$. Keep $g(0)$ unchanged. The error on the allowed
+set is bounded for every $k$ by
+$c_k(1+|y|)^{-k}|d(y)|$, by the radial construction.
+The two integrated mean squares of the resulting error in
+the count are $o(D)$. Indeed on any bounded ball,
+Cauchy in the marked test and a partition into sets of
+diameter less than two bound the second moment of a sum
+by the number of pieces times the integral of the squared
+weights. In the two-mark estimate also integrate over $x$
+and apply the reanchoring bound of Section~\ref{mom} on the
+edge to $y$. This costs a polynomial in the radius, so the
+tail assertion follows from \eqref{poly}, $A_2\le A_1$ and
+rapid decay.
+
+The constant term for $L_g$ at the reference is
+$\rho_*\int g$, by Poisson summation on $B$ and
+$\mh g|_\Sigma=0$. The harmonic sums on $B$ in these degrees
+are unchanged by rotation averaging, by the seven-design
+property \cite[Lemma 4]{shear} and antipodality. Thus
+Lemma~\ref{sample} gives the claimed bounds for
+$\sum_{l=2}^m a_l W_l(P)$ since $\rho-\rho_*=O(D)$.
+The coefficient of $W_m(P)$ is one. Induct on $m$.
+A change of band as stated costs $o(D)$ in mean square
+by the same argument with the error supported where $|d|$
+is bounded below.
+\end{proof}
+

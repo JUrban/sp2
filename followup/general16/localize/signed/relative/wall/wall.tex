@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Repeating a nonperiodic interface in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}REPEATING AN INTERFACE}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\mis}{D}
+\newcommand{\trn}{\mathcal D}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\NF}{\mathcal N}
+\newcommand{\Models}{\mathcal R}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\VK}{\mathcal V}
+\newcommand{\qp}{Q^{\circ}}
+\newcommand{\cut}{\chi}
+\newcommand{\sphi}{\varphi}
+\newcommand{\prc}{\mathfrak c}
+\newcommand{\vis}{\mathcal K}
+\newcommand{\xf}{\mathrm{far}}
+\newcommand{\xn}{\mathrm{near}}
+\newcommand{\buf}{\mathrm{buf}}
+
+\newcommand{\Reg}{\mathcal G}
+\newcommand{\spc}{\Omega'}
+\newcommand{\Ent}{\mathcal I}
+\newcommand{\Rad}{\mathcal M}
+\newcommand{\Bal}{\mathsf B}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\dd}{\,d}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\angl}{\operatorname{angle}}
+\newcommand{\UU}{\mathfrak U}
+\newcommand{\XX}{\mathfrak X}
+\newcommand{\avint}{\mathop{\rlap{\kern0.22em$-$}\int}\nolimits}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\occ}{\mathfrak d}
+\newcommand{\sig}{\sigma}
+\newcommand{\radm}{m}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Repeating a nonperiodic interface in dimension sixteen}\\[5pt]
+{\large\color{ink}Recognition in measure by projected translation phases}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Can an isolated interface have negative relative volume even
+if no periodic packing improves on Barnes--Wall? We exclude
+this under a logarithmic integrability condition on the
+disagreement with the periodic even optima. The interface law
+is stationary in a hyperplane. No tangential periods, limiting
+orientations or fixed models on either side are required. The
+geometric step is to fit one model in measure on a large box.
+A multiscale estimate controls the accumulated squared change
+of orientation. Characters of the translation torus then
+recover the placement, using a skew symmetry that removes
+first-order rotation drift. We leave both the sign of the
+relative volume in general and the removal of the logarithmic
+condition open.
+\end{abstract}
+
+\section{The interface test}\label{statement}
+
+We use packings $P\subset\R^{16}$ of minimum distance two
+and covering radius at most six. Put $d=16$ and write $p=(p',p_d)$.
+The family $\Models$ consists of the periodic even optima of
+\cite[Theorem 4]{band} rooted at one of their sites, including
+all orthogonal images. They have volume sixteen per site.
+We use just these properties of this list.
+\begin{itemize}
+\item It has finitely many rooted types up to orthogonal maps.
+Each is periodic with a full period lattice, spans the ambient
+space and is invariant by inversion through every site.
+\item The covering radius of each is below four
+\cite[Section 2]{relative}.
+\item The local signed estimate of \cite{signed} applies
+with this list, as recalled below.
+\end{itemize}
+A \emph{placement} is any translate of an element of $\Models$.
+Use
+\begin{align}
+ \occ_m(P,Y;x)&=\min\left(1,\sup_{|z-x|\le m}
+               |\dist(z,P)-\dist(z,Y)|\right),\notag\\
+ D_s(P-p)&=\min_{X\in\Models}\occ_s(P-p,X;0),
+ \qquad e_p=D_r(P-p).                                      \label{def}
+\end{align}
+Here $r$ is fixed sufficiently large as in \cite{signed}, in
+particular for comparisons across steps of length thirteen.
+
+Let $\mathbb P$ be a probability law on these packings
+invariant under all translations in the first $d-1$ coordinates.
+Write $\sum_* $ for summation over $p\in P$ with
+$p'\in[0,1)^{d-1}$. Assume that
+\begin{equation}\label{price}
+        0\le M=\EE\sum_* e_p <\infty .
+\end{equation}
+We use the following local volume and divergence notation.
+Choose a smooth nonnegative radial function $\psi$, at least
+two on the ball of radius $a\ge 10$ and supported within
+radius $2a$, with $a$ sufficiently large. Define
+\begin{align}
+ V(P-p)&=\int_{\R^d}
+       \frac{\psi(x-p)}{\max(1,\sum_{q\in P}\psi(x-q))}\dd x,\notag\\
+ W(P-p)&=V(P-p)-16+\sum_{q\in P}
+       \left(g(P-p,q-p)-g(P-q,p-q)\right).                     \label{W}
+\end{align}
+Take a bounded continuous invariant transfer $g$ of finite
+range and finite dependence, regular on the models, such that
+$W$ vanishes there. The local calibration of
+\cite[Lemma 5]{signed} is one choice. Regularity here means
+an $O(D_s)$ comparison with the model on corresponding
+arrows in a sufficiently large fixed window. We can work
+on all separated sets for the local formulas. If needed, a
+continuous local transfer on the covering subspace extends
+by continuous extension from the compact space of its local
+data, a range cutoff and orthogonal averaging. Only continuity
+of this extension will be needed. Put
+\begin{equation}\label{cost}
+                     I=\EE\sum_* W(P-p).
+\end{equation}
+This integral converges absolutely. In fact $|W|\ll D_s$ for
+some fixed $s$ on the covering subspace, and for every fixed
+$s$ there is $C_s$ with
+\begin{equation}\label{dprop}
+     D_s(P-p)\le C_s\sum_{q\in P,\ |q-p|\le C_s} e_q
+\end{equation}
+by \cite[Lemma 4]{signed}. The expected total over the unit
+column is therefore finite. This also follows from horizontal
+stationarity by covering a bounded enlargement of the column
+by finitely many translates.
+
+\begin{theorem}\label{main}
+There is a finite $b>0$ such that the following holds.
+In addition to \eqref{price} assume that for a sequence
+$T\to\infty$,
+\begin{equation}\label{decay}
+   \log(2+T)^b\,\EE\sum_{*,\ T\le |p_d|\le 2T} e_p
+               \longrightarrow0 .
+\end{equation}
+For each fixed $c\in\R$ there are periodic packings $P_j$
+of minimum distance two with specified cells of volume $A_j$,
+population $n_j$ and horizontal side $L_j$ such that
+\begin{equation}\label{period}
+ \limsup_{j\to\infty}
+ \frac{ A_j-16 n_j-c\sum_{\text{cell}} D_r(P_j-p) }
+      { L_j^{d-1} }\le 2(I-c M).
+\end{equation}
+Here $L_j$ and $A_j/L_j^{d-1}$ both tend to infinity.
+The last period vector need not be vertical.
+\end{theorem}
+
+In particular a negative value of $I$ gives a periodic
+improvement over Barnes--Wall. If $I=0$ and $M>0$, no sharp
+bound for all periodic packings can give a uniform positive
+bonus per unit of mismatch. The same conclusions hold for
+laws with any finite positive moment
+$\EE\sum_* (1+|p_d|)^\alpha e_p<\infty$, however small
+$\alpha>0$. No restrictions are placed on a bounded layer
+around the interface other than the original packing and
+covering bounds.
+
+The link with \cite{relative} is direct. Root the samples
+at every site in the unit column, taking expectation of the
+resulting counting measure, and omit exact models. The
+measure has finite integrated mismatch. It is finite on
+compact sets off $\Models$ by \eqref{dprop} and compactness.
+For any nonnegative measurable transport, split destinations
+into the integer translates of the unit column. Translating
+each summand back to the central column gives exactly the
+incoming integral. Thus the measure is balanced under changes
+of root. Its intrinsic charge in that paper is $I$, which
+in particular does not depend on the calibration in \eqref{W}.
+This includes the possibility of a nonatomic measure of
+infinite mass. The related theorem of \cite{exterior} for a
+periodic cylinder needs only finite total mismatch on the
+quotient. Here we pay for the absence of periods in
+\eqref{decay}.
+
+\section{A rigidity lemma on a torus}\label{torus}
+
+We first prove two elementary facts about approximate
+identities in measure. They allow arbitrarily large
+frequencies. All convergence in this section is along a
+sequence. On bounded sets use Lebesgue measure. Write
+$\simeq$ for difference tending to zero in measure, using
+the ordinary distance in $\R$ or the chord distance on the
+unit circle. We omit the sequence index.
+
+\begin{lemma}\label{addition}
+Let $h$ on $(-4a,4a)$ take values in $\R$ or in the circle,
+written additively. Suppose
+\[
+             h(s+t)\simeq h(s)+h(t),\qquad |s|,|t|<2a .
+\]
+Then on $(-a/2,a/2)$ one has $h(s)\simeq \lambda s$ for
+some real $\lambda$ depending on the sequence index, with
+reduction on the circle as appropriate. All functions are
+measurable. The conclusion holds also in measure jointly
+with additional parameters in a probability space, with
+measurable slopes depending on the parameters.
+\end{lemma}
+\begin{proof}
+First take no parameters. Choose $l\in(a,3a/2)$, varying
+with the index, such that $h(u+l)-h(u)\simeq h(l)$ in $u$
+on $(-2a,2a)$, by averaging. Subtract a linear function
+taking value $h(l)$ at $l$. The remaining function $f$ on
+$[-l/2,l/2)$ satisfies the additive equation in measure
+on the group of length $l$ with normalized measure.
+Indeed one uses the chosen translation if reduction by
+$l$ or $-l$ is required. The unreduced sum and its shifts
+have uniformly bounded densities on the intervals used here.
+
+For circle values write $f$ multiplicatively. Then
+\[
+  1-o(1)=\Re\iint f(x)f(y)\overline{f(x+y)}\dd x\dd y
+     =\sum_{n\in\Z}|\widehat f(n)|^2\Re\widehat f(n).
+\]
+Since the weights sum to one, $f$ is close in mean square
+to one character. For real values, consider
+$D_x(y)=f(x+y)-f(y)$. For every $x$ and independent uniform
+$y,z$, $D_x(y)-D_x(z)\simeq0$ uniformly in $x$. Apply the
+approximate equation with the common increment $z-y$ at
+$y$ and at $y+x$. Both pairs of arguments have product Haar
+law. Hence $D_x$ concentrates about its lower median $m(x)$
+with error tending to zero in probability uniformly in $x$.
+This follows also by comparing with an independent sample on
+the opposite side of the median. The function $m$ is measurable
+and bounded for each index because a fixed quantile of
+$|f|$ controls all these medians. From
+$D_{x+y}(z)=D_x(y+z)+D_y(z)$ one obtains
+\[
+            \sup_{x,y}|m(x+y)-m(x)-m(y)|=o(1)
+\]
+by choosing $z$ with all three errors small. Integrating in
+$y$ gives $\sup|m|=o(1)$ and the original approximate
+equation gives $f\simeq0$. Restoring the subtracted line
+proves the claim.
+
+For parameters, minimize the integral of the distance capped
+at one over rational slopes to within a vanishing margin,
+using a fixed enumeration. This is measurable and gives the
+same infimum as all slopes. If the integrated error did not
+tend to zero, one could select individual parameter values
+with additive errors tending to zero but with fitting error
+bounded away from zero, contrary to the proof above.
+\end{proof}
+
+Write $e_i$ in this section for coordinate unit vectors and
+$\Delta_j^s z(x)=z(x+s e_j)/z(x)$.
+\begin{lemma}\label{phase}
+Let $z_1,\ldots,z_d$ be measurable unit complex functions
+on $(-5,5)^d$. Suppose that
+\begin{align}
+ z_i(x+s e_i)&\simeq z_i(x),\notag\\
+ (z_i z_j)(x+s(e_i+e_j))&\simeq(z_i z_j)(x)
+                        \qquad(i\ne j)                         \label{ray}
+\end{align}
+jointly for $x\in(-4,4)^d$ and $|s|<1$.
+On $(-1,1)^d$ one has
+\begin{equation}\label{affine}
+        z_i(x)\simeq \exp\big(i(b_i+(Bx)_i)\big)
+\end{equation}
+for a real vector $b$ and a real skew matrix $B$, both
+allowed to vary along the sequence.
+\end{lemma}
+\begin{proof}
+We will use two simple conventions. An estimate on a box
+in measure persists under affine substitutions of uniformly
+bounded density in that box. Also, approximate independence
+of one coordinate on an interval follows from approximate
+invariance for small shifts in that coordinate. More precisely,
+if the latter holds jointly for the base and the shift on a
+slightly larger interval, the two values at independently
+chosen arguments in the interval agree in measure. Subdivide
+the segment between the arguments into a fixed number of
+equal steps short enough for the estimate. The maps from
+the two arguments to each base and step have bounded density.
+One may then replace the function by one independent of the
+coordinate by selecting a typical slice. These statements
+work for real functions using the distance capped at one.
+
+On $(-7/2,7/2)^d$ we may therefore replace each $z_i$ by
+a function independent of $x_i$, up to errors in measure.
+The second part of \eqref{ray} gives
+\begin{equation}\label{swap}
+             \Delta_j^s z_i\simeq(\Delta_i^s z_j)^{-1}
+                  \quad (x\in(-3,3)^d,\ |s|<1/4).
+\end{equation}
+At fixed $s$ and fixed coordinates other than $i,j$, the
+left side depends just on $x_j$ and the right side just on
+$x_i$. Comparing independent samples as above gives
+$\Delta_j^s z_i\simeq h(s)$ and
+$\Delta_i^s z_j\simeq h(s)^{-1}$ jointly, with the other
+coordinates as parameters. Composing increments on the
+smaller box gives $h(s+t)\simeq h(s)h(t)$ for
+$|s|,|t|<1/10$. By \Lem{addition} we have
+\begin{equation}\label{pair}
+             \Delta_j^s z_i(x)\simeq \exp(i s c_{ij}(x)),
+         \quad x\in(-5/2,5/2)^d,\quad |s|<1/40 ,
+\end{equation}
+where $c_{ij}=-c_{ji}$ is real and independent of $x_i,x_j$.
+
+For a third index $k$, commute differences and use
+\eqref{swap} three times. This gives
+\begin{align*}
+ \Delta_k^t\Delta_j^s z_i
+  &\simeq(\Delta_i^s\Delta_k^t z_j)^{-1}
+    \simeq \Delta_j^t\Delta_i^s z_k
+    \simeq(\Delta_k^s\Delta_j^t z_i)^{-1}.
+\end{align*}
+In particular, for $x\in(-2,2)^d$, if
+$A(t)=c_{ij}(x+t e_k)-c_{ij}(x)$,
+\begin{equation}\label{cross}
+          \exp\big(i[s A(t)+t A(s)]\big)\simeq 1
+                      \qquad (|s|,|t|<1/40).
+\end{equation}
+Compare $t,t'$ and $t+t'$ in this formula and integrate in
+$s$. The average of $|1-\exp(i s v)|^2$ on the fixed
+interval is bounded below away from zero for real $v$
+outside any neighborhood of zero. It follows that
+$A(t+t')\simeq A(t)+A(t')$ in the \emph{real} metric
+for $|t|,|t'|<1/100$. Thus $A(t)\simeq \lambda(x)t$ on
+a smaller fixed interval by \Lem{addition}.
+Equation \eqref{cross} now forces $\lambda\simeq0$,
+by integrating first over $s$ and then over $t$ bounded
+away from zero. This argument does not restrict to the
+diagonal of a two-variable estimate in measure.
+
+Consequently $c_{ij}$ is approximately independent of each
+other coordinate. Comparing independent $x$ and $y$ on
+$(-3/2,3/2)^d$ by changing one coordinate at a time gives
+$c_{ij}\simeq B_{ij}$ for real constants with
+$B_{ij}=-B_{ji}$. Put $B_{ii}=0$. Dividing $z_i$ by
+$\exp(i(Bx)_i)$ leaves approximate invariance for short
+shifts in every coordinate, so this quotient is close to
+a constant on $(-1,1)^d$.
+\end{proof}
+

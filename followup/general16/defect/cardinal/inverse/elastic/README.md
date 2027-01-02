@@ -7,7 +7,7 @@ $$
    \sum_x b_x^2+\lambda\sum_x\sum_{y\ne x} b_x b_y C(y-x)
           \ \ge\ \frac{16}{V}\left(\sum_x b_x\right)^2 .
 $$
-Use one cell for $x$, all copies for $y$. Expansion and compression at Barnes–Wall force $\lambda=128/45$ if the sign is to hold even without a minimum distance. For a packing with minimum two, any fixed nonnegative coefficient working on all unit weights would imply general optimality. The two global questions are open.
+Use one cell for $x$, all copies for $y$. Expansion and compression at Barnes–Wall force $\lambda=128/45$ if the sign is to hold even without a minimum distance. For a packing with minimum two, any fixed nonnegative coefficient working on all unit weights would imply general optimality. The [free variant fails](../global/free/scans/README.md). The global question on separated sets is open.
 
 **Theorem 1** proves the endpoint inequality on small deformations of Barnes–Wall. Each contact vector can change independently subject to coming from actual positions. There is **no separation requirement**, weights can have either sign, and the same tolerance works on every period cell. The lower bound charges the variance of the weights, changes in the periods and the squared displacement differences along contacts. Sites can be deleted by taking weight zero.
 

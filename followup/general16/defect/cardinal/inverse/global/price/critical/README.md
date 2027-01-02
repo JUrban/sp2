@@ -6,9 +6,9 @@ Use the signed cardinal function $C$, the banded modular kernel $M$ with $M(0)=1
 $$
          (C+tM)[\mu]-(1-c)B \ \ge\ 16(c+t)m^2/V
 $$
-universal. It is finite. **Proving $t_*=0$ would imply ordinary Barnes–Wall optimality.** The value is unknown. A positive value by itself would leave ordinary optimality unsettled.
+universal. It is finite. **[The new counterexample](../../free/scans/README.md) proves $t_*>0.257$.** Its nearest pairs are too short for ordinary packing. The transition conclusions below now apply unconditionally, subject to independent review.
 
-## Consequences if the least cost is positive
+## Consequences of positive least cost
 
 1. **Unbounded number of changed sites.** One can compute $t_*$ as a supremum of a ratio evaluated on finite changes to any one reference. For every fixed $N$ the supremum using at most $N$ locations would be strictly smaller, no matter how far apart the changes. This leaves open a negative cost at $t=0$ on finitely many sites. The conclusion concerns approaching the full critical value.
 2. **Another optimal state.** At $t_*$ the reference ground states would coexist with a nonreference state admitting no finite improvement. It has mass density exactly $1/16$, up to a uniform boundary discrepancy on every cube. Its spacing need not be two. It cannot differ from a reference at just finitely many locations.

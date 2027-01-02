@@ -6,7 +6,7 @@
 
 Take the [cardinal function](../../cardinal.pdf) with $C(0)=1$ and integral 16. Use $c=45/128$ on the diagonal instead of one, keeping $C(y-x)$ for every interaction of distinct sites. In one cell of volume $V$ the sharp target for the energy of arbitrary nonnegative masses of total mass $M$ is $(45/8)M^2/V$. The inner sum includes all images in other cells. The [local theorem](../elastic/full/README.md) applies near every known periodic even optimum.
 
-* **Without any separation** we get at least $(81/32)M^2/V$ and independently at least $(c/2)\sum b_x^2+M^2/(25V)$. The sharp bulk target remains open.
+* **Without any separation** we get at least $(81/32)M^2/V$ and independently at least $(c/2)\sum b_x^2+M^2/(25V)$. The [binary counterexample](free/scans/README.md) disproves the sharp target in this unrestricted setting.
 * **At separation two** the off-diagonal matrix divided by $c$ has spectral norm at most $1/2$, even in infinite volume. The earlier uniform bound on the row sums after this normalization was greater than one. This proves existence, uniqueness and locality of the positive optimizing weights on every packing.
 * On page 3 we bound the total optimized weight above and below by the sums of two explicit functions of the individual row sums. These differ only in the coefficient of the squared row sum. Bounding the upper sum by $V/16$ would prove optimality. No such inequality is established here.
 

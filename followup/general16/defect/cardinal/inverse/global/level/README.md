@@ -1,5 +1,7 @@
 # Packing as a nonlinear integral inequality
 
+**Update.** The [signed test without separation fails](../free/scans/README.md). The hard packing test below and the sampling criterion on separated sets remain open.
+
 [Eight-page draft](level.pdf) · [LaTeX](level.tex) · [Plan and derivation](plan.md) · [Global energy estimates](../README.md)
 
 Let $f$ be any smooth nonnegative function of compact support. Write $W(x)$ for the integral of $f$ over the open radius-two ball about $x$. **Ordinary Barnes–Wall optimality in dimension sixteen is equivalent to**

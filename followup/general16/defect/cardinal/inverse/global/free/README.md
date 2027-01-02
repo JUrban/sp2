@@ -2,7 +2,7 @@
 
 [Eight-page draft](free.pdf) · [LaTeX](free.tex) · [Plan](plan.md) · [Global estimates](../README.md) · [Ordinary packing and the clipping tests](../level/README.md)
 
-Consider the stronger smooth energy conjecture. Maximize twice the total mass minus the energy divided by $45/128$, per volume. Write $\rho_*$ for this supremum over periodic patterns. The conjecture is $\rho_*=1/16$, which would imply Barnes–Wall optimality. The proved range here is $1/16\le\rho_*\le5/36$. This upper bound for the free problem is weaker than the [direct sphere packing estimate](../../../../../tapered/README.md).
+Consider the stronger smooth energy conjecture. Maximize twice the total mass minus the energy divided by $45/128$, per volume. Write $\rho_*$ for this supremum over periodic patterns. The [counterexample](scans/README.md) disproves $\rho_*=1/16$ in the free setting. The proved range now is $(1/16)/0.88<\rho_*\le5/36$. This upper bound for the free problem is weaker than the [direct sphere packing estimate](../../../../../tapered/README.md).
 
 **If there is any ordinary packing improvement**, there is a positive weighted pattern with density of mass above $1/16$ satisfying all of Theorem 1. No finite changes of any positions, weights or number of sites improve its score. Some consequences follow.
 

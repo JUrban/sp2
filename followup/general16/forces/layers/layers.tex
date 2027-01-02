@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Where can pressure concentrate in a densest sphere packing?},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad GENERAL DIMENSION}
+\fancyhead[R]{\small\sffamily\color{ink}STATIONARY CONTACT FORCES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Where can pressure concentrate\\in a densest sphere packing?\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN AFFINE TEST \quad / \quad CONTACT WALKS \quad / \quad DENSITY IN THE SPAN}
+
+\medskip
+\noindent
+An optimal packing may transmit a load along a single line of contacts. We show that its translation hull always supplies an isotropic pressure assembled from at most $d(d+1)/2$ stationary networks of forces on actual contacts. Each network has positive density in its own affine span, possibly of dimension less than $d$. No limit of the forces on periodic approximants is needed. The key is to recover a stationary spatial law starting only from the distribution of a step of a stationary walk. A discrete maximum principle controls the change of measure.
+
+\section{Pressure in a translation hull}
+
+Use unit balls in $\R^d$. Let $\rho_d$ denote the supremum of upper number densities, using cubes of side tending to infinity. One obtains the same supremum using balls, by comparison with periodic copies of the contents of a cube with a buffer and subdivision of a large ball into large cubes. A packing $P$ is the closed set of centers, at separation at least two. Its hull is the closure of all translates in the vague topology of counting measures. This topology gives a compact metrizable space of packings, including the empty set, by separation. A packing has \emph{uniform optimal density} if on every cube of side $l\ge1$ it has
+\begin{equation}
+                      \rho_d l^d+O_d(l^{d-1})                 \label{density}
+\end{equation}
+centers. Write $v^{\otimes2}=vv^{\mathsf T}$.
+
+Fix a linear space $H\subset\R^d$ of dimension $k\ge1$. By a \emph{stationary network in $H$} we mean a probability law on a packing $P$ in the full space, with a distinguished set $Y\subset P\cap H$ and forces $w(x,y)$ on $Y$. The joint law is invariant and ergodic under translations in $H$. We require almost surely
+\begin{align}
+ 0\le w(x,y)=w(y,x)<\infty,\quad
+ w(x,y)&=0\quad\text{unless } |x-y|=2, \notag\\
+ a(x):=\sum_y w(x,y)&>0,\quad
+                      \sum_y w(x,y)(y-x)=0 \quad (x\in Y).    \label{balance}
+\end{align}
+The graph of the positive edges is connected and $Y$ spans $H$ affinely. In a unit-volume cube $Q$ of $H$, impose
+\begin{equation}
+ \EE \#(Y\cap Q)>0,\qquad \EE\sum_{x\in Y\cap Q}a(x)=1 .
+\end{equation}
+Its matrix of pressure is
+\begin{equation}
+ \A=\EE\sum_{x\in Y\cap Q}\sum_{y\in Y}w(x,y)(y-x)^{\otimes2}.
+\end{equation}
+It has trace four and range $H$ by stationarity and the spanning property. The ordinary density of $Y$ in $H$ is its intensity, almost surely, by the spatial ergodic theorem. We also give a direct lower density argument.
+
+\begin{theorem}\label{main}
+Let $\K$ be the translation hull of any packing attaining $\rho_d$. There are at most $d(d+1)/2$ stationary networks, possibly in different linear spaces, whose pressure matrices satisfy
+\begin{equation}
+        \sum_j b_j\A_j=\frac4d\Id,\qquad
+                   b_j>0,\quad\sum_j b_j=1 .                  \label{iso}
+\end{equation}
+All the ambient packings may be taken in the same minimal translation-invariant compact subset of $\K$, consisting of packings of uniform optimal density. In each network the graph $Y$ has positive lower density in its space, and the walk taking a step with probability $w(x,y)/a(x)$ has a stationary ergodic law when rooted with weight $a$. There is a local integrability estimate on $a$ in Theorem~\ref{lift}.
+\end{theorem}
+
+For dimension sixteen this gives at most $136$ networks, with mean matrix $\Id/4$. If none of the packings in the hull has a positive-density equilibrium network in a proper affine subspace then all these networks live in the full space. The possibility of smaller spaces matters even on a lattice. On $2\Z^d$, for instance, loads along single coordinate lines suffice to produce the tensor in \eqref{iso}, using the same definitions without density optimality. A one-dimensional component in the theorem must be an entire doubly infinite chain of contacts.
+
+In finite periodic jamming theory the dual variables for strict jamming include an equilibrium stress and an affine condition on its tensor, see Connelly, Shen and Smith \cite{css}. When seeking only a pressure, one can test the entire translation hull at once. The geometric question is what this says for ordinary spatial averages. We use a maximum principle as in the study of balanced random walks, compare Guo and Zeitouni \cite[Theorem 3]{gz}. Here the unknown spatial law is an \emph{output}. We allow arbitrary real displacements, degeneracy at every single site, and no given random medium with respect to which the law of the walk is absolutely continuous.
+
+\section{Choosing the contact laws}
+
+\begin{lemma}
+The hull in Theorem~\ref{main} contains a nonempty compact invariant set on which \eqref{density} holds everywhere.
+\end{lemma}
+\begin{proof}
+Average translates over cubes witnessing the upper density and pass to a limit. This gives a translation-invariant probability of intensity $\rho_d$ by testing with a continuous function of integral one supported in the unit ball and estimating the boundary layer by separation. The intensity of any stationary packing is at most $\rho_d$ since a cube of side $l$ with $n$ sites gives a periodic packing of intensity $n/(l+2)^d$. This proves the upper half of \eqref{density}.
+
+For any fixed $l>4$, the closed cube of side $l$ must almost surely contain at least $\rho_d(l-4)^d$ sites. Otherwise place disjoint such cubes with gaps of width four and a uniform random grid shift. In every deficient cube replace the contents by a fixed pattern in the concentric cube of side $l-4$ containing at least $\rho_d(l-4)^d$ sites, available by the mean count. The result is stationary and increases intensity, since at each replacement we gain at least one site and only a bounded boundary correction is needed when counting on large cubes. This is impossible. The lower bound on the count in a closed cube is a closed condition, so holds throughout the support, for every cube. Passing to slightly smaller cubes if necessary proves the lemma.
+\end{proof}
+
+Choose a minimal nonempty compact invariant subset $\K_0$ of that support by compactness applied to chains of compact invariant subsets. Let $\XX=\{P\in\K_0:0\in P\}$. Define the compact space of oriented contacts
+\[
+           \mathcal D=\{(P,v):P\in\XX,\ v\in P,\ |v|=2\}.
+\]
+A \emph{balanced contact law} is a probability $\eta$ on $\mathcal D$, invariant under $(P,v)\mapsto(P-v,-v)$, satisfying
+\begin{equation}
+            \int h(P)\cdot v\dd\eta(P,v)=0
+            \qquad(h\in C(\XX,\R^d)).                        \label{bal}
+\end{equation}
+The class is compact and convex. Write $\A(\eta)=\int v^{\otimes 2}\dd\eta$.
+
+\begin{lemma}\label{strain}
+The tensor $(4/d)\Id$ is a convex combination of at most $d(d+1)/2$ matrices $\A(\eta)$ for extreme balanced contact laws.
+\end{lemma}
+\begin{proof}
+There must be contacts in $\mathcal D$, since otherwise compactness gives a uniform gap allowing a global compression. For any traceless symmetric $D$ and any $h\in C(\XX,\R^d)$ consider
+\begin{equation}
+       v\cdot\big(Dv+h(P-v)-h(P)\big).                         \label{test}
+\end{equation}
+This cannot be strictly positive everywhere. Indeed if it were, replace $D$ by $D-\delta\Id$ for a sufficiently small $\delta>0$. Positivity persists even at distances from two to $2+\eps$ in all the packings in $\K_0$, by compactness, with the same formula. Now move each $x\in P$ to
+\[
+       (\Id+s(D-\delta\Id))x+s h(P-x).
+\]
+For near pairs separation follows by expansion of the squared distance, and farther pairs stay separated for all sufficiently small $s>0$ by boundedness of $h$. The determinant of the affine part is strictly below one, contradicting optimality. For the count here \eqref{density} also holds with $o(l^d)$ errors on dilates of a fixed parallelepiped, by subdivision into cubes, and bounded displacements preserve the resulting density.
+
+Separate the linear space of \eqref{test} from the open cone of strictly positive continuous functions. The separating functional is positive after a choice of sign, annihilates the space and normalizes to a probability by Riesz representation. Symmetrize by edge reversal, which preserves \eqref{test}. The tests with $D=0$ now give \eqref{bal}. The others give $\A=(4/d)\Id$.
+
+The image of the balanced laws lies in the affine space of symmetric matrices of trace four. By finite-dimensional convexity this point is a convex combination of at most $d(d+1)/2$ extreme image points. Each has a compact face for fiber. Choose an extreme law there, for instance by successively maximizing a countable dense list of continuous tests on the preceding faces. The remaining intersection is a singleton, extreme also among all balanced laws.
+\end{proof}
+
+\section{An extreme law and its walk}
+
+Let $\eta$ be one of these extreme laws, $\RM$ its marginal on $\XX$ and $p(P,v)$ its conditional step probabilities. We use Borel versions, for example by ordering the finite list of neighbors lexicographically and taking Radon--Nikodym derivatives of the corresponding measures. By \eqref{bal} the mean step is zero almost surely. By symmetry the Markov operator
+\[
+            Tf(P)=\sum_v p(P,v) f(P-v)
+\]
+is self-adjoint on $L^2(\RM)$ and preserves $\RM$. All assertions valid $\RM$-almost everywhere may be used along every positive-probability finite path from almost every root, by stationarity and countability of the times. This includes positivity of the probability of the reverse edge, by symmetry. Thus the sites reachable in the physical packing form a connected set $Y=Y(P)$ with origin, and the same set rerooted is obtained from every site in it. The edge probabilities can be recorded at all these sites. This decoration is Borel by enumeration of finite paths.
+
+Only constants satisfy $Tf=f$ in $L^2(\RM)$. Indeed the integral of $|f(P-v)-f(P)|^2$ then vanishes. A nontrivial level set of a real such $f$ would split $\eta$ into two balanced laws, contrary to extremality. In particular with $H$ the range of $\A(\eta)$, the span of $Y$ is almost surely $H$. To see this, the orthogonal projection onto that span is a bounded measurable matrix unchanged under positive steps, hence constant. It contains all step directions almost surely, and no step outside $H$ has positive probability, since its squared projection on $H^\perp$ has mean zero. Write $k=\dim H$.
+
+For an integer $t\ge1$ sample at times $0,t,2t,\dots$ the walk which at each time holds with probability $1/2$ and otherwise takes a step according to $p$. Keep the actual locations in $H$, even when the rooted packings repeat. Let $p_t(P,z)$ be the resulting probability of a displacement $z$ in a single sampled step. This step has
+\begin{equation}
+        |z|\le 2t,\qquad
+        \sum_z p_t(P,z)z=0,\qquad
+        \sum_z p_t(P,z)|z|^2=2t.                              \label{mean}
+\end{equation}
+The last identity follows by orthogonality of successive martingale differences. Define
+\begin{equation}
+ M_t(P)=\max_{z_1,\ldots,z_k}
+       |\det_H(z_1,\ldots,z_k)|\prod_{j=1}^k p_t(P,z_j).       \label{det}
+\end{equation}
+For almost every root $M_t$ is positive for some $t$ since any finite list of reachable sites may be reached at a common time by allowing holds.
+
+\begin{lemma}\label{time}
+For every bounded Borel function $f$ of the decorated root, the average of $f$ over the first $N$ sampled times tends almost surely and in $L^2$ to $\RM(f)$, starting from $\RM$.
+\end{lemma}
+\begin{proof}
+The decorated root is a function of $P$. The sampled operator $T_t=((\Id+T)/2)^t$ has only constants as fixed vectors. Indeed equality in its mean square contraction forces equality of the initial and final values when the vector is fixed, and each original step remains possible. For centered $f$ the Ces\`aro averages of $T_t^j f$ tend to zero in $L^2$, by telescoping on the range of $\Id-T_t$, dense in the centered subspace by self-adjointness. Thus the same holds for the quadratic averages of observations along the walk, by summing the covariances $\langle f,T_t^{|i-j|}f\rangle$. Almost sure convergence follows by applying Birkhoff's theorem to the stationary trajectory, since the $L^2$ limit identifies the limit. The same proof applies to the original walk. The stationary paths are ergodic as well. The probability of a shift-invariant event on the future path, conditional on the initial root, is a bounded fixed vector by the Markov property. Being constant, it gives the same probability conditional on any finite history by invariance. Thus the event is independent of itself.
+\end{proof}
+
+\section{Spatial averaging along the span}
+
+Let $B_R$ be the open radius $R$ ball in $H$, of volume $\omega_kR^k$. For a stationary probability $\nu$ of decorated packings under translations in $H$, write $\lambda$ for its \emph{site measure} on roots of $Y$, defined for any nonnegative $F$ by
+\begin{equation}
+          \lambda(F)=\EE_\nu\sum_{x\in Y\cap Q}F(\xi-x).        \label{camp}
+\end{equation}
+Here $\xi$ is the whole decorated packing and $Q$ is as in Section 1. This is the Palm measure without normalizing by intensity. We continue to write $\RM$ for the decorated version of the contact marginal.
+
+\begin{theorem}\label{lift}
+For every extreme balanced contact law there is an ergodic stationary network in $H$ with $\A=\A(\eta)$. Its root measure $\lambda$ is equivalent to $\RM$, with
+\[
+          \dd\RM=a(0)\dd\lambda,\qquad
+                   w(x,x+v)=a(x)p(P-x,v).
+\]
+The marks needed in \eqref{camp} are $Y$ and the outgoing probabilities. For $k>1$ and each $t\ge1$,
+\begin{equation}
+  \left(\int a(0)^{k/(k-1)} M_t^{1/(k-1)}\dd\lambda
+                 \right)^{(k-1)/k}\le16t .                   \label{bound}
+\end{equation}
+For $k=1$ the estimate is $\|a(0) M_t\|_\infty\le16t$. In dimension one the equal, opposite steps actually force constant pressure on the whole chain.
+\end{theorem}
+
+We first prove the needed deterministic estimate.
+
+\begin{lemma}\label{abp}
+Use a sampled walk satisfying \eqref{mean} on a separated set $Y\subset H$, with $0\in Y$. Stop at its first sampled exit $\tau$ from $B_R$. Let $f(x)\ge0$ be a bounded function on the sites which vanishes when $M_t(x)=0$. Then
+\begin{equation}
+       \EE_0 \sum_{j<\tau} f(X_j)
+           \le (R+2t)\left(\frac1{\omega_k}
+                \sum_{x\in Y\cap B_R}\frac{f(x)^k}{M_t(x)}
+                    \right)^{1/k},                            \label{abpformula}
+\end{equation}
+with $0/0=0$ and $X_j$ the position at sampled step $j$.
+\end{lemma}
+\begin{proof}
+Set $u(x)$ equal to the expected sum starting at $x$, zero off $B_R$. This is finite since $|X_j|^2-2tj$ is a martingale and at time $\min(j,\tau)$ from inside the ball the norm is at most $R+2t$. At each interior site consider the slopes $h\in H$ for which $u(y)-h\cdot y$ on $Y\cap\overline B_{R+2t}$ is maximal there. Together these slope sets cover the open ball of radius $u(0)/(R+2t)$ by comparison with the value at zero.
+
+At any such slope all the gaps $u(x)-u(x+z)+h\cdot z$ at possible displacements are nonnegative, with $p_t$-mean $f(x)$ by harmonicity with source and \eqref{mean}. Thus in each direction $z$ with positive probability the variable $h\cdot z$ lies in an interval of length $f(x)/p_t(x,z)$. Taking $k$ directions attaining \eqref{det} bounds the volume of slopes at $x$ by $f(x)^k/M_t(x)$ when the determinant is positive. If $f(x)=0$, even one nonzero possible step constrains the slope to a hyperplane, and there is such a step by \eqref{mean}. Comparing volumes proves \eqref{abpformula}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lift}]
+Start with a root of law $\RM$. Use the actual ambient packing $P$, mark the members $Y$ of its contact component from Section 3, and at these sites record the outgoing probabilities as probability measures on the sphere of radius two in $H$. This is a compact marking space, including an isolated symbol for sites outside $Y$. By separation the space of decorated packings with marked sites in $H$ is compact. In limits the support of each outgoing measure still points to marked neighbors, by closedness and local finiteness. The function $M_t$ is continuous at a marked root in this space. Indeed every possible path of length at most $t$ stays in a fixed ball. In convergent samples the finitely many relevant vertices can be tracked in a slightly larger ball avoiding the limiting vertices on its boundary. Distinct possible endpoints are separated, so the individual probabilities converge. A new exact contact in the limit that did not carry mass poses no problem. Thus all the endpoint probabilities obtained by finite summation converge, as does the maximum.
+
+Translate this entire decorated object by the negative of a uniform point of $B_R$. Extract a weak limit $\nu_0$ as $R\to\infty$, invariant under translations in $H$ by the boundary estimate. Write $\lambda_0$ for \eqref{camp} with this law. For continuous functions $g$ on marked roots, along the chosen sequence
+\begin{equation}
+       \frac1{|B_R|}\EE_{\RM}\sum_{x\in Y\cap B_R}g(\xi-x)
+                      \longrightarrow\lambda_0(g).              \label{limit}
+\end{equation}
+Indeed, use a smooth compact weight of integral one in \eqref{camp} in place of the cube indicator, justified by translation invariance. The smoothed count is continuous, and the change in the left hand side costs $O_g(R^{-1})$ by separation within $H$.
+
+\paragraph{Comparing the two ways of choosing a root.}
+Take a nonnegative continuous $g$ and put $f=M_t^{1/k}g$. On the trajectory starting with root law $\RM$, take $N=\lfloor R^2/(8t)\rfloor$. By the stopped second moment, the chance of exit by step $N$ is at most $2tN/R^2\le1/4$. By Lemma~\ref{time}, the first $N$ observations have average $\RM(f)+o(1)$ in $L^1$. Keeping just paths which do not exit, we obtain
+\[
+   \EE_{\RM}\EE_0\sum_{j<\tau} f(\xi-X_j)
+              \ \ge\ N\big(\tfrac34\RM(f)-o(1)\big).
+\]
+The upper bound from Lemma~\ref{abp}, Jensen's inequality and \eqref{limit} is
+\[
+                (R+2t) R\,\big(\lambda_0(g^k)+o(1)\big)^{1/k}.
+\]
+It follows, with room in the constant, that
+\begin{equation}
+         \int M_t^{1/k}g\dd\RM\le 16t\,\|g\|_{L^k(\lambda_0)} . \label{ac}
+\end{equation}
+By finite-measure duality the measure $M_t^{1/k}\RM$ has a density of conjugate norm at most $16t$ with respect to $\lambda_0$. This includes the $L^\infty$ assertion when $k=1$. The same subsequence works for all $t$. Since some $M_t$ is positive at almost every $\RM$-root, we have
+\[
+                         \RM=a_0\lambda_0 .
+\]
+This is the step that rules out a singular pressure law within the span.
+
+\paragraph{Recovering an ordinary network.}
+At a root $\xi$ write $p_\xi(v)$ for the marked probability. Under $\RM$, rerooting along an edge of positive probability carries precisely the same decorating rule. Thus the pushforward of $\eta$ to decorated edges has the form $a_0(\xi)\dd\lambda_0(\xi)\,p_\xi(v)$, with counting in $v$, and is invariant under reversal. The unweighted measure $\dd\lambda_0(\xi)$ times counting on contacts within $Y$ also has this invariance by stationarity. To see it, compute a bounded edge test per unit volume of a large cube. The difference between summation at the first and the second endpoint involves only the boundary layer, of negligible relative size. Taking derivatives of measures gives
+\[
+           a_0(\xi)p_\xi(v)=a_0(\xi-v)p_{\xi-v}(-v)            \tag{4.6}
+\]
+for $\lambda_0$-almost every root, on all such edges. This remains true when the two ends are identical as rooted objects, since the oriented step is retained.
+
+By \eqref{camp} and covering $H$ by countably many cubes, this identity and finiteness of $a_0$ hold at every marked site in $\nu_0$-almost every sample. Every site with $a_0>0$ has all the almost sure properties under $\RM$. In particular from this site the \emph{whole} marked set $Y$ is reachable by positive steps, and the identity propagates strict positivity to all of it. The event $E$ that some marked site has positive $a_0$ has probability $b>0$. Condition $\nu_0$ on $E$, obtaining $\nu$ with site measure $\lambda$. Set $a=ba_0$ on this event. Then $\RM=a\lambda$ and $0<a<\infty$ at every marked site almost surely. Defining $w$ by the asserted formula gives \eqref{balance} by reversal and \eqref{bal}. Its mean total at roots per unit volume is one because $\RM$ is a probability. The marked intensity is positive and the tensor of the network is $\A(\eta)$. Rescaling in \eqref{ac} reduces the dual norm by a factor $b^{1/k}$, giving \eqref{bound}.
+
+The conditioned law is ergodic under $H$. In fact, a translation-invariant event on the decorated samples gives an event at a marked root unchanged by any step. It has probability zero or one under $\RM$ by Section 3, hence also for the normalized site measure. Almost surely there is a marked site, so \eqref{camp} gives the same conclusion for $\nu$. For events invariant only modulo null sets one may first take an invariant version, by averaging the indicator over growing balls and taking the upper limit. The pressure-rooted walk is the one already considered in Section 3.
+
+For a direct proof of positive lower density, take one $t$ with $\RM(M_t^{1/k})>0$. By Lemma~\ref{time} and conditioning on the start, the path averages of $f=M_t^{1/k}$ tend in $L^1$ to this positive number for $\RM$-almost every initial root, by bounded convergence. Repeat the exit estimate for each such root, with $g=1$, to obtain
+\[
+      \liminf_{R\to\infty}\frac{\#(Y\cap B_R)}{|B_R|}
+               \ \ge \left(\frac{\RM(M_t^{1/k})}{16t}\right)^k .
+\]
+This passes to $\nu$ by equivalence at marked sites. In one dimension opposite contact steps must both occur with equal probability, giving the whole chain. Symmetry and normalization then give $a=2$ on the chain.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Theorem~\ref{lift} to the extreme laws of Lemma~\ref{strain}. The ambient packing stays in $\K_0$ through translation and limits.
+\end{proof}
+
+\section{Consequences and a limitation}
+
+The theorem supplies a family of tests for a possible improvement in dimension sixteen. If $\rho_{16}>1/16$, take a minimal family as above. Every member has the same density with surface errors. Every network on the list sees, in the surrounding packing, copies to arbitrary fixed accuracy of every finite patch in that family, at bounded distances depending on the patch and accuracy. Indeed translates of any open neighborhood cover the family by minimality, and a finite subcover suffices. Thus one may test the consequences of positive pressure together with recurring local obstructions in the \emph{same} compact family.
+
+Conversely, in any compact invariant family, if $(4/d)\Id$ is absent from the convex hull of tensors of stationary networks in the family, there is a strictly opening displacement of the form \eqref{test}, by the same separation argument, or a gap above two if there are no contacts. The velocity can be taken to depend on the packing in just a bounded window, by uniform approximation with the algebra generated by continuous compactly supported counts. Thus the entire family permits one uniform density improvement factor. The deformed packings need not belong to the family.
+
+This criterion alone cannot prove the desired bound. Pressure supported in a proper subspace does not count the sites outside that subspace. Even a full-dimensional network is allowed to ignore extra sites. The theorem does not show that the forces are positive at a positive fraction of sites in the full dimension when all the component spaces are proper. Nor does it assert that an arbitrary optimal packing, as opposed to a member of its translation hull, itself carries the indicated stress.
+
+\begin{thebibliography}{GG}
+\bibitem[C]{css} R. Connelly, J. D. Shen and A. D. Smith, \emph{Ball packings with periodic constraints}, \arx{1301.0664}.
+\bibitem[G]{gz} X. Guo and O. Zeitouni, \emph{Quenched invariance principle for random walks in balanced random environment}, \arx{1003.3494}.
+\end{thebibliography}
+\end{document}

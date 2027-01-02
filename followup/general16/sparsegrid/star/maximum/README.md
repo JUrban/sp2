@@ -1,5 +1,7 @@
 # Optimal 256-line systems and the maximum outer shell
 
+**[Application to 120 odd classes and distant tests](../../../distant/steps/README.md).** Use the antipodal and difference-lattice conclusions to propagate periods from a full shell of 512 senders.
+
 [Paper](maximum.pdf) · [TeX](maximum.tex) · [Sharp bound on the shell](../README.md)
 
 There are two starting hypotheses.

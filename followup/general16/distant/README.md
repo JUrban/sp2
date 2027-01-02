@@ -1,5 +1,7 @@
 # Distant pairs in arbitrarily chosen directions
 
+**[Constant-size tests at arbitrary distances](steps/README.md)** allow a finite arithmetic progression of window centers with any step. The radius and number of windows are independent of the step. The new theorem tests closeness to even integers within these windows.
+
 [Eleven-page proof](distant.pdf) · [LaTeX source](distant.tex) · [First plan](plan.md) · [Directional extension](regions.md) · [Research notebook](../NOTEBOOK.md)
 
 For a packing of unit balls in dimension sixteen, choose an open set $U$ of displacements containing arbitrarily large balls. The set need have no symmetry. There are a finite cutoff $D$ and a small tolerance $\epsilon>0$ such that the following implication proves the sharp upper density $\pi^8/(16\cdot8!)$.

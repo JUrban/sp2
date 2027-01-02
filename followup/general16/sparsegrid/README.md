@@ -1,5 +1,7 @@
 # Arbitrary occupation with doubled Barnes–Wall periods
 
+**[Both individual parity sets](../distant/steps/steps.pdf#page=5)** now have sharp bounds and stability for arbitrary occupancy. The odd part uses the [maximum outer shell](star/maximum/README.md). Mixing the two parity sets remains open.
+
 [Paper](torus.pdf) · [TeX](torus.tex) · [Independent integer check](check.cc) · [Log](check.log) · [Original experiment](plan.md)
 
 **[Marked contacts](marked/README.md)** gives a factor below 1.029653 for arbitrary occupation, with no periods. It uses two directional inequalities in addition to the four-shell test.

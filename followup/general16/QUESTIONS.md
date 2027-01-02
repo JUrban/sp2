@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 11:36 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 12:01 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** [The coefficient for actual packings](defect/cardinal/inverse/global/hard/README.md) is finite. A negative value would imply a real packing improvement. At any nonzero value, localized changes strictly lose, including [infinite tails](defect/cardinal/inverse/global/hard/tails/README.md) in codimension at least two. Aim for a structural theorem on a competing configuration at the threshold. In particular look for a mechanism preventing sparse critical deviations, then see how the pressure equations control the positive-frequency case. A separate target is a contradiction to a negative threshold without proving that it is positive.
+**Current decision.** Constant-size tests at [arbitrary steps](distant/steps/README.md) force violations at a long list of scales. Derive a quantitative statement about violations in a thin annulus by autocorrelation. Determine what this costs in integral tests for the bulk. Then return to the [smooth weighted sign test](defect/cardinal/inverse/global/smooth/plan.md). The signed threshold and the unrestricted moment problem are still open.
+
+**Previous decision.** [The coefficient for actual packings](defect/cardinal/inverse/global/hard/README.md) is finite. A negative value would imply a real packing improvement. At any nonzero value, localized changes strictly lose, including [infinite tails](defect/cardinal/inverse/global/hard/tails/README.md) in codimension at least two. Aim for a structural theorem on a competing configuration at the threshold. In particular look for a mechanism preventing sparse critical deviations, then see how the pressure equations control the positive-frequency case. A separate target is a contradiction to a negative threshold without proving that it is positive.
 
 **Previous decision.** The [256-word example](defect/cardinal/inverse/global/free/scans/README.md) proves the free conjecture false, even allowing a Fourier cost of 0.257. The [critical state](defect/cardinal/inverse/global/price/critical/README.md) thus exists, but need not have separation two. Stop the study of unconstrained external defects for now. Focus on the dependence on separation. Is there a universal estimate for the weighted signed problem on separated sets, or a mechanism turning its failure into a hard packing improvement? Test the shape of the required correction on the example and on small displacements around the reference. The hard nonlinear sign problem and the unrestricted four-point problem remain independent targets.
 

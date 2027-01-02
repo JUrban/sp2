@@ -1,5 +1,7 @@
 # Can an optimal packing be chosen with finite entropy?
 
+[A further selection at two exact lengths](springs/README.md) gives full rank on every finite patch and a convex reconstruction. A separate construction retains a nonzero bounded equilibrium stress on contacts.
+
 **[Six-page proof](selection.pdf) · [LaTeX](selection.tex)**
 
 Yes, in every dimension. Theorem 1 is a selection theorem. If a

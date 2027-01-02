@@ -1,0 +1,5 @@
+# Replace the logarithmic cutoff
+
+Take the cutoff vanishing wherever $A\ge1/J$ and reaching one at spatial distance $J$ from that set. It is $1/J$-Lipschitz. By the fixed-scale comparability of $A$ the $J$-neighborhood has volume at most a constant times $J^{16}(JS+J^2Q)$ per cell. Bounds on $q$ integrated over this region are $O(S/J+J^{18}Q)$ by Cauchy and Young. The light mass commutator is still $O((S+Q)/J)$ by using one power of displacement instead of a logarithm. This should improve the growth bound for the cost from exponential to polynomial.
+
+For genuinely separated configurations with arbitrary nonnegative weights, the local errors are controlled by $q$ alone. Indeed $W(x)\le b_x\le Z(x)$ at a site. Every site is heavy on small-$q$ regions. The positive overlap $S$ there is quadratic in the local errors by the double zeros of $U$. This gives the stronger uniform estimate $S+|F|\ll Q$ on separated measures. It is consistent with small dilations since $F$ has zero first variation. This uses the new observation on positions between the sites.

@@ -2,6 +2,8 @@
 
 [Next sprint through January 3](JAN02-03.md) · [Two-day closing report, January 1](DAY01.md) · [Research notebook](NOTEBOOK.md) · [Open questions](QUESTIONS.md)
 
+**[First variations at four-point level](uniqueness/lines/shear/arc/README.md)** · [Ten-page proof](uniqueness/lines/shear/arc/variation.pdf). Near the even shells the first-order signed change in every shell mean is one common dilation, under explicit moment and limiting hypotheses. Any candidate with density at least the target must cancel the two signs to first order.
+
 **[What each moment level sees](uniqueness/AFTER9.md)** · [Universal triangle counts](uniqueness/lines/shear/README.md). Every center of every periodic even optimum has all of Barnes–Wall's triangle counts. Four points distinguish the lattice property. The partial Fourier argument extends to formal moments.
 
 **[What the Euclidean moment hierarchy detects](uniqueness/lines/README.md)** · [Ten-page proof](uniqueness/lines/lines.pdf). No excess-density pair obstruction agreeing with Barnes–Wall to radius four can extend to the triangle test. At four points the sharp density holds under a bounded-range restriction to even shells without any prescribed multiplicities. There is also a linear estimate for approximate data. The unrestricted question is open.

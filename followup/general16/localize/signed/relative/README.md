@@ -1,6 +1,6 @@
 # Can an exact local proof exist?
 
-[Ten-page proof](relative.pdf) · [TeX](relative.tex) · [Initial plan](plan.md) · [Arithmetic examples](check.py) · [What happens at isolated defects](finite/README.md)
+[Ten-page proof](relative.pdf) · [TeX](relative.tex) · [Initial plan](plan.md) · [Arithmetic examples](check.py) · [What happens at isolated defects](finite/README.md) · [Interfaces with no periods](wall/README.md)
 
 A January 1 reader memo asked for a canonical divergence on the space of packings. Theorem A there gives approximate local certificates using probability measures. To seek an exact certificate with a stability term, we remove the finite reference family of known even optima and allow infinite measures. This gives an exact alternative. **Neither side of the alternative is established unconditionally for the packing problem.**
 

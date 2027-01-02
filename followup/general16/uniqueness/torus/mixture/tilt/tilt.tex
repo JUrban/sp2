@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Finite penalties for the two shell conditions},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FINITE SHELL PENALTIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\nstar}{n_*}
+\newcommand{\even}{\mathsf E}
+\newcommand{\odd}{\mathsf O}
+\newcommand{\sgn}{\mathsf S}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\Int}{\int}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\wh}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Nm}{\mathsf N}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Op}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\BW}{\rho_{\rm BW}}
+\newcommand{\rhost}{\rho_*}
+\newcommand{\oh}{\tfrac12}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\modu}{\operatorname{mod}}
+\newcommand{\SP}{\operatorname{supp}}
+\newcommand{\HHt}{\mathsf H}
+\newcommand{\KK}{\mathsf K}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\DA}{\mathcal D}
+\newcommand{\dB}{d_B}
+\newcommand{\en}{\mathcal E}
+\newcommand{\var}{\operatorname{Var}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}Finite penalties for the two shell conditions\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}SPHERE PACKING \quad / \quad CONDITIONING ON RARE EDGES}
+
+\medskip
+\noindent
+The union of the Barnes--Wall shells with the shells of a six-point obstruction gives a sharp bound on fourth moments with two kinds of square tests. We show that only a finite part of each support condition is needed at some finite level. Moreover, with a fixed spectral gap at the origin the allowed error in the density estimate is quadratic in departures from the two sets of shells on fixed balls. The key is to condition on an exceptional edge even when its frequency of occurrence tends to zero. The other four sites can then see only the less dense alternative. Higher powers of a low-frequency count separate this density loss from a possible gain elsewhere.
+
+\section{Results}
+
+Take minimum distance $\sqrt3$ in $\R^{16}$ and Fourier kernel $e(-x\cdot h)$ with $e(t)=\exp(2\pi\ii t)$. Write
+\[
+ c_A=\frac{7+\sqrt{145}}{32},\qquad
+ c_B=\frac{4096}{6561}=\frac{(4/3)^8}{16},\qquad c_A< c_B.
+\]
+We use the following two rows of squared lengths, both in physical space and in frequency:
+\begin{equation}\label{table}
+  \begin{array}{c|cc}
+     & |x-y|^2 & |h|^2\\\hline
+ \sA &\Z &\Z\\
+ \sB &\tfrac32\Z &\tfrac43\Z .
+  \end{array}
+\end{equation}
+An edge is of type $\sA$ if its squared length belongs to the first row alone. For arbitrary vectors let
+\[
+ d(v)=\dist(|v|^2,\Z\cup\tfrac32\Z),\quad
+ d'(h)=\dist(|h|^2,\Z\cup\tfrac43\Z),\quad
+ \dB(v)=\dist(|v|^2,\tfrac32\Z).
+\]
+Use the ordinary stationary pair measure $\gamma$ per unit volume including the diagonal, with number density $\rho=\gamma(\{0\})$. Its Fourier transform is a nonnegative measure. Set
+\[
+ \en_R=\int_{|v|\le R}d(v)^2\dd\gamma(v)
+             +\int_{|h|\le R}d'(h)^2\dd\wh\gamma(h),\qquad
+ A_L=\int_{|v|\le L}\dB(v)^2\dd\gamma(v).
+\]
+
+\paragraph{Moments.}
+Use stationary packing moments through order $k$. The factorial moment measures are nonnegative, symmetric, locally finite and supported on distinct sites with minimum separation $\sqrt3$. In the ordinary moments $\Gamma_j$ group repetitions of a site first. With $\EE$ denoting evaluation by these moments and $\EE 1=1$, require
+\begin{equation}\label{marked}
+          \EE \sum_{x_1,\ldots,x_r} f(x_1,\ldots,x_r)
+                           |F_{x_1,\ldots,x_r}|^2\ge0
+                       \qquad (r+2\deg F\le k)
+\end{equation}
+for nonnegative weights $f$. Here $F$ is a polynomial in the counts with the marks fixed, allowing arbitrary joint weights in each term. Marks may coincide. Use bounded Borel tests on bounded sets, extending to rapidly decreasing tests as below. The case $r=0$ is included. This is stronger than marking points and testing only linear counts. No realization by a point process is required.
+
+\begin{theorem}\label{gap}
+For any $L>0$ and $0<\delta<1$ there are finite $R,C$ and an even integer $k\ge6$ with the following property. For these moments with $\rho\ge c_B/2$, if
+\begin{equation}\label{low}
+                   \wh\gamma\{0<|h|<\delta\}=0 ,
+\end{equation}
+then
+\begin{align}
+  |\rho-c_B|+\big(\wh\gamma(\{0\})-\rho^2\big)+A_L
+                     &\le C\big(\en_R+(c_B-\rho)_+\big).
+                    \label{main}
+\end{align}
+In particular the union conditions through fixed finite radii suffice for the sharp upper density bound at a fixed finite level, with no assumption on the variance at frequency zero.
+\end{theorem}
+
+For the last assertion enlarge $R$ to at least one, since $\en_R=0$ then implies \eqref{low}. The target $c_B$ is attained by Barnes--Wall. In the scale of unit balls it is center density $1/16$, or volume fraction $\pi^8/(16\cdot8!)$. The constants and the order in Theorem~\ref{gap} are existential.
+
+\begin{theorem}\label{six}
+Fix $L,\delta$ as before. Already at order six there are finite $R,C$ such that without any spectral gap assumption, for $\rho\ge c_B/2$,
+\begin{equation}\label{sixest}
+ |\rho-c_B|+A_L\le C\left(\en_R+(c_B-\rho)_+
+                     +\wh\gamma\{|h|<\delta\}-\rho^2\right).
+\end{equation}
+Thus six sites suffice with the finite union restrictions when $\wh\gamma(\{0\})=\rho^2$.
+\end{theorem}
+
+The last equality holds for a periodic packing averaged by a uniform translate. The variance term on the right of \eqref{sixest} includes all the frequencies in the ball, including the origin after removal of the mass $\rho^2$. Both estimates are unconditional inequalities on their stated classes. Without control of their error terms they do not prove general optimality.
+
+\section{Bounds and two inputs}
+
+The count $X_U$ on a cell of diameter below separation is idempotent inside the moments. Products of such counts through order $k$ have expectation at most one. Indeed with up to $k-2$ marks, the square of $1-X_U$ allows deletion of a further cell. For the last two cells use Cauchy--Schwarz at the marks. This gives bounds on independent translates of unit boxes by finite partitions. The same argument applies after conditioning on any fixed number of marks with the remaining order at least two, using the remaining square tests. Conditional measures exist almost everywhere: on bounded sets absolute continuity in the marks follows by these cell estimates with a nonnegative test on the marks. Use disintegration on a countable exhaustion. Square conditions can be imposed simultaneously on a countable dense family of continuous tests and extended to bounded Borel tests by approximation in the finite marginal measures. These cell bounds also justify Schwartz tests throughout.
+
+We will use
+\begin{equation}\label{cost}
+                     \rho(\rho-c_B)\le C_0 A_{L_0}
+\end{equation}
+at order four, with some finite absolute $C_0,L_0$. This is the finite quadratic estimate \cite[Theorem 1]{finite} on scaling the minimum from two to $\sqrt3$ and changing from the rooted pair measure to $\gamma$. When $\rho<c_B$ the inequality is automatic. We may increase $L$ in the two theorems to include $L_0$.
+
+The second input is a strict branch of the union theorem.
+\begin{lemma}\label{strict}
+At order four if all physical squared distances are integral and the squared frequencies are in the union of \eqref{table}, then $\rho\le c_A$.
+\end{lemma}
+\begin{proof}
+Use inversion averaging and the two-component splitting in \cite{split}. In the notation of \cite[Section 4]{sharp} the first component has $\wh\gamma_A(\{0\})\le c_A a_A$ for its intensity $a_A$. The second has
+\[
+                     \wh\gamma_B(\{0\})=(2/3)^8 a_B .
+\]
+Indeed the mass at squared distance $9/2$ is zero by integrality and nonnegativity of the pair components. In the second radial formula of \cite{sharp} this mass is $4096(d-a_B)$ where $d=\wh\gamma_B(\{0\})/(2/3)^8$, by the counts at squared length three in the scaled coordinates \cite[Section 5]{trio}. Since $(2/3)^8<c_A$ and $a_A+a_B=\rho$, the variance bound $\rho^2\le\wh\gamma(\{0\})$ gives the assertion.
+\end{proof}
+
+\section{An observation made at a rare edge}
+
+Take a nonnegative real Schwartz function $w$ of integral one with Fourier support in $|h|<\delta$, for example the normalized square of the transform of a real even bump. Fix a nonnegative smooth compact function $H(x,y)$ supported away from $|x-y|^2\in(3/2)\Z$. Write
+\[
+           T=\sum_z w(z),\qquad M=\sum_{x,y}H(x,y),\qquad
+           m=\EE M .
+\]
+In particular $\EE T=\rho$. We choose $H$ large enough that with an absolute constant for the given $L$,
+\begin{equation}\label{H}
+             A_L\le C_L(m+\en_L).
+\end{equation}
+For instance take a compact smooth weight of integral one on $x$ times a smooth nonnegative function of $y-x$ equal to one near all exclusive $\sA$ shells up to $L$. Include the next shell if needed near the cutoff and keep the support off $(3/2)\Z$. At all lengths away from these shells the remaining cost is bounded by a constant times $d(v)^2$.
+
+\begin{lemma}\label{local}
+Fix $c_A<c<c_B$. There exist $R\ge L$ and $C_1<\infty$ such that at order six
+\begin{equation}\label{tilt}
+                        \EE MT\le c\,m+C_1\en_R.
+\end{equation}
+This holds at any intensity with no gap assumption.
+\end{lemma}
+\begin{proof}
+Suppose it fails. There is a sequence violating \eqref{tilt} with $R,C_1$ tending to infinity. We have $0\le\EE MT\le C_w m$ by summing the small-cell bounds at the two marks against $w$. Thus $m>0$ and $\en_R/m\to0$. Use subscripts $n$ on the moments where necessary.
+
+Form the joint laws of two distinguished marks $x,y$ and counts through order four in the other variables by evaluating
+\begin{equation}\label{rooted}
+          \frac1m\EE\sum_{x,y} H(x,y)F_{x,y}.
+\end{equation}
+These give probability mass one on the distinguished pair and bounded masses on independently translated unit boxes in the free slots. The free moments include the distinguished sites themselves, with their ordinary coincidence rules. We have all remaining marked squares at order four. Pass to a subsequence giving vague limits at every required order, also as tempered distributions. The ordinary rules and the property that distinguished sites have weight one persist by separation: the diagonal is isolated from other distances. The square tests pass for continuous compact weights and extend to the stated ones by approximation. No stationarity of \eqref{rooted} is presumed.
+
+All squared distances in the limiting supports obey the union restriction. On any fixed compact set the integral of $d^2$ on any one edge in the numerator of \eqref{rooted} is bounded by a constant times $\en_R$ for large $R$. To see this mark that edge first, majorize the other tests on the compact set by constants and use the cell bounds on the remaining counts. In particular $xy$ is of type $\sA$ almost surely.
+
+We check the frequency restriction in every free slot. For a Schwartz $f$ with compact Fourier support write $L_f=\sum_z f(z)$. Use tests whose transform vanishes on the union of the frequency shells, either supported away from the union or equal to $e(3|h|^2)-1$ times a smooth compact test. For each of these choices
+\[
+    \EE |L_f|^2=\int|\wh f|^2\dd\wh\gamma\le C_f\en_R .
+\]
+Indeed $|\wh f|\le C_f d'$ on its support. We also have
+\begin{equation}\label{cell}
+       \EE M |L_f|^2\le C_H\EE|L_f|^2 .
+\end{equation}
+Partition the support of $H$ into products of small cells $U,V$. For each use
+\[
+   \EE X_U X_V |L_f|^2 \le \EE |L_f|^2
+\]
+by idempotence of $X_U X_V$ and the unmarked square of $(1-X_U X_V)L_f$, of degree three. Termwise majorization by $\|H\|_\infty$ is allowed by the two-mark square. This proves \eqref{cell}. Hence $L_f$ is null in the limit at the distinguished marks, including with arbitrary bounded weights there.
+
+In that limit $X_U L_f$ is also null by splitting the square of $L_f$ into those of $X_U L_f$ and $(1-X_U)L_f$ at the distinguished marks. Cauchy--Schwarz against products of at most two other counts shows that each free slot has the frequency restriction and multiplier
+\[
+                     e(3|h|^2)-1
+\]
+annihilating its partial transform. Product tests suffice by approximation. These conclusions pass to conditional counts in one free variable after two more marks, by the conditional cell bounds and a countable dense family of frequency tests.
+
+Now fix two additional marks $z,t$ in the limiting data. With $x,y,z,t$ fixed the one-site conditional measure $D$ and its ordinary second moment $J$ have the marked square for affine counts and all four sites forced. Apply the atom comparison of \cite[Lemmas 2 and 3]{swap} to any two of the four marks. We recall why more marks cause no change. The comparison uses the real restrictions relative to those two anchors, the frequency restriction and multiplier on $D$, the atoms of weight one at the anchors, translation boundedness of $D$ and its upper bound of one on small cells. All hold here. In particular
+\[
+            z-8(x-z),\qquad t-8(y-t)
+\]
+are both forced with conditional weight one. They occur together in $J$ by the affine square at these marks. Their mutual squared distance must therefore be in the union. Twice that squared distance reduces to $2|z-t|^2$ modulo two and to $2|x-y|^2$ modulo three by polarization. The latter is nonzero modulo three. If $|z-t|^2$ were nonintegral this would be impossible. Thus every pair of free slots has integral squared distance. The assertion transfers to all four free slots together by the conditional cell bounds.
+
+Forget the distinguished marks and average the free law over common translations in expanding balls. The uniform cell bounds in all free variables yield a stationary subsequential limit of order four with all its required square conditions. For stationarity the contribution from the symmetric difference of a ball and a fixed translate, divided by its volume, tends to zero. Closedness of the physical and spectral conditions under translations and these limits gives the hypotheses of Lemma~\ref{strict}.
+
+Finally the intensity of this stationary limit is the limiting value of $\EE MT/m$. In fact the mean of $T$ in the law before averaging is independent of translating $w$, since in this limiting law the one-site mean has no frequency in the support of $\wh w$ other than zero. A bounded polynomial is constant. Thus the mean of $T$ is unchanged by averaging and equals the intensity afterward. The violations of \eqref{tilt} give intensity at least $c>c_A$, contrary to Lemma~\ref{strict}.
+\end{proof}
+
+\section{Six sites and fluctuations}
+
+Put $V=\EE (T-c_B)^2$. From Lemma~\ref{local},
+\[
+  (c_B-c)m\le\EE M(c_B-T)+C_1\en_R
+                   \le\sqrt{m C_H V}+C_1\en_R .
+\]
+Here the second inequality uses Cauchy--Schwarz at the two marks and \eqref{cell} with the affine count $T-c_B$ in place of $L_f$. Consequently
+\begin{equation}\label{mr}
+                  m\le C_2 V+C_3\en_R .
+\end{equation}
+All these constants are fixed before lengthening the moment table.
+
+\begin{proof}[Proof of Theorem~\ref{six}]
+When $\rho\ge c_B$ repeat this argument with $\rho$ instead of $c_B$ in the square, using $\rho-c\ge c_B-c$. When $\rho<c_B$ use \eqref{mr} and $(\rho-c_B)^2\le c_B(c_B-\rho)$. In both cases use
+\[
+   \EE(T-\rho)^2=\int|\wh w|^2\dd\wh\gamma-\rho^2
+                       \le\wh\gamma\{|h|<\delta\}-\rho^2 .
+\]
+Combine \eqref{H}, \eqref{cost} and $\rho\ge c_B/2$.
+\end{proof}
+
+\section{Powers of the density count}
+
+Assume \eqref{low} and work at even order $k$. Each slot of $\Gamma_j$, $j\le k$, has no frequency in $0<|h|<\delta$. Indeed a count $L_f$ with Fourier support in that region is null. Multiplying by any $k/2-1$ small-cell counts keeps it null by the idempotent splitting of its square and the unmarked condition at degree $k/2$. Apply Cauchy--Schwarz with up to $k/2$ more counts. This proves the assertion by approximation. In every moment of allowed degree, each insertion of $T$ is therefore independent of translating its weight. To see the absence of derivatives of a mass at zero, test the other variables and use the bounded polynomial argument from Lemma~\ref{local}.
+
+For each $i\le k-6$ the moments
+\[
+        \EE^{(i)}F=\frac{\EE T^i F}{\EE T^i}
+\]
+are stationary and meet all the tests of order $k-i$. Indeed each extra site weighted by $w$ can be used as a mark in \eqref{marked}. Set $s_i=\EE T^i$ with $s_0=1$. The successive ratios $s_{i+1}/s_i$ are nondecreasing by Cauchy--Schwarz with weight $T^{i-1}$, so for $\rho>0$ these denominators are positive. Denote the intensity by $\rho_i$. Then
+\begin{equation}\label{intensity}
+      \rho_i=s_{i+1}/s_i\ge\rho,\qquad
+      \EE(T-\rho)^2=\wh\gamma(\{0\})-\rho^2 .
+\end{equation}
+The second identity uses $|\wh w(0)|=1$ and the gap in the original pair law.
+
+The pair measures of these weighted laws obey
+\begin{equation}\label{dominance}
+       s_i\gamma^{(i)}\le B_i \gamma,\qquad
+       s_i\wh\gamma^{(i)}\le B_i\wh\gamma
+\end{equation}
+for some finite $B_i$ depending on $i,w$. For the physical measure simply use the cell bounds at a fixed pair for all the extra sites. For the spectral measure use
+\[
+               \EE T^i |L_f|^2\le B_i\EE |L_f|^2
+\]
+for each Schwartz test. At up to $i-1$ previous marks, a further small-cell count multiplying $|L_f|^2$ can be removed using the square of $(1-X_U)L_f$. This uses at most $i-1+4$ slots. Bound $w$ by its supremum on each cell and sum, then iterate. By stationarity and testing in Fourier space the asserted spectral domination follows. For example approximate nonnegative compact tests there by squares of smooth functions. Thus the two weighted errors cost at most $B_i\en_R$ before division by $s_i$.
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Write $m_i=\EE T^i M$ with $m_0=m$. Lemma~\ref{local} applied after weighting and \eqref{dominance} give
+\[
+               m_{i+1}\le c\,m_i+C_1B_i\en_R .
+\]
+For any fixed $p\ge1$ and $k\ge p+6$ even, this yields
+\begin{equation}\label{mp}
+         m_p\le c^p m+C_p'\en_R\le C_2 c^p V+C_p''\en_R
+\end{equation}
+by \eqref{mr}. We allow arbitrary growth of the constants on the error term as $p$ increases.
+
+On the other hand, using \eqref{cost} and \eqref{H} on the $p$-weighted law, with $\rho_p\ge\rho\ge c_B/2$,
+\begin{equation}\label{gain}
+     \EE T^p(T-c_B)=s_p(\rho_p-c_B)\le C_4 m_p+C_p'''\en_R ,
+\end{equation}
+where $C_4$ is independent of $p$. Expand the left side as
+\[
+ c_B^p(\rho-c_B)+
+      \sum_{j=0}^{p-1} c_B^{p-1-j}\EE T^j(T-c_B)^2
+            \ \ge\ c_B^p(\rho-c_B)+c_B^{p-1}V.
+\]
+Every displayed square has a nonnegative evaluation since the other powers can be taken as marks. Choose $p$ so large that $C_4 C_2 c^p\le c_B^{p-1}/2$, possible since $c<c_B$. Combining \eqref{mp} and \eqref{gain} gives
+\[
+                         \rho-c_B+V/(2c_B)\le C\en_R .
+\]
+Finally \eqref{intensity}, \eqref{mr} and \eqref{H} give \eqref{main}. This proves the theorem.
+\end{proof}
+
+\section*{Remaining issue}
+
+The only exact frequency restriction used in the reweighting is the hole about zero. The order-six argument does not need that hole, but counts all the low-frequency variance as an error. Removing this charge while retaining a finite density estimate would require controlling the change of a local density under translations or a substitute for the powers used here. Both the real and frequency penalties on the larger balls would still remain.
+
+\begin{thebibliography}{W}\raggedright
+\bibitem[F]{finite} \emph{A finite-range quadratic comparison}, companion draft,
+\texttt{general16/uniqueness/lines/shear/arc/quant/finite/finite.pdf}.
+\bibitem[S]{swap} \emph{Exchanging coordinates with four-point positivity}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/swap.pdf}.
+\bibitem[T]{trio} \emph{Separation of frequency triangles}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/trio/trio.pdf}.
+\bibitem[D]{split} \emph{Orthogonal splitting through four sites}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/trio/trace/split/split.pdf}.
+\bibitem[U]{sharp} \emph{A sharp fourth-order bound on two families of shells}, companion draft,
+\texttt{general16/uniqueness/torus/mixture/swap/trio/trace/split/sharp/sharp.pdf}.
+\end{thebibliography}
+\end{document}

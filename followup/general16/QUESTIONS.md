@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 07:44 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 08:54 UTC, January 2. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** [The repetition proof](localize/signed/relative/wall/flux/entropy/README.md) handles any positive transverse moment. Return to the primary obstruction to an unconditional bound. Is there a four-point example like the [one for marked constraints](uniqueness/torus/README.md) but surviving unmarked quadratic squares? The proof of sharpness on two simultaneous supports suggests allowing more frequencies first. Look for an algebraic construction or a uniform obstruction before investing in numerical matrices.
+**Current decision.** Test the [endpoint soft interaction](defect/cardinal/inverse/elastic/README.md) globally. After the [inverse](defect/cardinal/inverse/README.md) and [nonlattice stability theorem](defect/cardinal/inverse/elastic/full/README.md), it makes sense to ask if we can dispense altogether with the separation constraint in favor of a smooth energy. The first test is to try to break the sign. What would a competing soft minimum have to satisfy at every site and at every unoccupied point? Can stationarity price sign failures without assuming any discrete support? Avoid a sequence of extensions to individual classes unless it unlocks the bulk problem.
+
+**Previous decision.** [The repetition proof](localize/signed/relative/wall/flux/entropy/README.md) handles any positive transverse moment. Return to the primary obstruction to an unconditional bound. Is there a four-point example like the [one for marked constraints](uniqueness/torus/README.md) but surviving unmarked quadratic squares? The proof of sharpness on two simultaneous supports suggests allowing more frequencies first. Look for an algebraic construction or a uniform obstruction before investing in numerical matrices.
 
 **Previous decision.** [The interface estimate](localize/signed/relative/wall/flux/README.md) works at every codimension, and the [box estimate](localize/signed/relative/wall/flux/box/README.md) controls thresholds at the sharp exponent. Does this suffice to repeat an arbitrary defect in codimension two or more at negligible cost? Test the contact inequalities on rays to control errors at a seam. The main obstacle in the bulk is independent. Can we control mismatch or occupation of the good patches without assuming any structure? Continue to seek a universal four-point test or obstruction.
 

@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Ground states of the signed interaction},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FREE POSITIONS AND MASSES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rs}{\rho_*}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\ddx}{\mathcal D}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Ground states of the signed interaction\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}SPACING, DISTANCE TO UNIFORM MASS AND PRESSURE \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Consider the stronger energy conjecture of \cite{global,level}. Sites and nonnegative masses are both free. We show that its bulk optimum is attained in an infinite pattern with positive separation, bounded holes, a smooth field constraint, strict positivity of every finite mass matrix and isotropic limiting pressure. The mass can be transported to a constant density by a uniformly bounded distance. The value of that constant is unknown.
+
+\section{Setting}
+
+In $\R^{16}$ put $c=45/128$ and use the smooth radial cardinal function $C$ of \cite{card}. In particular $C(0)=1$, $\int C=16$, $C(x)\le0$ on $|x|\ge2$, and $C$ vanishes at all even squared lengths from four on. The function is Schwartz and has exponential decay. Write a discrete measure as $\mu=\sum_{x\in P} b_x\delta_x$, with locally finite support $P$ and positive masses. Keep one mass at each point, merging coincidences. For finite measures of this form write
+\[
+  M=\sum_x b_x,\quad
+  \mathcal E(\mu)=c\sum_x b_x^2+\sum_x\sum_{y\ne x} b_x b_y C(x-y),
+  \qquad \calQ(\mu)=2M-\mathcal E(\mu)/c .
+\]
+Use the same notation per period, counting $x$ once and all images for $y$, and let
+\[
+       \rs=\sup_{\text{periodic }\mu}\calQ(\mu)/V
+           =\sup_{\text{periodic }\mu\ne0}cM^2/(V\mathcal E(\mu)),
+\]
+where $V$ is the period volume. The second formula follows by optimizing an overall mass factor. We use both global lower bounds of \cite{global},
+\begin{equation}\label{coerc}
+  \mathcal E(\mu)\ge(c/2)\sum_x b_x^2,\qquad
+  \mathcal E(\mu)\ge (81/32)M^2/V ,
+\end{equation}
+the first valid also for finite sets. Thus
+\begin{equation}\label{range}
+          1/16\ \le\ D_{16}\ \le\ \rs\ \le\ 5/36 .
+\end{equation}
+Here $D_{16}$ is the true maximal number density at separation two. Indeed, unit masses on a packing give score at least its count, and periodic packings approach $D_{16}$. The target $\rs=1/16$ implies the desired packing bound. Its present upper estimate is weaker than what is known directly for $D_{16}$.
+
+\newpage
+\section{Statement}
+
+A \emph{ground state} is a locally finite configuration of positive masses, with uniformly bounded mass on unit cubes, in which no finite change can increase $\calQ$. Use the difference of the two scores, so all unchanged interactions cancel. The series converges absolutely by the decay of $C$. A finite change may replace arbitrarily many sites and their masses inside a bounded region. There is no prescribed number, total mass or minimum distance.
+
+\begin{theorem}\label{ground}
+Ground states exist. The following conclusions hold with constants independent of the ground state.
+\begin{enumerate}
+\item All mutual distances exceed $1/\sqrt2$. All masses are at most a constant $B$. Every position is within distance $2-\delta$ of a site of mass at least $\delta$ for some $\delta>0$.
+\item With $W=C*\mu$,
+\begin{equation}\label{field}
+ W\ge c,\quad W(x)=c+(1-c)b_x,\quad \nabla W(x)=0
+                      \qquad(x\in P).
+\end{equation}
+The first inequality holds everywhere. For every $x\in P$ and $z\in\R^{16}$,
+\[
+                     W(z)\ge c+b_x(C(z-x)-c).
+\]
+There are further joint second-variation conditions on page~\pageref{joint}.
+\item For every finite union $U$ of half-open unit grid cubes,
+\begin{equation}\label{disc}
+      |\mu(U)-\rs\,\vol(U)|\le C_0 \operatorname{area}(\partial U).
+\end{equation}
+There is a measurable partition, up to null sets, into regions of volumes $b_x/\rs$, assigned to $x$ and contained in balls of a fixed radius about $x$.
+\item The mean tensor of the interactions, with ordered pairs and $Q_R$ any cube of side $R\ge1$, satisfies
+\begin{equation}\label{press}
+ \frac1{R^{16}}\sum_{x\in Q_R} b_x\sum_{y\ne x} b_y
+         \nabla C(x-y)\otimes(x-y)
+             =-c\rs I + O(R^{-1/2}) .
+\end{equation}
+\end{enumerate}
+One can choose a ground state in which every finite principal submatrix of the mass matrix $D$, with $D_{xx}=c$, $D_{xy}=C(x-y)$ for $x\ne y$, is positive definite.
+\end{theorem}
+
+In particular any actual improvement on the Barnes--Wall packing density would imply the existence of such a ground state with $\rs>1/16$. The sites obtained this way may be closer together than two. Conversely a ground state with larger mass density would refute the stronger energy conjecture.
+
+\newpage
+\section{Compactness despite the free positions}
+
+First maximize the score in a fixed closed cube, allowing any finite collection there. If two positive masses are at $x,y$ with $C(x-y)>c$, combine them into one at $x$ or $y$, with probabilities proportional to their masses. In expectation the interaction with the other sites is unchanged while the internal energy drops by $2b_x b_y(C(x-y)-c)$. One of these changes increases the score. This applies also to ground states.
+
+Here is an elementary separation estimate. For $r\le1/\sqrt2$ put $z=r^2/2\le1/4$. The residual estimate in \cite[Section 4]{global} uses the lower bound $2(\pi v-\log16)-1/3$ for the pole-subtracted integrand as soon as $\pi v-\log16\ge2$. Integrate it starting at $(2+\log16)/\pi$ instead of $2$. The other two terms in that lower bound for $C$ are nonnegative in this range. Consequently, with $a=2+\log16$,
+\[
+ C(r)\ \ge\ \left(\frac{\sin\pi z}{\pi z}\right)^2
+                  \ed^{-az}(1+11z/6)
+          \ \ge\ \frac{8}{\pi^2}\ed^{-a/4}\frac{35}{24}>c .
+\]
+Both factors decrease to the indicated endpoint values, and the final lower bound is $35/(6\pi^2\sqrt{\ed})$. The expression at zero uses the continuous limit.
+
+Thus merging permits a finite upper bound on the number of sites in the cube. The first bound in \eqref{coerc} then bounds masses on the score range $\calQ\ge0$. Allowing zero masses for compactness and discarding them at the end proves existence of a maximizer.
+
+\subsection*{A uniform bound on the individual masses}
+Both in these finite optimizers and in a ground state, varying any one positive mass gives the equation
+\begin{equation}\label{linear}
+                        \sum_y D_{xy} b_y=c .
+\end{equation}
+For $v\in\R^{16}$ set $\theta_x=\exp(-e|x-v|)$ with $e>0$ small. Multiply \eqref{linear} by $\theta_x^2 b_x$ and sum. Symmetrizing,
+\[
+  c\sum_x\theta_x^2 b_x
+    =\mathcal E(\theta b)+
+      \sum_{x\ne y}\theta_x b_x \theta_y b_y C(x-y)
+        \left[\cosh\!\left(\log\frac{\theta_x}{\theta_y}\right)-1\right].
+\]
+The absolute row sums of $|C(x-y)|(\cosh(e|x-y|)-1)$ tend uniformly to zero with $e$ by exponential decay and separation. For fixed small $e$ the right side is at least $(c/4)\sum\theta_x^2b_x^2$. Use \eqref{coerc} by truncation, and $2uv\le u^2+v^2$ for the error. All sums converge by the initial unit-cube assumption. Hence
+\[
+             \Big(\sum_x\theta_x^2 b_x^2\Big)^{1/2}
+                  \le4\Big(\sum_x\theta_x^2\Big)^{1/2}.
+\]
+Centering at each occupied site gives the universal $B$ by separation.
+
+\newpage
+\subsection*{Passage to a ground state}
+
+Take maximizing configurations on cubes centered at zero with side tending to infinity. By the uniform bounds, pass to a vaguely convergent subsequence, or equivalently take local limits of the separated marked sets with marks in $[0,B]$ and then discard zeros. The limit admits no strictly improving finite change. Indeed, the finitely many old positive sites to be changed have converging representatives. Make the same changes to them and insert any additional sites, perturbing the new positions by arbitrarily small amounts to avoid accidental coincidences. A mass change at an existing positive site always uses its representative. Potential coincidences with sites of vanishing mass do not affect the limit. The change of score converges by uniform tail bounds. For large cubes this contradicts finite optimality if the limiting gain is positive. The same proof gives closedness for limits of ground states.
+
+We justify the asserted field constraints. At an unoccupied site an infinitesimal insertion yields $W\ge c$. At an occupied site \eqref{linear} gives $W(x)=c+(1-c)b_x$. Since $C$ is smooth and even, spatial stationarity gives $\nabla W(x)=0$. Moving $b_x$ to $z$ without changing its size gives
+\[
+       W(z)-b_x C(z-x)\ \ge\ W(x)-b_x=c(1-b_x).
+\]
+First take $z$ unoccupied, and pass to any other position by continuity. As $C$ is nonpositive from radius two on and vanishes at two, the lower bound $W(z)\ge c$ proves the covering assertion. In detail the number of sites within two is at most an absolute $N$, so at least one product $b_x C(z-x)$ is at least $c/N$. Use boundedness of both factors and continuity at two.
+
+\subsection*{The exact test for a finite change}
+Let $\eta$ be a signed collection of finitely many mass changes, with $\mu+\eta\ge0$, interpreting $\mathcal E(\eta)$ by the same quadratic expression. Coalesce masses at the same position before applying this expression. The exact necessary and sufficient condition for a ground state, given \eqref{linear}, is
+\begin{equation}\label{replace}
+       \mathcal E(\eta)+2\sum_{z\notin P}(W(z)-c)\eta_z\ge0 .
+\end{equation}
+This follows by multiplying the change in score by $-c$. In particular the barrier at a new position is its excess field. Taking sufficiently small signed changes supported on $P$ shows that every finite principal block of $D$ is positive semidefinite. Unlike the estimate \eqref{coerc} for positive masses, this tests changes of either sign.
+
+\newpage
+\section{Strict finite blocks and mixed variations}\label{joint}
+
+Suppose that a finite block has a nonzero null vector $a$, extended by zero on the rest of $P$. Then $Da=0$ at \emph{every} occupied site, by adjoining it to the block and using positive semidefiniteness. Also $\sum_x a_x=0$ by \eqref{linear}, since $b^tDa=0$. We may move in direction $a$ until the first mass disappears, with no change in score by \eqref{replace}. The result is again a ground state, since otherwise the two finite changes could be combined into an improvement.
+
+Enumerate the finite subsets of the original countable support. Upon reaching a subset all of whose sites are still occupied and whose block is singular, carry out this removal within the subset. No new site enters. Pass to a subsequential limit after all finite stages, using the uniform bounds and closedness just proved. Every finite subset of its positive support survived its own stage and has the same block as before, independent of the masses. This proves the final assertion of Theorem~\ref{ground}. In particular on this selected support $|C(x-y)|<c$ for all distinct sites.
+
+\subsection*{An additional necessary matrix inequality}
+
+For finitely supported real vectors $a_x$ and finitely supported displacements $u_x\in\R^{16}$ put $d=x-y$, $v=u_x-u_y$ in the following ordered sums. Every ground state satisfies
+\begin{equation}\label{Hess}
+ a^t D a
+ +\sum_{x\ne y}\left[(a_x b_y+b_x a_y)\nabla C(d)\cdot v
+               +\frac{b_x b_y}{2}v^t\nabla^2 C(d)v\right]\ge0 .
+\end{equation}
+This is the coefficient of $\epsilon^2$ in $-c$ times the change of score when the masses are changed by $\epsilon a_x$ and the positions by $\epsilon u_x$. Both signs of $\epsilon$ are feasible for small absolute value. The Taylor expansion is justified by Schwartz decay of the derivatives.
+
+For example, move only $x$ by a vector $u$. Put $h_y=\nabla C(x-y)\cdot u$ for $y\ne x$ and $h_x=0$. The coefficient of $a_x$ in the mixed term vanishes by \eqref{field}. For every finite subset $J$ with invertible block this implies
+\[
+ b_x h_J^t D_J^{-1}h_J\ \le\
+                 \sum_{y\ne x} b_y u^t\nabla^2 C(x-y)u.
+\]
+Use $a$ supported on $J$ and minimize \eqref{Hess} over $a$. If a block has a null vector, its extension by zero must annihilate this gradient vector for every $x$ and $u$, by letting the scalar multiple of the null vector vary freely.
+
+\newpage
+\section{Identifying the density}
+
+We use the following uniform boundary observation. With the mass and spacing bounds already proved, the absolute interaction between the parts on opposite sides of a cube of side $R\ge1$ is $O(R^{15})$. The same holds for two different configurations, taking the inside from one and the outside from the other. The constants are uniform even if some new sites are very close across the cut, since $C$ is bounded near zero. For a finite union of unit grid cubes the bound is $O(F)$, where $F$ counts exposed unit faces, including those of holes.
+
+For the latter claim, pairs separated by a displacement in the integer cube indices of $k\in\Z^{16}$ occur across the boundary in at most $|k|_1 F$ ordered pairs of cubes in a fixed direction. Indeed a path translating by $k$ one unit at a time has to cross an exposed face. Now sum over $k$ using rapid decay. For an arbitrary large cube one may count in unit layers. The same arguments apply with any fixed polynomial times $C$ or its derivatives.
+
+Let $m(R)$ be the maximum score in the closed cube of side $R$. Uniformly for $R\ge1$,
+\begin{equation}\label{box}
+                 m(R)=\rs R^{16}+O(R^{15}).
+\end{equation}
+To see the upper bound repeat a finite optimizer with a gap of two. Interactions with other copies have total absolute value of boundary order per cell. For the lower bound first restrict any fixed periodic configuration to large cubes. Its score per volume tends to its periodic value by the boundary observation, with constants allowed to depend on this pattern. Hence $\liminf_{T\to\infty}m(T)/T^{16}\ge\rs$. On the other hand cut an optimizer for side $kR$ into $k^{16}$ cubes of side $R$, assigning boundary points to just one piece. The pieces have scores at most $m(R)$ and the total cross error is $O(k^{16}R^{15})$ with universal constant. Let $k$ tend to infinity. This proves \eqref{box}.
+
+In any ground state the score restricted to the cube differs from $m(R)$ by $O(R^{15})$, since we may replace the whole interior pattern by the finite optimizer including all sites on the boundary. Also by \eqref{linear} the score of the restriction differs from its mass by at most the absolute interaction across the boundary divided by $c$. The open or half-open conventions for the cube change just $O(R^{15})$. In particular
+\begin{equation}\label{mass}
+              \mu(Q_R)=\rs R^{16}+O(R^{15}).
+\end{equation}
+
+For general $U$ in \eqref{disc}, compare a ground state to \emph{any translate of itself} by replacing the part in $U$. The boundary estimate for two configurations shows that the translated mass in $U$ is at most the original mass plus $O(F)$, using \eqref{linear} on each side. The reverse bound follows by switching the two patterns. Average the translation over larger and larger cubes and use \eqref{mass} to get \eqref{disc}.
+
+\newpage
+\section{Allocating space}
+
+Tile space by half-open cubes $Q_i$ of a fixed integer side $L$ using the unit grid, with $i\in\Z^{16}$. Write
+\[
+            s_i=\mu(Q_i)-\rs L^{16},\qquad K=C_0 L^{15}.
+\]
+By \eqref{disc}, for any finite set of indices $I$ we have
+\begin{equation}\label{cut}
+         \left|\sum_{i\in I}s_i\right|\le K\,|\partial I|
+\end{equation}
+where $\partial I$ is the set of unordered nearest-neighbor edges crossing the boundary. This gives an antisymmetric real flow $a_{ij}$ on the edges with
+\[
+              |a_{ij}|\le K,\qquad \sum_{j\sim i}a_{ij}=s_i.
+\]
+
+For detail, impose the equations first at finitely many indices and identify all other vertices to a single exterior vertex with balancing excess. Keep parallel edges and omit loops. Join a source to the positive-excess vertices, including the exterior if applicable, by edges of capacity the positive excess. Join negative vertices to a sink by their deficits. Use capacity $K$ on the ordinary edges in each direction. Every cut has capacity at least the total positive excess by \eqref{cut}, using the complementary set if necessary to exclude the exterior vertex. The max-flow min-cut theorem yields the equations by taking the net flow. Exhaust the grid, using compactness of the edge intervals to pass to a limit.
+
+Take $L$ so large that $32K<\rs L^{16}/2$, using $\rs\ge1/16$. In each cube send the positive outgoing flow to its neighbors and keep the remaining mass in place. The amount sent does not exceed $\mu(Q_i)$ and the resulting mass is exactly $\rs L^{16}$ per cube. A mass at a site may be split into parts, each going to its own cube or a face neighbor. In a receiving cube partition ordinary volume in the proportions of the incoming parts, including retained mass. This is possible even using parallel slices. Assign the corresponding slices to their sites of origin. The result is a measurable partition giving each $x$ volume $b_x/\rs$ within distance at most $\sqrt{19}L$, since two adjacent cubes have a common bounding box of side lengths $2L,L,\ldots,L$. The regions need not be connected.
+
+\medskip
+The bound is uniform but it does not identify a cell of volume sixteen per site. The volumes are proportional to \emph{mass}, with normalization fixed by the unknown optimum. Unequal masses are allowed even on the selected support whose finite mass blocks are strictly positive definite.
+
+\newpage
+\section{Pressure}
+
+Fix a cube of side $R\ge4$ and a matrix $A$ of operator norm at most one. Change all positions in the restriction by the linear map $I+tA$, keeping masses fixed. Use $|t|\le1/2$. This trial pattern has score at most
+\begin{equation}\label{par}
+           \rs\det(I+tA)R^{16}+O(R^{15}).
+\end{equation}
+Indeed, transform a repetition of the restriction with an initial gap of two. The transformed distances are at least half the previous distances, so all cross interactions with other copies remain of boundary order in absolute value. The resulting period volume is $\det(I+tA)(R+2)^{16}$.
+
+The score at $t=0$ is $\rs R^{16}+O(R^{15})$ by Section~5. Its linear coefficient is
+\[
+       -\frac1c\sum_{x\ne y\ \mathrm{inside}} b_x b_y
+                       \nabla C(x-y)\cdot A(x-y).
+\]
+Its Taylor remainder is bounded by $O(t^2 R^{16})$ uniformly, since the Hessian is rapidly decreasing even after multiplication by the squared distance. In the coefficient itself, extending the sum over $y$ outside the cube costs $O(R^{15})$. Compare with \eqref{par} for $t=\pm R^{-1/2}$. After division by $|t|R^{16}$ we obtain
+\[
+ -\frac1{cR^{16}}\sum_{x\in Q_R} b_x
+    \sum_{y\ne x} b_y \nabla C(x-y)\cdot A(x-y)
+                  =\rs\Tr(A)+O(R^{-1/2}).
+\]
+This is \eqref{press}, completing the theorem.\hfill$\square$
+
+\subsection*{Normalization check}
+Barnes--Wall with unit masses has $4320$ contacts at squared length four, and all larger nonzero lengths are at double zeros. At four the derivative in squared distance is $-1/6144$ by \cite{card}. Thus the trace per site on the left of \eqref{press}, before dividing by volume, is
+\[
+           -2\cdot 4320\cdot4/6144=-16c .
+\]
+This agrees with the proposed value $\rs=1/16$. Checking pressure, even with the positive finite-block condition, is only a necessary test. The missing step is the sign of \eqref{replace} for all changes on one candidate ground state, equivalently the signed clipping condition in \cite{level} for Barnes--Wall.
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{card} Signed partition of unity, \path{defect/cardinal/cardinal.pdf}.
+\bibitem{global} Two global minorants in dimension sixteen, \path{../global.pdf}.
+\bibitem{level} Packing as a nonlinear integral inequality, \path{../level/level.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Sharp analytic interactions with arbitrarily distant exceptions},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DISTANT INTERACTIONS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\newcommand{\RP}{\mathcal R}
+\newcommand{\D}{\mathfrak d}
+\newcommand{\trn}{T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\tone}{\mathbb T}
+\newcommand{\Tv}{\mathsf T}
+\newcommand{\imb}{\mathcal I}
+\newcommand{\W}{\mathcal W}
+\newcommand{\phs}{\mathsf p}
+\newcommand{\whn}{\omega}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Sharp analytic interactions in dimension sixteen\\[2pt]with arbitrarily distant exceptions\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN ENERGY INEQUALITY FOR POSITIVE MEASURES \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Consider an interaction $H$ with $H(0)=1$. For any positive periodic measure $\mu$ of mass $m$ in a cell of volume $V$, we want
+\begin{equation}\label{aim}
+ H[\mu]:=\int_{\rm cell}\int_{\R^{16}}H(x-y)\dd\mu(y)\dd\mu(x)
+                                    \ \ge\ 16m^2/V .
+\end{equation}
+Counting measure on Barnes--Wall should give equality. With $H\le0$ at distances at least two this would prove the sphere packing conjecture in this dimension.
+
+We construct entire Schwartz interactions satisfying the sharp inequality, with one qualification on the sign. We allow positive exceptions in a bounded number of balls of bounded radius that can be sent arbitrarily far away. The height is bounded too. A radial version allows positive exceptions only in a bounded number of distant thin annuli, with height decaying as the inverse fifteenth power of their distance. We also obtain radial examples with height decaying as the inverse sixteenth power on thicker annuli. The interaction inside any fixed ball can approach the same explicit function in all these limits.
+
+The proof works directly on positive measures. It uses no positive-definiteness assumption on $H$. Allowing diffuse measures and even arbitrary overlaps between unit balls necessitates a new estimate near equality. A prescribed slope at contact balances the volume pressure. Below contact a steep positive term then controls compressions. Above it the signed interaction gives a negative reward for stretching, vanishing to second order at the later even squared distances.
+
+\textbf{Limit of the result.} Small height on a distant annulus does not imply small total cost. The inequalities proved here leave ordinary packing optimality open. We give an exact limit problem for the same interaction without any distant correction.
+
+\newpage
+\section{Statements}
+
+Put $s=|x|^2$. Below, a function written in the variable $s$ acts on vectors by composition with $|x|^2$. In complex arguments this means the polynomial $\sum_j x_j^2$. Set
+\begin{align}
+  J(s)&=\frac{16\sin(\pi s/2)}{\pi s(s-2)(s-4)},\notag\\
+  F_B(s)&=\frac{4-s}{2160}J(s)^2\,540^{1-s/4}
+                       \exp(Bs(4-s)),\qquad B>0 . \label{def}
+\end{align}
+Here $J(0)=J(4)=1$ and $J(2)=2$ by continuity. In particular
+\[
+  F_B(0)=1,\quad F_B(4)=0,\quad F_B'(4)=-1/2160 .
+\]
+This entire function is positive for $0\le s<4$ and negative for $s>4$ except at the even integers, where it has double zeros. It increases with $B$ at every $s>0$ where it is nonzero.
+
+A reference is any periodic center set of minimum separation two, density $1/16$ and even squared distances. Write $\RP$ for the family including all placements. Throughout, measures are locally finite and nonnegative. Periods may be arbitrary full-rank lattices, and cell integrals use half-open cells. We count all translates and include self-interactions.
+
+\begin{theorem}\label{main}
+There are absolute constants $B,A,W>0$ and a positive integer $N$ such that for every $u\in\R^{16}$ one may take
+\begin{equation}\label{analytic}
+ H_u(x)= F_B(s)+ A\sin^2(\pi s/2)
+  \sum_{1\le |j|\le N}
+            \exp\left(-\bigg(\frac{|x-ju|^2}{W^2}\bigg)^k\right)
+\end{equation}
+in \eqref{aim}. Here $k=k(|u|)$ is a positive integer of order at most $O(\log(2+|u|))$. The functions are even, entire and Schwartz on real space. For $s\ge4$ outside the balls of radius $W+1$ about $\pm u,\ldots,\pm Nu$,
+\begin{equation}\label{stronger}
+               F_B(s)\le H_u(x)\le F_B(s)/2 .
+\end{equation}
+In \eqref{aim} nonzero equality holds precisely for constant multiples of counting measures on references.
+\end{theorem}
+
+One may replace the added term by a smooth nonnegative function supported on those balls, keeping both the inequality and the same equality statement. The constants here are existential.
+
+\begin{cor}\label{radial}
+There are radial entire Schwartz interactions $H_R$ satisfying \eqref{aim} with the same equality statement, $H_R(0)=1$ and
+\[
+  0\le H_R-F_B\le C R^{-15},\qquad R\ge 1,
+\]
+with \eqref{stronger} holding outside $||x|-jR|\le W+1$, $1\le j\le N$, for $s\ge4$. There are also such examples with exponent $16$ allowing exceptions only for $R-W-1\le |x|\le 2NR+W+1$. In both cases $H_R\to F_B$ smoothly on compact sets.
+\end{cor}
+
+For the uncorrected potential define
+\[
+    D(B)=\sup_{\mu,V}\frac{2m-F_B[\mu]}{V},
+\]
+over all positive periodic measures and periods. Let $D_{16}$ be the true supremal number density of centers of unit balls. This is the supremum for periodic sets as well. Indeed one can average over translates of any fixed large cube in increasingly large balls, retain the centers in an inner cube with margin one, then repeat periodically. The loss at the margin tends to zero as the cube grows.
+
+\begin{theorem}\label{lim}
+For sufficiently large $B$ one has
+\[
+    D_{16}\le D(B)\le
+          \left(1+O\left(\frac{\log B}{B}\right)\right)D_{16}.
+\]
+Thus $D(B)$ decreases to $D_{16}$. In particular the packing conjecture is equivalent to $\inf_{B>0} D(B)=1/16$.
+\end{theorem}
+
+For any $H$, \eqref{aim} is equivalent by scaling the measure to
+\begin{equation}\label{grand}
+                   V/16-2m+H[\mu]\ \ge\ 0 .
+\end{equation}
+One direction follows by completing the square and the other by choosing $m=V/16$. At a reference with unit masses the expression is zero for all the interactions in Theorem~\ref{main} and for $F_B$ itself. Periodic approximations alone give no control of how rapidly the correction term in \eqref{analytic} can be sent to infinity. In Section~\ref{last} we examine this issue.
+
+\subsection*{Strategy}
+
+We prove the stronger bound with a discontinuous correction equal to a constant times $\sin^2(\pi s/2)$ on the testing windows and zero elsewhere, for separated supports with a small tolerance in separation. The treatment of the continuous and entire potentials on all measures uses a separate merging argument. The new feature in the window bound is the behavior near references when the periods are unbounded. The energy comparison must tolerate almost tangential changes of contacts, irregular weights and even vanishingly rare holes. We work modulo differences of local transfers that sum to zero in a cell.
+
+\section{Reducing to discrete measures}
+
+\begin{lemma}\label{merge}
+Let $B$ be sufficiently large and $\delta_B=(\log B)/B$. Suppose $H=F_B+P$, where $P\ge0$ is smooth, even and Schwartz with $P(0)=0$. To bound $(2m-H[\mu])/V$ from above by a constant it suffices to do so on periodic configurations with
+\begin{equation}\label{reduced}
+       |x-y|\ge\sqrt{4-\delta_B}\quad(x\ne y),
+                   \qquad 0<b_x\le 2 ,
+\end{equation}
+where $b_x$ denotes the mass at $x$. If the bound holds and is attained, the same conditions hold for each attaining measure of positive mass.
+\end{lemma}
+\begin{proof}
+On $0<s\le 4-\delta_B$, $F_B(s)>1$. In fact near zero the logarithmic derivative is strictly positive on a fixed interval for large $B$, and on compact subintervals of $(0,4)$ the function tends uniformly to infinity. On $3\le s\le4-\delta_B$ it is bounded below by a positive constant times $\delta_B e^{3B\delta_B}$. Periodize $H$ using increasingly large multiples of the given periods. The sums tend locally in $C^2$ to $H$. Thus on the indicated punctured ball the periodized interaction is strictly larger than its value at zero, using evenness and a positive definite Hessian near zero.
+
+First take finitely many atoms per period. At two sites violating the separation in \eqref{reduced}, vary their masses at fixed sum. The objective is strictly convex along this interval since its quadratic coefficient before division by $V$ is twice the off-diagonal periodized entry minus twice the diagonal one. Moving to a better endpoint deletes a site. Here and below the enlarged periods exclude any short self-image. Repeat until \eqref{reduced} holds in position.
+
+
+At this separation,
+\begin{equation}\label{rowsum}
+      \sum_{y\ne x} F_B^-(|x-y|^2)\le C/B,
+               \qquad F_B^-=\max(0,-F_B).
+\end{equation}
+Indeed on $4\le s\le5$ use $(s-4)e^{-4B(s-4)}\ll 1/B$ and the uniform count by spacing. On $s\ge5$ both the negative part and its tail sum are exponentially small using the polynomial growth of the number of sites. The quadratic energy on nonnegative weights thus dominates $(1-C/B)\sum_{\rm cell} b_x^2$ by $2b_x b_y\le b_x^2+b_y^2$. A maximum of the objective over these weights exists. At a positive weight the potential equals one by differentiation, hence the maximum weight is at most $1+(C/B)\max b_x$, giving \eqref{reduced}.
+
+For arbitrary measures, approximate weakly by finite atomic measures on the period torus. The periodized kernel is continuous, so this preserves the upper bound. In the case of attainment, two distinct support points violating separation permit exactly the same strict convexity argument on the enlarged torus. Transfer mass between two normalized restrictions to tiny disjoint neighborhoods of the points. The quadratic coefficient tends to the strictly positive coefficient for point masses, so an interior maximum is impossible. The support is therefore discrete and the weight argument applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lim}]
+The lower bound follows from unit weights on any periodic packing since $F_B\le0$ on $s\ge4$. For the upper bound apply Lemma~\ref{merge} with $P=0$. Each remaining site gives at most
+\[
+           \max_{b\ge0}\left(2b-(1-C/B)b^2\right)=1/(1-C/B)
+\]
+to the total objective before dividing by volume, by the quadratic estimate in the proof. Dilate the support by $\sqrt{4/(4-\delta_B)}$ to get a packing. The number of sites per unit volume before dilation is at most $D_{16}(4/(4-\delta_B))^8$. Monotonicity follows directly from \eqref{def}.
+\end{proof}
+
+\section{The local volume calculation}\label{local}
+
+For now take arbitrary configurations of sites with spacing at least one and covering radius at most two. We will allow marks $0\le b_x\le2$. A periodic set as in \eqref{reduced} can always be completed to this covering bound with zero marks. Use large periods and insert extra sites greedily at distances at least two. This terminates by the volume bound for separated sites. We write $P$ for the configuration including these sites and use $T_zP=P-z$, retaining the marks.
+
+We recall the geometric inputs. There are finitely many references up to isometry \cite{mod}. Their contacts at each root are antipodal, $4320$ in number and have second moment matrix $1080\,\mathrm{Id}$ when summed \cite[Section 3]{shear}. Their covering radii are strictly less than two. Indeed the signed cardinal function $C$ of \cite{card} has $C*X=1$ for each reference $X$ and is nonpositive at distances at least two. Finally, any infinitesimal motion preserving all contacts on a reference is an infinitesimal isometry \cite[Proposition 5]{mod}. No growth restriction on the motion is needed.
+
+At a site taken as origin use
+\[
+ D_l(P)=\min\left(1,\ \min_{X\in\RP,\ 0\in X}
+              \sup_{z\in B_l}|\dist(z,P)-\dist(z,X)|\right).
+\]
+Here $B_l$ denotes the open ball of radius $l$ about zero. This function ignores marks. Use a smooth nonnegative radial bump $\psi$ of compact support positive on the closed ball of radius three, and set
+\[
+          w_x(P,z)=\frac{\psi(z-x)}{\sum_{p\in P}\psi(z-p)},
+              \qquad v(P)=\int w_0(P,z)\dd z .
+\]
+The site volumes $v$ sum to $V$ in each cell. For an arrow value $g(P,y)$ from the root to another site, write
+\[
+           \trn g(P)=\sum_{y\in P}
+                          (g(P,y)-g(T_yP,-y)).
+\]
+We use continuous isometry-invariant rules that depend on a fixed bounded neighborhood and vanish on long arrows. Transfers sum to zero after applying $\trn$ and summing over sites in a period cell.
+
+
+\begin{lemma}\label{geometry}
+For all sufficiently large fixed $r$ the following statements hold.
+\begin{enumerate}
+\item For $l\ge1$ we have
+\begin{equation}\label{prop}
+     D_l(P)\le C(1+l)^2
+                  \max_{x\in P\cap B_{l+C}}D_r(T_xP).
+\end{equation}
+\item There is a transfer $g$ independent of marks and regular at the references such that for $L$ sufficiently large and $D_L(P)$ sufficiently small,
+\begin{align}
+  \W(P)&:= v(P)/16-1+\trn g(P)
+    = \frac{1}{2160}\sum_{y\sim0}t_{0y}+O(D_L(P)^2),\label{pressure}\\
+  D_r(P)&\le C\sum_{x\in P\cap B_M}\sum_{y\sim x}|t_{xy}|
+                                      + C D_L(P)^2 .\label{rigid}
+\end{align}
+Here $t_{xy}=|x-y|^2-4$, and $\sim$ refers to contacts in the matched reference in the indicated bounded patch. The constant $M$ is fixed before $L$. Regularity means that the values on matching arrows differ by $O(D_L)$ when compared with the minimizing reference.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are versions of the propagation and first variation arguments of \cite[Sections 3--4]{signed}. We include details to identify the slope and the separation needed.
+
+A sufficiently large ball recognizes a rooted reference. Agreement up to an orthogonal map there implies global agreement by that map. Indeed, images of a fixed basis have only finitely many choices among the finitely many rooted models up to isometries, so increase the ball to witness all possible disagreements. It follows that small-error matches on a sufficiently large ball identify every fixed smaller patch up to symmetries of the rooted reference. Otherwise pass to limiting exact matches by compactness, use recognition and then uniqueness of point matching by spacing. In two matches at sites within six of each other and of error at most $e$, the fitted frames, after this identification and rerooting, differ in operator norm by $O(e)$ by comparing a basis. Matched points are in error at most $e$ on each window with a margin of one by the definition using distance functions.
+
+Take $r$ above this fixed recognition range with an extra margin of twenty. Write $e$ for the maximum in \eqref{prop}, assuming it is small. Connect the origin to any desired site at distance at most $l+2$ by $O(1+l)$ steps of length at most five in $P$, using the covering radius and a subdivision of the segment. Reroot the model successively and use the frame estimate at each step. This traces a path in the initial model. Its steps in the initial frame differ from the actual steps by $O((1+l)e)$, giving total displacement error $O((1+l)^2 e)$. Conversely follow a path on the initial model to any desired model point, choosing each next packing site in the current comparison and successively identifying the next model. Provided $(1+l)^2 e$ is sufficiently small, these packing sites stay inside $B_{l+C}$ by the same estimate, by induction. Taking nearest sites on each side proves \eqref{prop}. A larger right hand side pays by boundedness.
+
+On the references first assign constant transfers with divergence $1-v/16$. This array has mean zero on the finitely many classes modulo periods. Send each site's prescribed value equally to the classes, divided equally among nearest representatives of each class. Translation gives zero total incoming value at every site. Use the same rule on nearby patches by recognition. The remaining prescription concerns the derivative.
+
+On fields $u(x)=Ax+w(x)$ with $w$ periodic, the sum of derivatives of $v/16$ over the period equals the number of sites times $\Tr A$, by differentiating the total volume. For a contact let
+\[
+              d_{xy}(u)=2(y-x)\cdot(u(y)-u(x)).
+\]
+The desired rows $\sum_{y\sim x}d_{xy}/2160$ have exactly the same sum, by the second moment and antipodality. Thus the array of differences of the two prescriptions has period sum zero on all affine-plus-periodic fields. Each row annihilates infinitesimal isometries. Consequently each is a finite linear combination of contact rows. Indeed, a linear functional separating it from their span in the vector space of finite rows would supply an arbitrary field killing all contact rows, contrary to infinitesimal rigidity.
+
+As in \cite{signed}, move these differences by periodic transfers to one representative in a period cell. The remaining sum $d$ kills all affine-plus-periodic fields. For basis periods $p$, put $\Delta_p u(x)=u(x+p)-u(x)$. The common kernel of the rows $d_{xy}\circ\Delta_p$ is exactly the affine-plus-periodic fields. In fact $\Delta_pu=A_p x+a_p$ with $A_p$ skew. Commuting differences give $A_p q=A_q p$, which forces $A_p=0$ by symmetry in the first two indices and skew symmetry in the last two of the tensor $(p,q,z)\mapsto z\cdot A_p q$. Thus the differences are constant. The same separation argument expresses $d$ as a finite sum of $d_{xy}\circ\Delta_p$. Each term is the divergence at the representative of a transfer $-d_{xy}$ to the representative translated by $-p$, repeated periodically.
+
+
+Average over the finite symmetry group modulo periods, using the full period lattice. Use these transfers with the contact rows replaced by the corresponding $t_{xy}$. Recognition gives consistent identifications on fixed windows containing all the relevant arrows, pairs and volume dependencies, with fixed extra margins. Multiply each local prescription by a continuous cutoff in the mismatch on a larger window, one close to the references and zero before identification can fail. The constant transfers are locally constant there. All transfers are regular. Taking $L$ large and expanding the volumes and squared distances proves \eqref{pressure}.
+
+Finally, on a patch large enough for $D_r$ and containing a basis, distance of a displacement field to the infinitesimal isometries is bounded by the sum of absolute contact rows on a larger finite patch, times a fixed constant. To see it, take a basis of the annihilator of the isometries on the smaller patch and use the finite row combinations proved above. In the minimizing $L$-frame the displacement has size at most $D_L$ and vanishes at zero. Each row differs from $t_{xy}$ by $O(D_L^2)$. The fitted translation is bounded by the fitting error at zero, and one can choose the skew map of size $O(D_L)$ by finite-dimensional projection and the fixed basis. Exponentiating it costs an additional $O(D_L^2)$. This proves \eqref{rigid}. None of these comparisons needs the openings to be nonnegative.
+\end{proof}
+
+\section{Balancing a near contact}
+
+Put
+\[
+  \omega_B(t)=\min(Bt^2,|t|),\qquad
+  a_x=(b_x-1)^2,\qquad
+  \imb_B=\sum_{x\ {\rm in\,cell}}\big(\omega_B(D_r(T_xP))+a_x\big).
+\]
+The marks may be zero. In particular removing a unit mass costs one in $\imb_B$ even if its site stays fixed. All estimates below use sufficiently large $B$.
+
+\begin{lemma}\label{edge}
+There is $c_0>0$ such that given any $\eta>0$, for all sufficiently small $|t|$ and all sufficiently large $B$,
+\begin{equation}\label{spring}
+       t/2160+b_xb_y F_B(4+t)\ge
+              c_0\omega_B(t)-\eta(a_x+a_y).
+\end{equation}
+The cutoffs can be chosen independently of the marks in $[0,2]$.
+\end{lemma}
+\begin{proof}
+Write
+\[
+   F_B(4+t)=\frac{-t}{2160}
+           \exp\big(-B(4+t)t+O(|t|)\big)
+\]
+with a uniform remainder from the analytic prefactor. At unit masses the left side in \eqref{spring} is at least $c'\omega_B(t)$, using $1-e^{-3Bt}$ for $t\ge0$ and $e^{3B|t|}-1$ for $t<0$. Choose $c'$ small and fixed. Thus $F_B(4+t)\ge -t/2160+c'\omega_B(t)$. Multiply this last estimate by $b_xb_y\ge0$. Since $|b_xb_y-1|\le2(|b_x-1|+|b_y-1|)$, the loss from the bound at unit masses is at most $\eta(a_x+a_y)+C_\eta t^2$. The last term is absorbed in half the gain by shrinking the interval and increasing $B$.
+\end{proof}
+
+\begin{lemma}\label{localineq}
+There are a fixed $L$, $\delta_0,c,C>0$ and continuous finite-range transfers $h_B$ with a common bounded range, converging uniformly as $B\to\infty$ to $h_\infty$, such that the score
+\begin{equation}\label{score}
+ S_B(P)=\W(P)+a_0+b_0\sum_{y\ne0} b_y F_B(|y|^2)+\trn h_B(P)
+\end{equation}
+is bounded below by $-C$ everywhere. For $D_L(P)\le\delta_0$ it satisfies
+\begin{align}
+  S_B(P)&\ge c(\omega_B(D_r(P))+a_0)-C D_L(P)^2
+            -Ce^{-B}\sum_{l\ge L}l^{-100}D_l(P)^2 .\label{localbound}
+\end{align}
+The limiting arrow values $h_\infty(P,y)$ are bounded by $C$ times the sum of $D_L+a_0$ at the two ends, increasing $L$ if necessary.
+\end{lemma}
+
+
+\begin{proof}
+Choose a smooth cutoff $\chi$ equal to one for $|t|\le1/4$, zero for $|t|\ge1/2$, between zero and one. Put
+\[
+        E_B(P)=\sum_{y\ne0}\chi(t_{0y})\omega_B(t_{0y}).
+\]
+On a sufficiently good window this counts exactly the matched contacts with their costs. For $D_L$ small, the rest of the interaction sum in \eqref{score} is bounded in absolute value by the last error in \eqref{localbound}, with a suitable constant. To verify this, all other squared distances are at least five. On this set the function of the vector and its first two derivatives are bounded by $C_n e^{-B}(1+|x|)^{-n}$ for each $n$, also on a small fixed enlargement toward four. Group sites by unit annuli and for each use the match at scale $l$ larger than the outer radius by two, taking at least $L$. When $D_l$ is small the corresponding reference site is a double zero, so Taylor's theorem gives the factor $D_l^2$. Otherwise use the direct bound. Polynomially many sites per annulus can be paid by increasing $n$.
+
+Let $\kappa$ be a continuous radial cutoff equal to one through radius $M+6$, zero beyond $M+7$, taking values in $[0,1]$. Write
+\[
+   \mathcal N f(P)=\sum_y\kappa(y) f(T_yP),\qquad \mathcal N1\le D.
+\]
+Using \eqref{pressure} and \eqref{spring}, the lower bound for \eqref{score} before $\trn h_B$ is
+\[
+   a_0+c_0 E_B-\eta D a_0-\eta\mathcal N a
+      -C D_L^2-C e^{-B}\sum_{l\ge L}l^{-100}D_l^2 .
+\]
+Here $a(P)=a_0$. Take
+\[
+              h_B(P,y)=\beta\kappa(y)(a+c_0 E_B)(T_yP),
+              \qquad 0<\beta<1/(4D).
+\]
+Its divergence adds $\beta\mathcal N(a+c_0 E_B)$ at a cost at most $\beta D(a_0+c_0E_B)$. Choose $\eta<\beta/2$ and then $\delta_0$ small and $B$ large. This leaves a fixed positive multiple of $a_0+\mathcal N E_B$. By \eqref{rigid},
+\[
+               \omega_B(D_r)\le C\mathcal N E_B + C D_L^2.
+\]
+Indeed $\omega_B$ on nonnegative arguments is increasing with $\omega_B(kt)\le k^2\omega_B(t)$ for $k\ge1$, and $\omega_B(t)\le |t|$. Apply these with the largest of the bounded number of terms in \eqref{rigid}.
+
+The transfers converge uniformly by uniform convergence of $\omega_B(t)$ to $|t|$. At a good match $E_\infty\le C D_L$ by the contact identification, and elsewhere this bound follows by increasing $C$. Finally \eqref{rowsum} holds also with spacing one, which together with boundedness of the remaining terms gives the global lower bound.
+\end{proof}
+
+For later use put $d_B(P)=\omega_B(D_r(P))+a_0$. From \eqref{prop}, the scaling of $\omega_B$ and the site count,
+\begin{equation}\label{growth}
+   \sum_{\rm cell}\omega_B(D_l)\le C(1+l)^{20}\imb_B .
+\end{equation}
+For $0<\delta\le\delta_0$ at the roots with $D_L\le\delta$ we have $D_L^2\le(\delta+1/B)\omega_B(D_L)$. Also $D_l^2\le\omega_B(D_l)$ everywhere. Hence for any coefficients $0\le\lambda_x\le1$ supported on the roots with $D_L\le\delta$,
+\begin{equation}\label{escape}
+   \sum_{\rm cell}\lambda_x S_B(T_xP)\ge
+       c\sum_{\rm cell}\lambda_x d_B(T_xP)
+                       - C(\delta+1/B)\imb_B .
+\end{equation}
+The number of roots with $D_L>\delta$ is $O_\delta(\imb_B)$. By fixing $\delta$ small we obtain in particular
+\begin{equation}\label{bulk}
+             \sum_{\rm cell} S_B\ \ge\
+                 \tfrac c2\imb_B-C'\#\{x\ {\rm in\,cell}:D_L(T_xP)>\delta\}.
+\end{equation}
+
+
+\section{A uniform bound with distant tests}\label{windows}
+
+For $u\in\R^{16}$ set
+\[
+  \phs_{u,n}(z)=\sin^2(\pi |z|^2/2)
+             \sum_{1\le |j|\le n}\ones_{\{|z-ju|\le n\}} .
+\]
+This need only be evaluated on point sets. We identify a marked set $P$ with its measure $\mu=\sum_{x\in P} b_x\delta_x$ in energy brackets.
+\begin{prop}\label{window}
+For all sufficiently large integers $n$, every $u$ and every periodic marked set with spacing at least $\sqrt{4-\delta_n}$, covering radius at most two and $0\le b_x\le 2$, we have
+\begin{equation}\label{win}
+       V/16-2m+F_n[\mu]+n\phs_{u,n}[\mu]\ \ge\ \imb_n/n.
+\end{equation}
+\end{prop}
+
+We give the proof in several steps. A useful feature is that no bound on $|u|$ occurs when moving a window back to the origin. Its position can affect a phase, which we keep.
+
+\subsection{The limit of the marked configurations}
+
+Suppose there is a violating sequence, writing $u_n,P_n,\mu_n$ for the data along a subsequence tending to infinity. We have $\imb_n>0$, since $\imb_n=0$ forces unit masses and by \eqref{prop} a reference. Since $\sum S_n=V/16-2m+F_n[\mu_n]$, the failure of \eqref{win}, \eqref{bulk} and \eqref{growth} imply
+\begin{equation}\label{before}
+ \frac{\sum S_n}{\imb_n}<1/n,\qquad
+ \frac{\phs_{u_n,n}[\mu_n]}{\imb_n}\ll1/n,\qquad
+ \frac{\#\{x\ {\rm in\,cell}:D_L(T_xP_n)>\delta\}}{\imb_n}\gg1
+\end{equation}
+with fixed $\delta>0$.
+
+Use the compact space of marked sets with spacing at least one, covering radius at most two and marks in $[0,2]$. Convergence means local convergence of the sites with their marks, retaining sites of zero weight. Equivalently take vague convergence of their counting measures on $\R^{16}\times[0,2]$. Compactness follows by the uniform local counts, spacing and closed covering condition. Define
+\[
+     j(P)=\sum_{x\in P}e^{-|x|}
+                \big(D_r(T_xP)^2+a_x\big),\qquad
+     \mathcal J(\mathbf P)=\sum_{i\in\Z}2^{-|i|}j(P_i).
+\]
+These functions are continuous with uniformly convergent tails. By \eqref{prop}, $j$ vanishes precisely on references with all marks one. On the product indexed by $\Z$, let $\mathcal U=\{\mathcal J>0\}$. It is invariant under diagonal translations and the shift of indices.
+
+Map spatial volume $\dd z/\imb_n$ on the period torus to the sequence
+\[
+                     \left(T_{z+i u_n}P_n\right)_{i\in\Z}
+\]
+and denote the resulting measure by $\Xi_n$. It has both invariances and $\int\mathcal J\dd\Xi_n\ll1$, by unfolding each sum. Extract a weak limit of $\mathcal J\,\Xi_n$ on the compact product and divide it by $\mathcal J$ on $\mathcal U$. This gives the vague limit $\Xi$ there. It inherits both invariances, and has spacing at least two in every row.
+
+Root at a site in row zero by defining a measure $\Pi$ on rooted marked sets through
+\begin{equation}\label{root}
+ \int f\dd\Pi=\int\sum_{x\in P_0}\varphi(x)f(T_xP_0)\dd\Xi(\mathbf P),
+\end{equation}
+where $\varphi$ is a fixed nonnegative continuous bump of integral one. For $\Xi_n$ this gives $\sum_{\rm cell} f/\imb_n$. When $f$ is continuous and supported away from the unit-marked references, the summed test is continuous and compactly supported in $\mathcal U$. On every bounded set of root locations one has $j(P_0)\ge e^{-|x|}j(T_xP_0)$. These observations justify passage to the limit for such tests. We allow infinite mass on references of row zero, to which all our integrands assign zero.
+
+
+Translation invariance permits replacing $\varphi$ by any nonnegative integrable function of integral one in \eqref{root}. For a nonnegative integrand this follows by inserting a second bump of integral one at a translated position, integrating the translate and changing variables by invariance. Tonelli's theorem applies on $\mathcal U$ since $\Xi$ is Radon there. The same calculation gives the mass transport identity
+\begin{equation}\label{balance}
+    \int\sum_{y\in P}g'(P,y)\dd\Pi(P)=
+        \int\sum_{y\in P}g'(T_yP,-y)\dd\Pi(P)
+\end{equation}
+for nonnegative arrow values. In detail the two integrals use the same ordered arrows with $\varphi(x)$ or $\varphi(y)$ at opposite ends. Insert the factor $\int\varphi(y-z)\dd z$ into the first expression, translate by $z$ and integrate $\varphi(x+z)$ to obtain the second one.
+
+By \eqref{before}, using a cutoff one on $D_L\ge\delta$ supported on $D_L\ge\delta/2$, $\Pi$ charges configurations with $D_L>0$. Also
+\begin{equation}\label{small}
+          \int (D_r+a_0)\dd\Pi\le1,\qquad
+          \int D_l\dd\Pi\ll(1+l)^{18}.
+\end{equation}
+For the first bound, on continuous cutoffs away from unit-marked references use the uniform convergence $\omega_n(D_r)\to D_r$ and the definition of $\imb_n$, then increase the cutoffs to one there. For the second, apply \eqref{prop}, \eqref{balance} and spacing. In particular $\W$ is integrable by \eqref{pressure} and boundedness. Also both arrow sums of $h_\infty$ are absolutely integrable by Lemma~\ref{localineq} and \eqref{balance}.
+
+We claim
+\begin{equation}\label{sign}
+                    \int(\W+a_0)\dd\Pi\le 0 .
+\end{equation}
+For a small number $\alpha>0$ take a continuous cutoff $\chi_\alpha$ in $j$, zero through $\alpha$ and one above $2\alpha$. On rooted sets $D_L^2\le C_L j$ by \eqref{prop}, so \eqref{escape} applies with $1-\chi_\alpha$ and $\delta'=O_L(\sqrt\alpha)$. Thus
+\[
+  \limsup_n \frac{\sum_{\rm cell}\chi_\alpha S_n}{\imb_n}
+                                      \le C_L\sqrt\alpha .
+\]
+On the support of $\chi_\alpha$ discard the positive interactions and use \eqref{rowsum}. The limiting lower estimate for this sum is the integral of $\chi_\alpha(\W+a_0+\trn h_\infty)$ by uniform convergence on its support, where the normalized root counts are bounded for fixed $\alpha$. Let $\alpha\downarrow0$, using absolute integrability. Now $\int\trn h_\infty\dd\Pi=0$ by \eqref{balance}. This proves \eqref{sign}.
+
+\subsection{Changing from site volumes to spatial volume}
+
+For an unmarked separated set $Z$ let $\mu_Z$ denote unit counting measure and put
+\[
+    \ell(Z)=1-16(\tau*\mu_Z)(0),\qquad
+    b(Z)=\min_{X\in\RP}\sup_{|z|\le20}
+       |\min(1,\dist(z,Z))-\min(1,\dist(z,X))| .
+\]
+Use distance infinity for the empty set. Choose a nonnegative radial Schwartz probability density $\tau$ with Fourier support in a sufficiently small ball about zero, strictly positive on a sufficiently large fixed ball, as in \cite[Section 4]{steps}. The unmarked set $P_0$ includes the zero marks. Write $Y_i$ for the set of sites of strictly positive mark in the $i$th row, ignoring the sizes of positive marks. Our next assertion is
+\begin{equation}\label{spatial}
+ \int b(Y_0)\dd\Xi<\infty,\qquad
+ \frac1{16}\int\ell(Y_0)\dd\Xi
+         =\int \left(\W+\ones_{\{b_0=0\}}\right)\dd\Pi\le0 .
+\end{equation}
+The inequality uses $\ones_{\{b_0=0\}}\le a_0$. The integral of $b(P_0)$ is finite by \eqref{small}. In fact one can compare at a nearest root at distance at most two, using $r>25$, and bound by the sum of those $D_r$ over all roots within two. Passing to $Y_0$ increases this bound by at most the number of zero marks within distance 21. Their rooted integral is bounded by $\int a_0\dd\Pi$. This proves the first assertion. Deleting the zero marks adds precisely $16\int\ones_{\{b_0=0\}}\dd\Pi$ to the integral of $\ell$ by \eqref{root}.
+
+
+Here is a direct proof of the remaining identity. For a configuration $P$ before deletion,
+\begin{equation}\label{flow}
+  \frac{\dd z}{16}-\mu_P
+     =\sum_{x\in P}\W(T_xP)\delta_x+\divg F_P .
+\end{equation}
+Use the vector measure of a segment from $z$ to $x$,
+\[
+                 (x-z)\int_0^1\delta_{z+t(x-z)}\dd t ,
+\]
+whose divergence is $\delta_z-\delta_x$. Integrate it with weight $w_x(P,z)\dd z/16$ and sum over sites. For each arrow from $x$ to $y$ with value $g(T_xP,y-x)$ add the segment from $y$ to $x$ times this value. This proves \eqref{flow}. The flow has bounded variation on unit balls uniformly in $P$. It is translation and orthogonal-map equivariant. On each reference $X$ it is periodic with zero mean by central symmetry about any site. Indeed all shells are antipodal \cite{shear}. Thus $\tau*F_X=0$ by decreasing the Fourier support if necessary, since the references form a finite list up to isometry.
+
+We verify that $(\tau*F_{P_0})(0)$ and its first derivatives in the spatial variable are absolutely integrable under $\Xi$. Let $\eta_l$ be a smooth partition of unity in unit annuli indexed by integers $l\ge1$ with bounded first derivatives, with $\eta_1$ also covering the origin. Compare the convolution with $\eta_l\tau$ at zero, or with $\eta_l$ times a derivative of $\tau$, with its value for the reference minimizing $D_{l+C}(T_xP_0)$ at a nearest site $x$. To use one reference for the whole sum, instead write each annular difference by the following estimate with one large cutoff.
+
+Take a smooth cutoff of $\tau$ through radius $l$, vanishing beyond $l+1$. The cutoffs of the convolution on a reference need not vanish individually. However, the \emph{whole} convolution at zero in a matched frame obeys
+\begin{equation}\label{convest}
+   |(\tau*F_{P_0})(0)|+|(\nabla\tau*F_{P_0})(0)|
+         \ \le C\sum_{l\ge1}l^{-40}D_{l+C}(T_xP_0).
+\end{equation}
+We justify the simultaneous comparison. For as many successive scales as $D_{l+C}$ is small, compare the fitted references to the first one, anchored at the same $x$. By recognition all agree after an orthogonal adjustment of size $O(D_{l+C})$, by the fixed basis argument of Lemma~\ref{geometry}. In the annulus $l$ their corresponding points are therefore within $O((l+C)D_{l+C})$. The matched sites of $P_0$ differ from the fitted sites by at most $D_{l+C}$. Arrow values differ by $O(D_{l+C})$ by regularity on translated windows, and the smooth partitions have the same estimate in the fitted frame. Here $C$ includes all fixed dependence ranges and the distance from the origin to $x$. Thus integration against each annular piece, with all segments touching it, incurs error $O(l^{-40}D_{l+C})$. Indeed the number of segments or bounded integration regions grows polynomially, their lengths are bounded, and the test and its first derivatives decay faster than any power. If $(l+C)D_{l+C}$ exceeds a small fixed threshold use direct rapid decay, spending one power of $l$ to obtain the displayed factor. This also handles absence of any good scale, using an arbitrary reference. The same first reference is used for all annuli and its whole convolution vanishes. This proves \eqref{convest}.
+
+By \eqref{small} and \eqref{root}, summing the right side over all possible nearest $x$ within distance two gives the claimed integrability. Convolve \eqref{flow} with $\tau$ and integrate in $\Xi$. The divergence integrates to zero by stationarity. For instance integrate against a smooth compactly supported spatial bump of integral one and integrate by parts, using invariance and integrability of the smoothed flow. The atomic term gives $\int\W\dd\Pi$ by \eqref{root}. This proves \eqref{spatial}.
+
+
+\subsection{Congruences after removing zero weights}
+
+We apply two results of \cite{steps}. We state the inputs to make explicit where the arithmetic and the classification enter. Write $Q(v)=|v|^2/2$, and consider a sequence of separated sets $(Y_i)_{i\in\Z}$, allowing empty rows. The cross condition requires for each $x,x+v\in Y_i$ some $a\in\R/\Z$ with
+\begin{equation}\label{cross}
+          Q(v)+(x-y)\cdot v\equiv (j-i)a\pmod1
+                 \qquad (j\ne i,\ y\in Y_j).
+\end{equation}
+For a Barnes--Wall lattice $L_*$ of minimum two, its dual $G=L_*^*$ has integral squared norms. The two parity sets consist of vectors of even, respectively odd, squared norm. Use arbitrary isometric copies of either set.
+
+\begin{itemize}
+\item By \cite[Sections 2 and 5]{steps}, for a measure invariant under spatial translations and index shift, satisfying \eqref{cross} almost surely and $\int b(Y_0)<\infty$, almost every zeroth row either has all squared distances even or is contained in one parity set. The assertion applies on the invariant event where some row is not a reference. It follows by projecting to the sequence of sets and excluding sequences of references. For clarity, weighting $b$ by averaging its translates against the probability density proportional to $(1+|z|^2)^{-20}$ gives the continuous mismatch $\D$ of \cite{steps}, with precisely the references as zeros. Its integral is finite by invariance. The projected measure off the excluded set is Radon, using $\sum_i 2^{-|i|}\D(Y_i)$.
+\item By \cite[Section 4]{steps}, every nonzero invariant Radon measure on separated sets outside $\RP$, concentrated on that alternative and integrating $\D$, has strictly positive integral of $\ell$. This uses the sharp receiver bounds in both parity sets, and in particular the exact bound of $512$ for subsets with separation two of the norm-three shell of $G$. No finite total mass hypothesis is required.
+\end{itemize}
+
+Here is the arithmetic idea of the first input. Distinct rows have integrally paired differences by \eqref{cross}. A given vector of non-even squared norm cannot occur at three indices, by applying the congruence at the pair of indices whose gap has the fewest factors of two. Integral products with a basis chosen from all bounded offending differences leave only a bounded number of such vectors outside the basis rows. Summing $\D$ over the shifted sequence on the event of a bounded offending difference in row zero gives a finite integral. The remote rows then approach references. Using two consecutive other rows in \eqref{cross} places the offending row on one translate of one parity set. Details and the proof of strictness are in \cite{steps}.
+
+We verify \eqref{cross} for the positive sites of sequences in the support of $\Xi$. Fix an integer $h\ge2$ and restrict attention to rows $|i|\le h$, sites in $B_h$ with mark at least $1/h$. All cross displacements in the original coordinates fall in the windows when $n>2h$. The $\Xi_n$-mass of sequences in which some such cross pair has squared length more than $1/h$ from $2\Z$ in original coordinates is at most
+\[
+             C_h\phs_{u_n,n}[\mu_n]/\imb_n=o(1)
+\]
+by \eqref{before}. Indeed each such pair costs at least $h^{-2}\sin^2(\pi/(2h))$ in the bracket, and one unfolds the first site in the indicated ball with at most a fixed number of index choices. A pair coming from the same original site has squared length zero and never offends.
+
+A sequence in the support is therefore a local limit of sequences of translates with no such violations for $h\to\infty$, by taking shrinking relatively compact open neighborhoods of positive limiting measure and using the estimate successively. Every site with a strictly positive limiting mark is eventually included. For $x,x+v\in Y_i$ take corresponding differences $v_n\to v$ and extract $u_n\cdot v_n\bmod1\to a$. For any $y\in Y_j$, $j\ne i$, subtract the two original half squared distances from the corresponding sites of row $i$ to this site of row $j$. Their difference is
+\[
+           Q(v_n)+(x_n-y_n)\cdot v_n+(i-j)u_n\cdot v_n.
+\]
+It tends to zero modulo one. This proves \eqref{cross} for all the indicated $y,j$ with the same $a$.
+
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{window}]
+The projected law on $Y_0$ outside the references is translation invariant and Radon by \eqref{spatial} and the property of $\D$. It is nonzero since $\Pi$ charges $D_L>0$, whereas $Y_0$ a reference would imply that $P_0$ has exactly that same unmarked set of sites, by the strict covering radius and spacing at least two in the limit. The two inputs above thus imply $\int\ell(Y_0)\dd\Xi>0$. The part on references contributes zero, by the Fourier support of $\tau$. This contradicts \eqref{spatial}, proving the proposition.
+\end{proof}
+
+\section{Entire interactions and the limit in the radius}\label{last}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a sufficiently large $n$ in Proposition~\ref{window} and Lemma~\ref{merge}. Take $B=N=W=n$ and $A=en$. In each testing window the corresponding summand in \eqref{analytic} is at least $e^{-1}$. Thus the added term dominates $n\phs_{u,n}$. For a configuration satisfying \eqref{reduced} insert zero marks as above. Proposition~\ref{window} proves \eqref{grand} with a lower bound $\imb_B/B$. Lemma~\ref{merge} therefore proves \eqref{grand} on all measures. At nonzero equality in \eqref{aim} normalize $m=V/16$, so the measure attains the upper bound in Lemma~\ref{merge}. Applying the same argument gives $\imb_B=0$. Hence the configuration is a reference with unit marks, and conversely every such configuration gives equality. A smooth correction supported on the slightly larger balls follows in the same way using smooth bump functions equal to one on the testing windows.
+
+For the sign assertion divide $-F_B(s)$ by $\sin^2(\pi s/2)$ at $s>4$, using continuous extension at the double zeros. The reciprocal is bounded by
+\[
+             C s^2(s-2)^2(s-4)\,540^{s/4}
+                                        e^{Bs(s-4)} .
+\]
+For $r=|x-ju|\ge W+1$, one has $|x|\le r+N|u|$. It thus suffices to ensure
+\[
+              (r/W)^{2k}\ge C'(1+N|u|+r)^4,\qquad r\ge W+1
+\]
+with a sufficiently large constant, accounting for all $2N$ summands. For $k\ge3$ the ratio of the two sides increases with $r$. The condition at $W+1$ allows $k=O(\log(2+|u|))$, which can be chosen measurably and locally bounded, independent of direction. This proves \eqref{stronger}, including the zeros by continuity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{radial}]
+Average \eqref{analytic} over $u$ uniform on the sphere of radius $R$, or on $R\le |u|\le2R$ with respect to normalized volume. The averages are radial and entire by locally uniform bounds on complex compact sets, and Schwartz on real space. All energy inequalities are preserved by positive averaging, with the same equality statement by strictness outside the common equality family. The sign follows from the indicated exceptional sets.
+
+For the height estimates the bump at $ju$ is bounded above by $C\exp(-|x-ju|^2/W^2)$, uniformly in $k\ge1$. The volume average gives $O(R^{-16})$ by integration. For spherical averaging, the probability of $|x-ju|\le t$ is $O((t/R)^{15})$ by a spherical cap bound, and summing over unit annuli gives $O(R^{-15})$. Derivatives of any fixed order of the added term converge to zero uniformly on compact sets by the same exponential formula with $|x-ju|\to\infty$ and $k=O(\log(2+|u|))$.
+\end{proof}
+
+
+\subsection{The cost that survives}
+
+We quantify the missing step in passing to the limit. Use a smooth radial function $p\ge0$, at least $n$ on the testing ball of radius $n$ and zero beyond $n+1$, and put $p_0=\int p$. Average the correction
+\[
+           \sin^2(\pi |z|^2/2)\sum_{1\le |j|\le N}p(z-ju)
+\]
+over $u$ uniform in volume on $R\le |u|\le2R$, calling the result $P_R(z)$. It tends to zero uniformly and gives the sharp inequality just proved. For the entire version \eqref{analytic} the same limit calculation applies with $p_0=A\vol(B_W)$, taking $k(|u|)\to\infty$.
+
+\begin{prop}\label{arith}
+Let the period lattice be $\Lambda=D\Z^{16}$ with Gram matrix $G_0=D^tD$. For $z\in\R^{16}$ define $\theta(z)$ as follows.
+\begin{itemize}
+\item If any entry of $G_0$ is irrational set $\theta(z)=0$.
+\item Otherwise take an even integer $q>0$ with $qG_0$ integral. Set $\theta(z)=0$ unless $qD^tz\in\Z^{16}$. In the latter case set
+\[
+              \theta(z)=q^{-16}\sum_{a\bmod q}
+                              \exp(\pi\ii |z+Da|^2).
+\]
+\end{itemize}
+For every fixed periodic measure we have
+\begin{equation}\label{survives}
+   \lim_{R\to\infty}P_R[\mu]=\frac{Np_0}{V}
+       \int_{\rm cell}\int_{\rm cell}
+           (1-\Re\theta(x-y))\dd\mu(y)\dd\mu(x) .
+\end{equation}
+In particular the right hand side is $Np_0 m^2/V$ if the period Gram matrix has an irrational entry, or if the measure has no atoms.
+\end{prop}
+\begin{proof}
+For fixed $j$, the average of $p(z-ju)$ is $p_0$ divided by the volume of $|j|R\le |z|\le 2|j|R$, with that annulus as support, up to errors in boundary strips of fixed thickness. These errors are $O(R^{-16})$ pointwise. When summed over any translate of the fixed lattice they cost $O(R^{-1})$ in total, by elementary cell counting. For the entire version, the radial bumps converge to $A\ones_{B_W}$ and one can bound the absolute difference by a common radial envelope tending to zero in $L^1$ as $R\to\infty$. Indeed take the supremum of the differences over $|u|\ge R$, using exponential domination. After averaging, the total error on a lattice translate is $o(1)$ by integrating that envelope against the number of translated lattice points in the annulus, divided by its volume, uniformly bounded.
+
+It remains to average $\exp(\pi\ii |z+Da|^2)$ over lattice indices in these growing translated annuli. They are unchanged in relative size up to $o(1)$ by any fixed translation. In the rational case the quadratic factor is $q$-periodic, since $qG_0$ is integral and $q$ is even. Splitting into residues gives zero limit if a linear character on the $q$-sublattice is nontrivial, by translation. Otherwise the average is exactly the indicated limit by equal asymptotic proportions.
+
+In the irrational case choose $e$ a coordinate vector for which $G_0 e$ has an irrational entry. Replace the phase in the average by its mean over the $h$ shifts $0,e,\ldots,(h-1)e$, with $o(1)$ error for fixed $h$. By Cauchy--Schwarz its squared mean in absolute value is at most the mean square of that shifted average. All off-diagonal terms tend to zero by the nontrivial linear character argument, leaving $1/h$. Let $h\to\infty$. Finally $\sin^2(\pi s/2)=(1-\Re e^{\pi\ii s})/2$, there are $2N$ annuli counted with multiplicity, and the lattice has density $1/V$. The sums are uniformly bounded on the cell differences, so dominated convergence proves \eqref{survives}. In the atomless case the pairs with difference in a fixed countable set have product measure zero.
+\end{proof}
+
+
+The positivity property proved for the corrected kernels therefore cannot simply be passed to $F_B$ by local convergence or even by uniform convergence. At a fixed periodic packing with an irrational period Gram entry the whole averaged cost in \eqref{survives} remains. For a reference it vanishes identically. Finding a kernel for which this difference in behavior can be removed, or proving \eqref{aim} without the added term by other means, remains open. All the geometric inputs here are research drafts. Independent review of the proofs and their dependencies is needed.
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{mod} Banded modular bounds and rigidity, \path{followup/solo16/modular.pdf}.
+\bibitem{card} Signed partition of unity, \path{defect/cardinal/cardinal.pdf}.
+\bibitem{shear} Universal triangle law, \path{uniqueness/lines/shear/shear.pdf}.
+\bibitem{signed} A signed local test, \path{localize/signed/signed.pdf}.
+\bibitem{steps} Testing pairs along an arithmetic progression in dimension sixteen, \path{distant/steps/steps.pdf}.
+\end{thebibliography}
+\end{document}

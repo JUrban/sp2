@@ -25,3 +25,10 @@ python3 -B audit.py --strict
 * To rediscover the first certificate, optimize positive blocks for each of degrees 0 through 15. Minimize an upper bound on the 21 products of diagonal and sampled radial maximum, starting with constraints at upper cosines and a sparse angular grid. Repeatedly add the worst extrema found from the derivatives in a Chebyshev basis. The exploratory run used Clarabel via CVXPY with blocks scaled by 5000 and a small trace penalty. Round at nine places, add two units in the last place to each diagonal and increase the scale to 5020. Only the final explicit inputs are needed in the proof.
 
 These checks handle the finite estimates. The argument, including the normalization of the earlier kernel, still needs independent mathematical review.
+
+## Beyond the inverse
+
+* [The modular comparison](law/README.md) compares $|C|$ to the absolute value of the normalized modular function by stochastic order and proves the mean test in the original bands.
+* [The endpoint energy](elastic/README.md) replaces the interaction coefficient one by $128/45$, the largest value allowed by dilation. It holds on small deformations of Barnes–Wall without any separation assumption. [The contact-triangle identity](elastic/star/README.md) gives a short, computation-free way to control vector motions by length changes. [Every periodic even optimum](elastic/full/README.md) passes the endpoint test on the same kind of small deformations, including nonperiodic placements.
+
+All statements here are research results awaiting independent review. Global validity of the endpoint inequality on all packings, or even the coefficient-one mean test on all packings, remains open.

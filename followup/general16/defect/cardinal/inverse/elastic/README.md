@@ -17,3 +17,5 @@ Use one cell for $x$, all copies for $y$. Expansion and compression at Barnes–
 * Page 5 expands with no control of individual weights. On pages 6–7, stationary centered increments are approximated by gradients of bounded stationary fields using box averages. Both the average volume and the curvature estimate pass to the limit. The resulting local volume statement uses an asymptotically vanishing relative boundary error.
 
 This is a research proof for independent review. It does not show that a dense packing has the hypothesized labeling.
+
+**Extension.** The [oriented area identity](star/README.md) and [transport proof](full/README.md) now give both theorems near every periodic even optimum in dimension sixteen.

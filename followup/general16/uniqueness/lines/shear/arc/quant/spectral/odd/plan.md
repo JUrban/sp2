@@ -33,3 +33,21 @@ $$
      \big(-E_8(z)+256E_8(2z)+480(\eta(z)\eta(2z))^8\big)/255.
 $$
 After inversion its coefficient of $q^2$ is $(-16\cdot61920+16\cdot480-8\cdot480)/(16\cdot255)$ **to recheck**. Directly, the numerator after inversion is $-E_8(z)+E_8(z/2)+30(\eta(z)\eta(z/2))^8$, giving $(-480+61920-240)/255=240$ at $q^2$ and $510/255=2$ at $q$. Recheck this sign urgently. The earlier rough value of $-15.88235$ appears to be a scaling error. Look for an independent contradiction using the guaranteed negative signs of other probes or the missing spectral sphere in the original problem.
+
+## 5. Direct solution via the degree-one harmonic, 01:27 UTC
+
+The proposed negative coefficient in Section 4 is **wrong**. It is $+240$. But the zero-mode argument in Section 3 gives the desired contradiction directly, with no identification of opposites, no covariance averaging, and no global oddness assumption. Work in integrated norm at $0,x$, $|x|\le r$ for any fixed $r$, identifying a term $o(\sqrt Q)$ with zero. Use all smoothly parameterized Schwartz tests with parameter $x$. One can equivalently multiply by arbitrary dual unit vectors in this integrated Hilbert space, divide by $\sqrt Q$, and extract tempered distribution limits.
+
+* $A$ and $D^-$ are bounded at this scale. $A$ has spectrum supported at $\Sigma$ and $D^-$ is periodic in frequency by $x$. Write $b=D^-$ and $a=A$ at this scale. The actions in Section 1 are exact in the limit. In particular $b(U-I)=-2a$, $b(U-I)^2=0$. Each angular order one test is killed by both, by the Wronskian argument in Section 3. No contact information is needed, just physical separation and the spectral gap of $a$.
+* For a radial $g$ with smooth Fourier support sufficiently near zero, both $D$ and $b$ kill $g(y+jx)$ for all fixed integers $j$. For $b$ use $(x\cdot\xi)^2\widehat b=0$ on this ball as in Section 3, expand the phase through its linear term, and use oddness and degree one. The even part of $D$ is killed there by its anti-invariance under $U$. The same conclusions hold with a factor $U$ on $g$ and after rerooting at $x$ with mark $-x$.
+* Since $bM_x=b$ and $bU=b-2a$, the conjugation
+$$
+      UM_xU^{-1}=e^{2\pi i |x|^2} M_x T_{2x},\qquad T_{2x}g(y)=g(y+2x)
+$$
+gives $2a(M_x-I)g=b(I-T_{2x})Ug=0$. On the other hand $g$ is even, so
+$$
+  A(M_x-I)g=C\big[\pi^{-1}\sin(2\pi x\cdot y)g(y)\big]
+       =d(x) Cg + Dg - C[d(y-x)g(y)]
+$$
+in the same norm. The last two terms vanish and the first equals $\rho d(x)\int g$. Choosing $\int g=1$ contradicts local nontriviality of $d(x)$ in integrated norm. All errors are from squared phase defects on the three edges or from $CU-C$.
+* This proves $Q_{200}\ll\mathcal E$ for **all** $\rho\ge1/32$ under the fourth-order hypotheses. The physical growth proposition before the last step of finite.pdf uses $H$ alone. The extra density condition $\rho\ge1/16$ is needed for the converse $\mathcal E\ll Q$. This advance does not yet give absolute error control on four-site data. The signed, quadratic and large-deviation estimates still need another ingredient for the unrestricted question.

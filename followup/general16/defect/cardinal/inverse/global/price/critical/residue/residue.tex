@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Distant stationarity with every reference weight free},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DISTANT STATIONARITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\newcommand{\LaP}{\Lambda^*}
+\newcommand{\rt}{\mathfrak r}
+\newcommand{\zq}{\mathcal Q}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\crit}{t_*}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\zz}{\zeta}
+\newcommand{\CC}{\mathbb C}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}Distant stationarity with every reference weight free\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}MEROMORPHIC FOURIER SERIES IN DIMENSION SIXTEEN\quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+Consider an optimal even-distance packing with finitely many sites removed and finitely many sites added. All its masses may change, even arbitrarily far away. For a family of signed interactions, stationarity of the masses and positions outside a bounded set already forces the exact original weighted configuration. No rate of convergence to it is assumed. The proof uses the poles of meromorphically continued lattice Fourier series. We apply the result to the question of removing the Fourier cost from the interaction bound.
+
+\section{Exterior equations}
+
+Let $X$ be any periodic set in $\R^{16}$ with minimum spacing two, number density $1/16$, and all squared distances even. Call such $X$ a reference, writing $X$ also for its unit-weight measure. For the real radial Schwartz kernels $C,M$ of \cite{card,price} put
+\[
+ c=45/128,\qquad \alpha=1-c,\qquad t>0,\quad
+ K=C+tM,\qquad d=c+t .
+\]
+Thus $K(0)=d+\alpha$, $K*X=d+\alpha$ everywhere, and $K$ vanishes on all nonzero reference differences. The effective diagonal after subtracting the atomic correction $\alpha$ is $d$.
+
+\begin{theorem}\label{outside}
+Let $\mu$ be a discrete measure of positive masses $b_x$, uniformly bounded, with support differing from $X$ at finitely many points. Suppose that outside a bounded set, at every occupied $x$,
+\begin{equation}\label{stationary}
+       (K*\mu)(x)=d+\alpha b_x,\qquad \nabla(K*\mu)(x)=0.
+\end{equation}
+Then $\mu=X$.
+\end{theorem}
+
+Only the support, with no information on the masses, was assumed eventually the same. In particular we need neither energy minimality nor stationarity in the interior. Our proof requires $t>0$. At zero the leading poles used here disappear. Section~\ref{application} gives the consequence for the least universal cost $\crit$ considered in \cite{critical}.
+
+\newpage
+\section{Eliminating the old masses}\label{system}
+
+By the reference classification \cite[Section 3]{mod}, in suitable coordinates
+\[
+  X=\bigcup_{j=1}^m(x_j+\Lambda),\qquad x_j\in E,\qquad \Lambda=2E,
+\]
+where $E$ is an even unimodular lattice and the listed residues are distinct modulo $\Lambda$. Thus $\LaP=E/2$ with the Fourier convention of phase $-2\pi i x\cdot\xi$. Use a finite set $P$ of additions outside $X$ and write
+\[
+  \eta=\sum_{p\in P} b_p\delta_p,\qquad
+  \mu=X+\sum_{j=1}^m\sum_{k\in\Lambda} u_j(k)\delta_{x_j+k}+\eta.
+\]
+At vacancies take $u_j(k)=-1$. On $\Lambda$ put
+\begin{align*}
+ A_i(k)&=(K*\eta)(x_i+k),&
+ J_i(k)&=(\nabla K*\eta)(x_i+k),\\
+ T_{ij}(k)&=\nabla K(x_i-x_j+k).
+\end{align*}
+Here $J_i$ and $T_{ij}$ are vectors. By the vanishing of the smooth interaction on all nonzero reference differences, the first equation in \eqref{stationary} reads
+\[
+                       d\,u_i(k)+A_i(k)=0
+\]
+apart from finitely many exceptions. The second gives that $J_i+\sum_j T_{ij}*u_j$ is finitely supported as well. In particular the $u_i$ have exponential decay by \cite[Lemma 4]{critical}.
+
+Use hats for the Fourier series $\sum_{k\in\Lambda} H(k)\ed^{-2\pi i k\cdot\xi}$. For certain trigonometric polynomials $V_j,W_i$ the two equations yield
+\begin{equation}\label{identity}
+        d\,\wh J_i-\sum_j\wh T_{ij}\wh A_j
+                        = W_i+\sum_j\wh T_{ij} V_j .
+\end{equation}
+The right side has only the possible singularities of the original reference interaction. We will prove that each additional site outside $E$ causes a singularity incompatible with this identity. Once $P\subset E$, the equations at every sufficiently distant site give $u_i(k)=0$ exactly since $A_i$ vanishes there. The finite-change uniqueness argument of \cite[Lemma 5]{critical} will finish the proof.
+
+\newpage
+\section{The polar quadrics}\label{quadric}
+
+In this section extend the scalar product bilinearly to $\CC^{16}$ and put $z^2=z\cdot z$. Write
+\[
+        \zq(a,\lambda)=\{\xi:(\xi-a)^2+\lambda=0\},\qquad
+                         a\in\R^{16},\quad\lambda>0.
+\]
+We give the precise meromorphic continuations used in \eqref{identity}.
+
+\subsection*{Small heights in the modular kernels}
+
+For some fixed sufficiently small $v_0>0$ put
+\[
+       B_\lambda(y)=\int_0^{v_0} v^6\ed^{-\pi\lambda/v-\pi v|y|^2}\,dv.
+\]
+Up to a remainder with Gaussian decay at infinity together with its first derivatives, $K$ is a sum of functions
+\begin{equation}\label{term}
+             l_{n,r}\,\ed^{i\pi r |y|^2/2}\,B_\lambda(y)
+\end{equation}
+of the following two kinds:
+\begin{itemize}
+\item From $tM$, $\lambda=n/4$, $r=\pm1$ and $n\ge1$ integral, with $l_{1,1}=-l_{1,-1}\ne0$.
+\item From $C$, $\lambda=n/2$, $r=0,2,-2$ and $n\ge1$ integral.
+\end{itemize}
+Coefficients grow at most exponentially in $n$.
+
+Here are details. In the representation of $M$ in \cite[Lemma 4]{critical} use
+\[
+        L(v)=v^6\sum_{n\ge1}l_n\ed^{-\pi n/(4v)},\qquad l_1=512/3 .
+\]
+This series converges for sufficiently small $v$. Indeed with $A-iD=\theta_3(-1/2+i/(4v))^4$, the formula of \cite[Section 3]{price} gives $L/v^6=64(D-A\arctan(D/A))/(D^2(A^2+D^2))$. It is analytic near zero in the nome $\ed^{-\pi/(4v)}$ since $A$ starts at one, $D$ starts at eight times the nome, and the numerator vanishes to third order in $D$. Multiplication by the sine gives the opposite coefficients.
+
+\newpage
+For $C$ use the real Laplace integral in \cite[Section 1.1]{card} with height $2v$. After removal of $(2v)^6$, the factor $\psi(2iv)-J(2iv)/6$ is analytic at zero in the nome $\ed^{-\pi/(2v)}$ and vanishes there. Indeed the inversion formulas in \cite[Section 2]{mod} give a removable quotient for the logarithmic expression and ordinary theta series for the second factor. More explicitly, at argument $i/(2v)$ let $a,b,h$ be the fourth powers of $\theta_2,\theta_3,\theta_4$. The two expressions after removing $(2v)^6$ are
+\[
+          \frac{-(h+b)\log(h/b)-2a}{hba^2},\qquad
+                       \frac{a}{h^2 b^2}
+\]
+for $\psi,J$ respectively. Here $h=b-a$ and $a$ tends to zero. The squared sine factor gives the three indicated $r$'s. In both kernels the remaining height integrals for large $|y|$ have Gaussian decay by convergence at a fixed radius. Subtract the series globally, using smoothness on bounded sets. We choose $v_0$ well inside both intervals of convergence.
+
+\subsection*{Fourier transform of a sample}
+
+The power six in $B_\lambda$ gives a simple pole. For the continuous Fourier transform one has
+\begin{equation}\label{pole}
+       \mathcal B_\lambda(z)
+           =\frac{\exp(-\pi(\lambda+z^2)/v_0)}
+                         {\pi(\lambda+z^2)} .
+\end{equation}
+For real $z$ the Gaussian transform inserts $v^{-8}$ and changes the factor in $z$ to $\ed^{-\pi z^2/v}$. Integrate the resulting $v^{-2}$ times the exponential. Formula \eqref{pole} supplies the continuation.
+
+Fix a row $i$ and a source $p$. Set $y=x_i-p$. In sampling \eqref{term} at $y+k$ the oscillating factor becomes
+\[
+               \ed^{i\pi r |y|^2/2}\ed^{-i\pi r k\cdot p}
+\]
+since $k\in2E$ and $x_i\in E$. Thus the centers of the polar quadrics are
+\[
+                      a\in\LaP-rp/2.
+\]
+Write $z=\xi-a$ in the summand at center $a$. By Poisson summation the contribution to the Fourier series is the sum over these $a$ of
+\begin{equation}\label{A}
+        \frac{l_{n,r}}{\cov(\Lambda)}
+           \ed^{i\pi r |y|^2/2}\ed^{2\pi i z\cdot y}
+                  \mathcal B_\lambda(z).
+\end{equation}
+
+\newpage
+For the samples of the \emph{spatial gradient} replace the final factor in \eqref{A} by
+\begin{equation}\label{G}
+          2\pi i z\,\mathcal B_\lambda(z)
+                              -\frac r2\nabla\mathcal B_\lambda(z).
+\end{equation}
+Indeed differentiating the oscillating factor inserts $i\pi r$ times the spatial vector before sampling. The transform of the vector times $B_\lambda$ is $-1/(2\pi i)$ times the gradient of its transform. This explains why the exponential recording the sample offset is not differentiated in \eqref{G}.
+
+The formulas define meromorphic functions on $\CC^{16}$. On each compact subset only finitely many of the indicated quadrics meet it, since
+\[
+                |\operatorname{Re}\xi-a|^2+\lambda
+                                 =|\operatorname{Im}\xi|^2
+\]
+on a quadric. The terms of \eqref{A} and \eqref{G} with $n+|a|^2$ sufficiently large have absolute and locally uniform convergence there. The coefficients grow at most exponentially in $n$, while \eqref{pole} supplies exponential decay in $n/v_0$ and Gaussian decay in $a$, with $v_0$ as small as needed. The exponential in the offset is bounded there for every fixed source. The remainder series from the Gaussian tail is entire. The identities, originally proved for real $\xi$, therefore extend meromorphically. One may use the identity theorem successively in the coordinates on an open polydisc about a real point and then continue.
+
+\subsection*{The first quadrics}
+
+The smallest parameter is $1/4$. Write $\zq_a=\zq(a,1/4)$ and $q_a=(\xi-a)^2+1/4$. At this parameter the two values $r=\pm1$ have opposite coefficients $l_{1,r}$. At a generic point of $\zq_a$, the leading term after multiplication of \eqref{A} by $q_a$ replaces $\mathcal B_\lambda$ by $1/\pi$. In \eqref{G} after multiplication by $q_a^2$ the factor is $rz/\pi$. Thus the two chirps have opposite prefactors for the simple pole of the value, and equal prefactors for the double pole of the gradient, apart from their individual phases and the shift of centers.
+
+For $\wh T_{ij}$ all centers lie in $\LaP$, since both $x_i,x_j$ belong to $E$. At a leading center $h\in\LaP$, the phases of the two chirps are both $(-1)^{|x_i-x_j|^2/2}$. The double pole coefficient is therefore
+\begin{equation}\label{T}
+   \left.q_h^2\wh T_{ij}\right|_{\zq_h}
+        =c_0 (\xi-h)(-1)^{|x_i-x_j|^2/2}
+                         \ed^{2\pi i(\xi-h)\cdot(x_i-x_j)}
+\end{equation}
+for a common nonzero $c_0$.
+
+\newpage
+\section{Generic points of shifted quadrics}
+
+We use the elementary independence of the functions $w\mapsto\ed^{w\cdot p}$ on any sphere of positive radius in real dimension at least two, for finitely many distinct real vectors $p$ in that space. To verify it, rescale to the unit sphere. Restrict a relation to a circle $w=v\cos z+v'\sin z$ with $v,v'$ orthonormal, $v$ chosen so that the numbers $v\cdot p$ are distinct. Continue to $z=is$, divide by the exponential of the largest of those projections and let $s\to+\infty$ to isolate its coefficient. Repeat.
+
+Consider an addition $p\notin E$. Choose $a\in\LaP-p/2$, so $a\notin\LaP$. The right side of \eqref{identity} is regular at a generic point of $\zq_a$. All $\wh T_{ij}$ are regular there. Since the $\wh A_j$ have at most simple poles, the coefficient of a double pole of $\wh J_i$ must vanish. With $\xi=a+z$, using \eqref{G} and removing a common nonzero factor times the vector $z$, this says
+\begin{equation}\label{double}
+ \sum_{p'\in P} b_{p'}\ed^{2\pi i z\cdot(x_i-p')}
+       \sum_{\substack{r=\pm1\\a\in\LaP-rp'/2}}
+                  \ed^{i\pi r|x_i-p'|^2/2}=0
+                       \qquad(z^2=-1/4).
+\end{equation}
+It suffices to use this on $z=iw$, $|w|=1/2$. The set avoiding all other quadrics there is dense, since for another center the imaginary part of its equation requires orthogonality to the difference of the centers. For the same center, different parameters cannot meet. Thus continuity gives \eqref{double} throughout that sphere.
+
+The independence just proved implies that each inner sum with at least one term vanishes. For $p$ it must have both terms, giving $p\in\LaP$ and $\cos(\pi|x_i-p|^2/2)=0$. This holds in every row. We conclude that every possible addition off $E$ satisfies
+\begin{equation}\label{odd}
+              p\in(E/2)\setminus E,\qquad
+                   |x_i-p|^2\in 2\Z+1\quad(1\le i\le m).
+\end{equation}
+The value equation still sees all these sources. We use its pole together with the original gradient poles in the next section.
+

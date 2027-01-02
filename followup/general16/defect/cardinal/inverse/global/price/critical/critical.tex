@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The transition at a positive Fourier cost},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}THE CRITICAL COST}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{\mathsf D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\bg}{\lambda}
+
+\newcommand{\heavy}{\mu_{\rm h}}
+\newcommand{\light}{\mu_{\rm l}}
+\newcommand{\mh}{\delta_{\rm h}}
+\newcommand{\ph}{p_{\rm h}}
+\newcommand{\cmass}{\mathfrak m}
+\newcommand{\bpm}{\mathord\pm}
+\newcommand{\rrho}{\rho_0}
+\newcommand{\Qa}{\mathfrak q}
+\newcommand{\Qb}{\mathfrak b}
+\newcommand{\Es}{\mathcal E}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\cs}{c_*}
+\newcommand{\tc}{t_*}
+\newcommand{\ac}{a_*}
+\newcommand{\Qx}{Q_R}
+\newcommand{\az}{\alpha_0}
+\newcommand{\sft}{\mathsf T}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\Bstar}{\mathcal B_*}
+\newcommand{\Iden}{\mathcal I}
+\begin{document}
+
+{\Large\sffamily\bfseries\color{ink}The transition at a positive Fourier cost\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}GROUND STATES AND FINITE CHANGES IN DIMENSION SIXTEEN\quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+A conjectured sharp inequality on a signed interaction would imply Barnes--Wall packing optimality. It holds with an additional finite nonnegative cost in Fourier space. We study the smallest possible coefficient on this cost. If strictly positive, it has to arise from changes to the references involving \emph{unboundedly many sites}. At the transition there must be a different infinite equilibrium with the same mass density as Barnes--Wall. We also give a criterion deciding whether such equilibria are seen under a stationary law. The coefficient is still unknown.
+
+\section{The cost}
+
+Use the real radial Schwartz kernels $C,M$ of \cite{card,price}. Here $M=2f/\pi$ from the banded modular pair, with $\widehat M$ nonnegative in the convention of phase $-2\pi i x\cdot\xi$. Both kernels have value one at zero, integral sixteen, and vanish at squared radii $4,6,8,\ldots$. The Fourier transforms vanish at squared radii $2,3,4,\ldots$. Write
+\[
+  c=45/128,\qquad \alpha=1-c,\qquad \rrho=1/16 .
+\]
+For a discrete periodic measure $\mu$ with one positive mass $b_x$ per site, use volume $V$ and mass $m$ per cell. Write $K[\mu]$ for the ordered sum of $b_x b_y K(x-y)$ with $x$ per cell and $y$ over all space, including the diagonal. Put
+\[
+ B=\sum_{x\ \mathrm{per\ cell}}b_x^2,\qquad
+ \Es=C[\mu]-\alpha B,\qquad
+ \tc=\min\{t\ge0:\ \Es+tM[\mu]\ge16(c+t)m^2/V\text{ for all }\mu\}.
+\]
+The minimum exists by \cite{price} and closedness. All $t\ge\tc$ work by Fourier positivity. The same coefficient suffices for general periodic nonnegative measures, by approximating on the torus with discrete measures, retaining the large atoms. Conversely $\tc=0$ would imply the ordinary packing bound, since $C\le0$ at distances at least two.
+
+The \emph{references} are the unit-weight periodic configurations of spacing at least two, number density $\rrho$ and all squared distances even. Each gives equality for every $t$. For each reference $X$, also denoting its measure by $X$, one has $C*X=M*X=1$ by the visible frequencies of $X$ \cite{mod,price}.
+
+\newpage
+\section{Main assertions}
+
+Use finite changes $\mu=X+\nu\ge0$ of a fixed reference, with $\nu$ a signed measure on finitely many distinct points. For such $\nu$ let $K[\nu]$ be the full finite sum and put
+\[
+    \Delta B=\sum_{x\in\supp\nu}
+            \left(\mu(\{x\})^2-X(\{x\})^2\right).
+\]
+In particular a site deletion costs one location, a move to an unoccupied site two.
+
+\begin{theorem}\label{finite}
+For any reference $X$, the least cost is
+\begin{equation}\label{ratio}
+ \tc=\max\left(0,\ \sup_{\nu\ne0}
+             \frac{\alpha\Delta B-2\alpha\nu(\R^{16})-C[\nu]}{M[\nu]}
+                         \right)
+\end{equation}
+over the indicated changes. If $\tc>0$, then for each finite $N$ the supremum restricted to at most $N$ locations is \emph{strictly} below $\tc$, uniformly over all references. There is no bound on the diameter or a prescribed spacing for the changes.
+\end{theorem}
+
+A ground state at cost $t$ is a discrete positive measure with bounded mass on unit cubes admitting no finite change that decreases
+\begin{equation}\label{grand}
+           (C+tM)[\mu]-\alpha B-2(c+t)m .
+\end{equation}
+Only the change is summed in infinite volume, canceling unaffected terms. The finite change can have arbitrary size, support and total mass. One can add, remove, move or reweight sites. We use locally finite supports for this definition.
+
+\begin{theorem}\label{critical}
+Suppose $\tc>0$. At cost $\tc$ every reference is a ground state, and there is a ground state which is not a reference. Every ground state at this cost has, uniformly on cubes of side $R\ge1$,
+\begin{equation}\label{mass}
+             \mu(\Qx)=\rrho R^{16}+O(R^{15}).
+\end{equation}
+In particular the new state has exactly the same asymptotic density of mass. It may have different spacings or unequal masses. It cannot agree with any reference outside a bounded set.
+\end{theorem}
+
+The existence conclusion is conditional on $\tc>0$. It is a necessary consequence of any counterexample to ordinary optimality. Even if ordinary optimality holds, the signed interaction may be a strictly stronger problem.
+
+\newpage
+\subsection*{Is the new ground state visible at positive frequency?}
+
+Let $a=t/(c+t)$, $\ac=\tc/(c+\tc)$, and for $0\le a\le1$ put
+\[
+  \Qa_a=2m-(1-a)\Es/c-a M[\mu],\qquad
+                    R(a)=\sup_\mu \Qa_a/V ,
+\]
+using all periodic configurations. Thus $\Qa_a$ is minus \eqref{grand} divided by $c+t$ when $a<1$. The supremum is finite by $\Es\ge(81/32)m^2/V$ from \cite{global}. It is convex and nonincreasing, equals $\rrho$ on $[\ac,1]$ and is strictly larger for $a<\ac$. Indeed a common mass scaling shows that $R(a)=\rrho$ is equivalent to the corresponding sharp inequality. Also $R(1)=\rrho$ is a minimum, which gives monotonicity.
+
+A stationary law is a probability law invariant under all translations. For such a law $\mathcal P$ on ground states write $q(\mathcal P)$ for the mean per unit volume of
+\[
+                    M[\mu-\rrho\,dx] .
+\]
+This notation means to take the first variable over one unit cube, the other in the whole space and then expectation. We will see that $q\ge0$, with equality exactly for laws concentrated on references.
+
+\begin{theorem}\label{transition}
+If $\tc>0$, then
+\begin{equation}\label{slope}
+             -(1-\ac)R'_-(\ac)
+                 =\max_{\mathcal P} q(\mathcal P)
+\end{equation}
+over stationary laws on ground states at $\tc$. If the left derivative vanishes, defects are uniformly sparse in \emph{all} ground states at $\tc$. More precisely, for any open neighborhood $\mathcal U$ of the set of references in the vague topology,
+\[
+   \lim_{L\to\infty}\ \sup_{\mu}
+       L^{-16}\vol\{x\in [0,L]^{16}:\sft_x\mu\notin\mathcal U\}=0
+\]
+where $\sft_x$ translates the origin to $x$ and the supremum is over these ground states. If the derivative is strictly negative there is a stationary law on the ground states giving positive probability to a definite deviation on some fixed ball.
+\end{theorem}
+
+We do not know which case of Theorem~\ref{transition} would occur. The sparse case still has a nonreference state by Theorem~\ref{critical}. To prove ordinary optimality by this route it would suffice to exclude both cases.
+
+\newpage
+\section{Finite changes and exact equality}
+
+Write $K_t=C+tM$. Since $K_t*X=1+t$, the change in \eqref{grand} from $X$ to $X+\nu$ is
+\begin{equation}\label{change}
+        \cost_t(\nu)= C[\nu]-\alpha\Delta B
+                         +2\alpha\nu(\R^{16})+tM[\nu].
+\end{equation}
+For nonzero finite $\nu$, $M[\nu]>0$. Indeed this is the integral of $\widehat M|\widehat\nu|^2$. The multiplier is positive near zero, and an exponential polynomial vanishing there vanishes identically.
+
+Nonnegativity of \eqref{change} for all such changes is equivalent to the sharp periodic inequality at $t$. If there is a strict negative change, repeat it in increasingly large period cells of $X$, using integer multiples of one fixed period basis. The interactions of one copy of $\nu$ with the others tend to zero by rapid decay. For large periods the grand objective is strictly below the reference one, $-(c+t)\rrho V$, contradicting the sharp inequality by completing a square in $m$. Conversely, if the sharp inequality fails, rescale all the masses of a periodic violation so the mean mass is $\rrho$. It then improves the grand objective strictly per volume. Insert it inside a cube of large side $L$ in the reference, leaving the exterior unchanged. The change is strictly negative for large $L$, since the error is $O(L^{15})$. Indeed each of the two fixed patterns has bounded mass on unit cubes. The interactions crossing a cube boundary are bounded by summing the rapidly decreasing tail over unit layers from the boundary. The discrepancy in using full periods for the interior sums is likewise of boundary order.
+
+This proves \eqref{ratio} and the assertion that references are ground states at $t\ge\tc$. We need an extra property at positive $t$. An equality $\cost_t(\nu)=0$ at any such $t$ makes $X+\nu$ another ground state, since successive finite changes are a single finite change. At the sites $p$ of any ground state,
+\begin{equation}\label{EL}
+   (K_t*\mu)(p)=c+t+\alpha b_p,\qquad
+                       \nabla(K_t*\mu)(p)=0
+\end{equation}
+by variation of the positive mass and its position. A derivative on the diagonal contributes zero by evenness. Thus equality after a finite change forces the field $K_t*\nu$ and its gradient to vanish at all but finitely many sites of $X$.
+
+\newpage
+\section{Determination by distant sites}\label{far}
+
+The following argument is specific to strictly positive cost. In that case the slowest decaying term in the interaction is oscillatory at a special rate.
+
+\begin{lemma}\label{asymptotic}
+For $r$ sufficiently large put
+\[
+  D(r)=\frac4\pi\int_0^\infty L(v)\ed^{-\pi r^2 v}\,dv,
+             \qquad M(r)=-D(r)\sin(\pi r^2/2),
+\]
+with $L$ as in \cite[Section 3]{price}. Then
+\[
+      D(r)\sim \frac{16\sqrt2}{3\pi}r^{-15/2}\ed^{-\pi r},
+      \qquad |D^{(j)}(r)|\ll_j D(r)\qquad(j\ge0).
+\]
+For every fixed derivative order, $C$ and its derivatives at distance $r$ are $O(\ed^{-\zeta r})$ for each $\zeta<\sqrt2\pi$.
+\end{lemma}
+\begin{proof}
+Use the Laplace formulas and
+\[
+    L(v)\sim(512/3)v^6\ed^{-\pi/(4v)},\qquad
+    |\psi(iv)-J(iv)/6|\ll v^6\ed^{-\pi/v}
+                                     \quad(v\downarrow0)
+\]
+from \cite{price,card}. The latter bound uses $J(iv)\sim16v^6\ed^{-\pi/v}$ and $0<\psi/J<1/6$. The formula for $M$ follows by evaluating $\widehat U(\xi)=16M(\sqrt2\,\xi)$ in \cite{price}. For $D$ substitute $u=2rv$. In the leading integral the exponential becomes
+\[
+              \ed^{-\pi r}\exp\left(-\pi r\frac{(u-1)^2}{2u}\right).
+\]
+The remaining integral of $u^6$ times the second exponential is asymptotic to $\sqrt{2/r}$ by scaling $u-1$ by $\sqrt r$ on $[1/2,2]$, with exponentially smaller tails. This also applies with any fixed additional power of $u$. Replace $L$ by its equivalent on a small interval with arbitrarily small relative error. The contribution away from zero is exponentially small in $r^2$ by convergence at a fixed radius. Multiplication by $(4/\pi)(512/3)(2r)^{-7}$ gives the constant. Derivatives insert polynomials in $rv,v$, yielding the stated bounds. For $C$, use the physical integral in \cite[Section 1.1]{card} and the inequality $1/v+r^2v/2\ge\sqrt2 r$. All fixed polynomial factors from differentiation can be absorbed in the indicated relaxation of the exponent.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{unique}
+Let $t>0$. If $\nu$ is a finite linear combination of point masses and $K_t*\nu$ and its gradient vanish at all but finitely many sites of a reference, then $\nu=0$.
+\end{lemma}
+\begin{proof}
+Translate one reference site to the origin and use its full-rank period lattice $\Lambda$. Write $\nu=\sum_y a_y\delta_y$ with distinct $y$. For $x\in\Lambda$ tending to infinity put $r=|x|$, $e=x/r$. Form the complex quantity
+\[
+      -\frac{\partial_e(K_t*\nu)(x)}{\pi r tD(r)}
+         -i\frac{(K_t*\nu)(x)}{t D(r)}.
+\]
+By Lemma~\ref{asymptotic}, this equals
+\begin{equation}\label{radiate}
+ \sum_y a_y \ed^{\pi e\cdot y}\ed^{i\pi |y|^2/2}\ed^{-i\pi x\cdot y}
+                         +o(1).
+\end{equation}
+Indeed $D(|x-y|)/D(r)=\ed^{\pi e\cdot y}+o(1)$ for fixed $y$, and the derivative of the sine contributes the cosine times $\pi(r-e\cdot y)$. The factor $\ed^{i\pi |x|^2/2}$ is one at a reference difference.
+
+Fix $\ell\ne0$ in $\Lambda$ and take $x=n\ell$ for positive integers $n$ tending to infinity along which all the last phases in \eqref{radiate} approach one. This is possible by recurrence on a finite torus, or by taking differences of a convergent subsequence of powers. Thus
+\[
+           \sum_y a_y\ed^{i\pi |y|^2/2}\ed^{\pi e\cdot y}=0
+                       \qquad (|e|=1)
+\]
+by density of lattice directions. A finite sum like this has unique coefficients. Choose a unit $v$ with the $v\cdot y$ distinct and a unit $w\perp v$. Continue the identity for $e=v\cos z+w\sin z$ from real to complex $z$. At $z=is$, divide by the exponential for maximal $v\cdot y$ and let $s\to+\infty$. The other terms tend to zero in absolute value. The maximal coefficient vanishes, and repetition removes all terms.
+\end{proof}
+
+Consequently $\cost_{\tc}(\nu)>0$ on every nonzero finite change if $\tc>0$. The lemma also proves the last assertion of Theorem~\ref{critical}, even for ground states whose total relative change in \eqref{grand} was not assumed to be zero.
+

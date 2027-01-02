@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 23:18 UTC, January 01. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 01:34 UTC, January 02. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** [The pairs at five proof](localize/phases/cover/rigid/edges/README.md) and [the general grid estimate with a price for five](sparsegrid/kiss/torus/README.md) answer the questions on saturated short shells. The [marked bound](sparsegrid/marked/README.md) gives a quantitative result with no restrictions on phases. [Opposite diagonals](opposite/README.md) cut one sampled distribution but do little after refitting. Prioritize a long-range constraint for arbitrary packings. Can we compare a packing with the full reference structure by a matching, using convexity and all cycles? What do the constraints say when the vector errors are large?
+**Current decision.** [The new hierarchy results](uniqueness/lines/REVIEW.md) rule out large physical errors with little Fourier error and, in the high-density regime, the converse. They also rule out a gain from tiny changes in the first few shells alone. Can a single distribution have both errors in the ratio needed to make the signed physical gain exceed the Fourier cost? Normalize by the Fourier error, now known to be nonzero in any counterexample. Seek a closure theorem for the resulting limits of actual and formal packing moments. Can one separate the diffuse part from localized defects without losing the sign in the band identity? Prefer this general question over adding more discrete examples.
+
+**Prior grid decision.** [The pairs at five proof](localize/phases/cover/rigid/edges/README.md) and [the general grid estimate with a price for five](sparsegrid/kiss/torus/README.md) answer the questions on saturated short shells. The [marked bound](sparsegrid/marked/README.md) gives a quantitative result with no restrictions on phases. [Opposite diagonals](opposite/README.md) cut one sampled distribution but do little after refitting. Prioritize a long-range constraint for arbitrary packings. Can we compare a packing with the full reference structure by a matching, using convexity and all cycles? What do the constraints say when the vector errors are large?
 
 **Cyclic comparison.** [The signed form on vector displacements](inertia/cyclic/root/README.md) gives a quantitative lattice test. The sharp density claim would need to handle nonlattices too. The [local table](inertia/cyclic/root/shells/README.md) and [cost of one interval](inertia/physical/floor/annulus/README.md) weigh against relying on the short radial data.
 

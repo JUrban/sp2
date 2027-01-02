@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Defects of finite total mismatch in dimension sixteen},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}DEFECTS AT INFINITY}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ct}{\star}
+\newcommand{\BW}{\mathrm{BW}_{16}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\vs}{\mathbf v}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EEo}{E^{\circ}}
+\newcommand{\coscost}{\Phi}
+\newcommand{\Lem}[1]{Lemma~\ref{#1}}
+\newcommand{\Sec}[1]{Section~\ref{#1}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\T}{\mathcal T}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\Prj}{\mathcal H}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\A}{\mathcal A}
+\renewcommand\labelitemi{$\bullet$}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\Pair}{\mathsf P}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\newcommand{\Star}{\mathcal S}
+\newcommand{\Zone}{\mathcal I}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ex}{\mathcal E}
+
+\newcommand{\HHB}{\mathcal B}
+\newcommand{\wtb}{\operatorname{wt}}
+\newcommand{\ds}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\sqrt7/2}
+\newcommand{\w}{\omega}
+
+\newcommand{\oc}{\xi}
+\newcommand{\Sf}{\mathsf S}
+\newcommand{\htn}{h}
+\newcommand{\lost}{\mathcal W}
+\newcommand{\ph}{\pi}
+\newcommand{\phase}{\mathsf p}
+\newcommand{\Chi}{\mathcal X}
+
+\newcommand{\mis}{D}
+\newcommand{\trn}{\mathcal D}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Om}{\Omega}
+\newcommand{\Bf}{\mathcal B}
+\newcommand{\NF}{\mathcal N}
+\newcommand{\Models}{\mathcal R}
+\newcommand{\SSs}{\mathcal S}
+\newcommand{\VK}{\mathcal V}
+\newcommand{\qp}{Q^{\circ}}
+\newcommand{\cut}{\chi}
+\newcommand{\sphi}{\varphi}
+\newcommand{\prc}{\mathfrak c}
+\newcommand{\vis}{\mathcal K}
+\newcommand{\xf}{\mathrm{far}}
+\newcommand{\xn}{\mathrm{near}}
+\newcommand{\buf}{\mathrm{buf}}
+
+\newcommand{\Reg}{\mathcal G}
+\newcommand{\spc}{\Omega'}
+\newcommand{\Ent}{\mathcal I}
+\newcommand{\Rad}{\mathcal M}
+\newcommand{\Bal}{\mathsf B}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\dd}{\,d}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\angl}{\operatorname{angle}}
+\begin{document}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink}Defects of finite total mismatch in dimension sixteen}\\[5pt]
+{\large\color{ink}Alignment at infinity, decay, and periodization}\\[6pt]
+{\small\itshape Research draft for independent review}
+\end{center}
+
+\begin{abstract}
+Let a packing have summable local disagreement with the
+periodic even optima, possibly after taking a quotient by
+some periods. No agreement of the chosen models, positions
+or orientations is required. With at least two unbounded
+directions, a single model fits the entire exterior to
+stretched exponential accuracy. The total relative volume
+is an integer multiple of sixteen. A negative value would
+give a periodic improvement. In the case of just one
+unbounded direction, two different ends are allowed and
+a reflection argument gives the same implication. We do
+not determine the sign of the relative volume for arbitrary
+defects.
+\end{abstract}
+
+\section{Setup and results}\label{statement}
+
+We use minimum distance two in $\R^{16}$, covering radius
+at most six, and the notation of \cite{relative}. Let $\Models$
+be the family of periodic even optima rooted at one of
+their sites, including all orthogonal images. These have
+even squared distances and volume sixteen per site.
+Use the finite reference list of \cite[Theorem 4]{band}.
+Each model is invariant by inversion through every site.
+The contact vectors at every site are a spherical seven-design
+on the sphere of radius two \cite[Lemma 4]{shear}.
+Only the fourth moments will be used. The period lattice of
+each model has integral inner products, since it lies in
+the ambient integral lattice of the classification.
+
+Let $P$ be a packing and $\Lam$ a lattice of its periods
+of rank $k<16$, permitting $\Lam=\{0\}$. With
+$E=\operatorname{span}\Lam$ and $d=16-k$, use subscripts
+$\parallel,\perp$ for the projections on $E,E^\perp$
+and put $\rad(p)=|p_\perp|$. For $s\ge1$ set
+\begin{equation}\label{mis}
+ D_s(P-p)=\min\left(1,\ \min_{X\in\Models}
+   \sup_{|z|\le s}|\dist(p+z,P)-\dist(z,X)|\right).
+\end{equation}
+Fix a sufficiently large $r$ as in \cite{signed}, increased
+if necessary for the fixed comparisons at steps of length
+at most thirteen. Assume
+\begin{equation}\label{finite}
+ e_p=D_r(P-p),\qquad \sum_{p\in P/\Lam}e_p<\infty .
+\end{equation}
+The same finiteness holds for $D_s$ at every fixed radius
+by \cite[Lemma 4]{signed}, summing the inequality over the
+quotient. Here and below a sum over a quotient uses one
+representative of each orbit.
+
+The charge used in \cite{relative} can be calculated as
+\begin{equation}\label{charge}
+     \Ent(P;\Lam)=\sum_{p\in P/\Lam}W(P-p),\qquad
+                   W=V-16+\trn g_0 .
+\end{equation}
+Here $V$ is the local volume assigned by a smooth partition
+of unity and $g_0$ is any regular invariant local transfer
+calibrating this volume on the models, so $W=0$ on $\Models$.
+Regularity means an $O(D_s)$ change from the model value on
+corresponding arrows for some sufficiently large fixed $s$.
+In particular $|W|\ll D_s$ and the series converges absolutely.
+Recall that $\trn g_0$ is outgoing minus incoming. For
+$P$ outside the reference family the counting measure of all
+rerootings $P-p$ modulo $\Lam$ is a measure of defects in
+\cite{relative}. Indeed, interchanging the two classes and
+reversing the relative period shift gives balance. Finiteness
+on compact sets off $\Models$ follows since each such set
+has a fixed mismatch bounded below at some radius.
+Consequently \eqref{charge} is also the sum of the signed
+Fourier score $Q-H$ in that paper.
+
+\begin{theorem}\label{main}
+Suppose \eqref{finite} holds.
+\begin{enumerate}
+\item For $d\ge2$ there is a unique translated reference $Y$
+at infinity, with $\Lam\subset\per Y$. Outside finite sets
+of orbits one has a $\Lam$-equivariant bijection
+\begin{equation}\label{decay}
+           p\in Y\longmapsto p+u(p)\in P,\qquad
+           |u(p)|\le C\exp(-c\,\rad(p)^\gamma)
+\end{equation}
+for some positive $C,c,\gamma$. For $d=16$ one can take
+$\gamma>1$.
+If there are $m_Y$ and $m_P$ unmatched orbits in the two
+cores, then
+\[
+                        \Ent(P;\Lam)=16(m_Y-m_P).
+\]
+\item For every $d\ge1$ there are periodic packings of
+minimum distance two with specified period cells of volumes
+$A_j$ and populations $n_j$ such that
+\begin{equation}\label{repeat}
+     n_j\longrightarrow\infty,\qquad
+     A_j-16n_j\longrightarrow
+       \begin{cases}
+           \Ent(P;\Lam), &d\ge2,\\
+           2\Ent(P;\Lam), &d=1 .
+       \end{cases}
+\end{equation}
+If $P$ is not a translated model, the sum of $D_r$ over the
+sites of these cells stays bounded below by a positive constant.
+\end{enumerate}
+\end{theorem}
+
+In the first assertion the only initially selected information
+is the local family $\Models$. For $d=1$ the proof compares
+the packing separately at two distant cuts and need not
+identify a common model for the two ends. All constants
+may depend on the packing and the chosen period lattice.
+The order of the decay in \eqref{decay} does not assert that
+the exterior displacement is eventually zero.
+
+\begin{cor}\label{equiv}
+The conjectured upper bound $1/16$ for center density of
+arbitrary packings is equivalent to nonnegativity in
+\eqref{charge} for all the packings in \eqref{finite},
+even if one checks just the case $\Lam=\{0\}$.
+\end{cor}
+\begin{proof}
+A negative charge would give a periodic improvement by
+\eqref{repeat}. Conversely an improvement in upper density
+gives a finite set $S$ of mutually separated sites in a
+large ball of radius $R$, with more sites than the number
+of Barnes--Wall points in the ball of radius $R+2$ at the
+same location. Indeed the latter is $\vol B_R/16+O(R^{15})$
+by periodicity. Remove exactly the sites of that lattice
+strictly within distance two of $S$ and insert $S$.
+The new packing has covering radius at most six. For example
+the model has covering radius at most $\sqrt6+\sqrt2$ by
+\cite[Section 2]{relative}, and each removed site is within
+two of a new one. There is only finite disagreement, and the
+first assertion of Theorem~\ref{main} gives negative charge.
+\end{proof}
+
+The easy direction using a finite insertion is a way to see
+the size of the remaining problem. The new issue in the
+theorem is the passage from summable mismatch, including
+an infinite tail with drifting orientations, to one
+integer count and to \eqref{repeat}.
+
+\section{Orientation on the exterior}\label{frame}
+
+In Sections~\ref{frame}--\ref{line} suppose $d\ge2$.
+Put
+\[
+       E_0(R)=\sum_{\substack{p\in P/\Lam\\\rad(p)\ge R}}e_p .
+\]
+Thus $E_0(R)\to0$. Points in a bounded parallel slab
+$|p_\parallel|\le L$ contribute at most $C_L$ times the
+corresponding sum over the quotient. In particular this
+bound holds in any one fixed enlargement of a bounded
+fundamental region in $E$.
+
+At each site $p$ choose a minimizing model for $e_p$, with
+the same choice at all $\Lam$-translates of that site.
+We recall precisely the overlap rule needed from the
+proof of \cite[Lemma 4]{signed}. Call a step $p,q$ short
+if $|p-q|\le13$. When $e_p,e_q$ are small the two models
+are the same unrooted type. The site $q$ is identified near
+$p$ with one of finitely many short labels on its chosen
+model. Rerooting the model there gives the model at $q$
+after a change of orientation of norm $O(e_p+e_q)$ from
+the identity. Indeed there are finitely many rooted types
+up to orthogonal maps. Exact agreement on a sufficiently
+large fixed ball determines a rooted model by matching
+a fixed basis, leaving only finitely many candidate maps.
+In a sequence of increasingly accurate comparisons any
+limiting relative map on the overlap must therefore be
+one of the exact identifications. Close to each, corresponding
+basis points on the overlap are unique by separation, and
+their errors bound the norm of the relative rotation error
+linearly. This also handles all short rerootings, by
+increasing the fixed radius with a margin of thirteen.
+
+The exterior is connected by short steps with at most a fixed
+inward margin. Indeed join the transverse projections of two
+sites by a path outside the smaller radius, using $d\ge2$,
+and interpolate their parallel components. Sample with mesh
+at most one and take nearest sites, retaining the prescribed
+endpoints. Every step has length at most thirteen and
+the radius decreases by at most six from the chosen lower
+bound. We conclude that all sufficiently distant sites
+use the same unrooted model, say $X$, of full period
+lattice $L_X$.
+
+Let $G$ be the finite group of linear parts of Euclidean
+isometries of $X$. Write a chosen local model as
+$U_p(X-a_p)$ with $a_p\in X$ and $U_p\in O(16)$. Its
+orientation class $U_p G$ is intrinsic. Use the quotient
+distance from operator norm. By the overlap rule,
+\[
+                 \dist(U_pG,U_qG)\ll e_p+e_q
+\]
+on short exterior steps. Project a path to $P/\Lam$ and
+erase loops. The orientations and the errors are unchanged
+by the choice of representative. Thus two orientation
+classes at transverse radii at least $R$ differ by
+$O(E_0(R-6))$. Compactness gives a single limiting class.
+Choose $U_\infty$ in it and take the representatives
+$U_p$ tending to $U_\infty$ uniformly on the exterior,
+adjusting $a_p$ accordingly. This choice is unique far out
+by finiteness of $G$. Choose $a_p$ modulo $L_X$. These data
+are $\Lam$-periodic.
+
+On a short step far out, the exact identification in model
+coordinates has identity linear part. In fact it belongs
+to $G$ and tends uniformly to the identity by our choices
+of lifts. Thus we have vectors $v_{pq}$ satisfying
+\begin{align}
+  \|U_p-U_q\|&\le C(e_p+e_q),\qquad |v_{pq}|\le14,\notag\\
+   v_{pq}&\equiv a_q-a_p\pmod{L_X},\qquad
+                     |q-p-U_p v_{pq}|\le e_p .\label{step}
+\end{align}
+The congruence uses that two equal translates of $X$
+differ by a period. No assertion about a lift of the
+translations around a large loop is needed.
+
+\section{Translation by transverse averaging}\label{align}
+
+Define the translation parameters in a compact torus by
+\[
+           t_p=p-U_\infty a_p\bmod U_\infty L_X .
+\]
+They are defined at individual sites. We have yet to show
+that $\Lam$ lies in $U_\infty L_X$.
+
+\begin{lemma}\label{limit}
+For any fixed parallel slab $|p_\parallel|\le L$, the $t_p$
+converge uniformly at infinity to a point $t_\infty$ of
+this torus, independent of the slab once it includes a
+fundamental region. Moreover $\Lam\subset U_\infty L_X$.
+\end{lemma}
+
+\begin{proof}
+Constants in this proof may depend on $L$. We take
+$L$ larger than a fundamental region and use a fixed
+enlargement for all nearest-site lifts. First, for any
+site $w$ far out in this slab or its six-enlargement,
+\begin{equation}\label{ray}
+  \|U_w-U_\infty\|\ll_L
+     \sum_{\substack{s\in P,\ |s_\parallel|\le L+12\\
+                        \rad(s)\ge \rad(w)-6}}
+       \frac{e_s}{(1+|s_\perp-w_\perp|)^{d-1}} .
+\end{equation}
+Choose an infinite ray from $w$ with uniform direction on
+the outward hemisphere in $E^\perp$. Sample at unit intervals,
+lift to nearest sites starting at $w$, and telescope
+\eqref{step}. Each site occurs at most thirteen times because
+its distance to any of the corresponding samples is at most
+six. The chance of approaching $s$ within six is bounded
+by the solid angle estimate
+$C(1+|s_\perp-w_\perp|)^{1-d}$, enlarging the constant at
+bounded distance. The orientation tends to $U_\infty$
+along each path. Averaging proves \eqref{ray}.
+
+Now let $p,q$ have radii at least $R$ in the fixed slab and
+let $M=\max(\rad(p),\rad(q))$. Choose $z$ uniformly in
+$E^\perp$ with
+\[
+       4M\le |z|\le5M,\qquad
+       \angl(z,-p_\perp),\ \angl(z,-q_\perp)\ge\pi/6 .
+\]
+The volume of choices is at least $c_d M^d$ since $d\ge2$.
+Both segments from $p,q$ to $z$ have transverse radii at
+least $cR$ for a fixed $c>0$. Indeed the directions of the
+endpoint vectors in the transverse space lie in a cone
+of half angle at most $5\pi/12$, so their projections
+along the bisector are at least $R\cos(5\pi/12)$.
+Use a common nearest site $w$ to $z$. From \eqref{ray},
+\begin{equation}\label{meanrot}
+          \EE\|U_w-U_\infty\|
+                       \ll_L M^{1-d} E_0(4M-12).
+\end{equation}
+To see this replace $w_\perp$ by $z$ in the denominator
+at bounded cost, and use that the integral of
+$(1+|z-s_\perp|)^{1-d}$ over the allowed $z$ is
+$O(M)$ uniformly in $s$. This follows by radial integration
+up to radius $10M$ and the volume bound for the rest.
+
+Lift the segment from $p$ to $z$ using equal steps of
+length between $1/2$ and one, with nearest sites
+$p=p_0,\ldots,p_m=w$. Then $m=O_L(M)$.
+The label sum $v=\sum_{i<m}v_{p_i p_{i+1}}$ is congruent
+to $a_w-a_p$ modulo $L_X$ and has norm $O_L(M)$.
+Telescoping \eqref{step} with the \emph{last} orientation
+gives
+\[
+    |w-p-U_w v|
+       \ll \sum_{j=0}^m(1+j)e_{p_j}.
+\]
+Indeed each orientation difference at step $j$ enters at
+most $j+1$ earlier comparisons. Each site occurs boundedly
+often. If $s$ occurs then $1+j\ll_L 1+|s_\perp-p_\perp|$.
+The probability of this occurrence is at most
+$C_L(1+|s_\perp-p_\perp|)^{1-d}$ by the same solid angle
+bound, using the lower bound on the volume for $z$ and
+the radial extent $O(M)$ from $p_\perp$.
+Since $d\ge2$, the product of these bounds is uniformly
+bounded. Therefore
+\begin{align*}
+ \EE\,\dist(t_w,t_p)
+ &\ll_L E_0(cR-6)+M\,\EE\|U_w-U_\infty\|\\
+ &\ll_L E_0(cR-6)+M^{2-d} E_0(4M-12).
+\end{align*}
+The same holds for $q$, so the torus distance between
+$t_p$ and $t_q$ tends to zero uniformly as $R$ increases.
+
+This proves convergence, with the same limit on nested
+slabs since sites exist at arbitrarily large radii in a
+fundamental region by covering and periodicity. For each
+generator $\lambda$ of $\Lam$ use a fixed slab containing
+both the fundamental region and its translate by $\lambda$.
+Since $t_{p+\lambda}=t_p+\lambda$ in the torus, we obtain
+$\lambda\in U_\infty L_X$.
+\end{proof}
+
+Set $Y=t_\infty+U_\infty X$. The choice of representative
+of $t_\infty$ does not matter. Every site $p$ of $P$ far
+out is within $o(1)$ of a unique nearest site of $Y$.
+Indeed first work in a bounded parallel slab and use
+Lemma~\ref{limit}, then use the now common periods.
+Conversely take a site of $Y$ far out and a site $p$ of $P$
+within six. The corresponding known site of $Y$ near $p$
+has exactly the rooted type $X-a_p$ in the limiting
+orientation. The desired site thus lies within $o(1)$ of
+a point of the local model at $p$ in its minimizing window,
+and hence within $o(1)$ of a site of $P$. The nearest
+matches in the two directions are inverse by separation.
+This gives a bijection off finitely many orbits with
+$\Lam$-periodic displacement $u(p)$ tending uniformly to
+zero. From here on $p$ denotes a site of $Y$ in this
+bijection.
+
+To check uniqueness of the model, any second comparison at
+infinity would give the same limiting unrooted type by
+recognition. At every sufficiently distant matched site its
+orientation in the quotient and its torus translation would
+be within $o(1)$ of those from the local chart, by the
+fixed-basis argument giving \eqref{step}. The two parameters
+are constant along the second model, so they equal the limits.
+This identifies the entire translated set.
+
+\section{Decay on contact lines}\label{line}
+
+Write $U(R)=\sup_{\rad(p)\ge R}|u(p)|$ on the exterior,
+so $U(R)\to0$. The following argument improves the rate.
+
+\begin{lemma}\label{straight}
+Suppose $\rad(p)\ge R$ and $v$ is a contact vector
+at $p$ such that
+\[
+   \rad(p+jv)\ge bR\quad(j\in\Z),\qquad |v_\perp|\ge b'
+\]
+with fixed $b,b'>0$. For sufficiently large $R$,
+\begin{equation}\label{raybound}
+     2|v\cdot u(p)|\le \sum_{j\in\Z}|u_{j+1}-u_j|^2
+                  \le C U(bR)E_0(bR-1),\qquad
+          u_j=u(p+jv).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The whole line $p+\Z v$ belongs to $Y$ by successive
+inversions at sites. Put $s_j=p+jv+u_j\in P$.
+For all $j$,
+\begin{equation}\label{bend}
+               |u_{j+1}-2u_j+u_{j-1}|\le 2 e_{s_j}.
+\end{equation}
+Indeed, match $s_{j+1}$ in the minimizing model at $s_j$.
+Its opposite is present by inversion, and matches another
+site within the same error. That site must be $s_{j-1}$,
+since it is within $2e_{s_j}+4U(bR)$ of $s_{j-1}$ and
+this is below two. This proves \eqref{bend}.
+The matched sites represent distinct $\Lam$-orbits because
+the matching is equivariant and $v_\perp\ne0$.
+Consequently the right side is summable in $j$, with
+sum at most $2E_0(bR-1)$.
+
+Write $\delta_j=u_{j+1}-u_j$. Since $u_j\to0$ at both ends,
+summation by parts gives
+\[
+          \sum_j|\delta_j|^2
+              =-\sum_j u_j\cdot(\delta_j-\delta_{j-1})
+              \le 2 U(bR)E_0(bR-1).
+\]
+One can first sum on finite intervals, where the endpoint
+products tend to zero. Separation in $P$ implies
+$2v\cdot\delta_j\ge-|\delta_j|^2$. Sum separately over
+the two rays starting at $p$. This gives the first
+inequality of \eqref{raybound}.
+\end{proof}
+
+\begin{lemma}\label{cone}
+For $d\ge2$ the contacts in Lemma~\ref{straight} with
+$b=1/6$, $b'=1/3$ control the norm of every vector uniformly.
+For $d=16$ one may take $b=\sqrt3/2$, $b'=2$.
+\end{lemma}
+\begin{proof}
+Choose a unit $z\in E^\perp$ perpendicular to $p_\perp$.
+For every unit vector $w$ the averages over contacts satisfy
+\[
+ \EE_v(v\cdot w)^2=\frac14,\qquad
+ \EE_v(v\cdot w)^2(v\cdot z)^2
+            =\frac{1+2(w\cdot z)^2}{18}\ge\frac1{18}.
+\]
+These are sphere averages by the design property. The terms
+with $|v\cdot z|<1/3$ contribute at most $1/36$ to the
+second average. Some remaining vector thus has
+$|v\cdot w|\ge1/12$, since $|v|\le2$. Its transverse line
+stays at distance at least
+$\rad(p)|v\cdot z|/|v_\perp|\ge R/6$ from zero.
+
+For $d=16$ take $z=p/|p|$. Now
+$\EE_v(v\cdot w)^2(v\cdot z)^2\le1/6$, so the contribution
+of $|v\cdot z|\le1$ to the first average is at least $1/12$.
+These vectors have line distance at least $\sqrt3 R/2$
+from zero, as required.
+\end{proof}
+
+\begin{prop}\label{fast}
+For the $b$ in Lemma~\ref{cone}, any $\gamma>0$ with
+$b^\gamma>1/2$ is admissible in \eqref{decay}.
+\end{prop}
+\begin{proof}
+The two lemmas give $U(R)\le o(1)U(bR)$. For any fixed
+$N>0$, take the coefficient below $b^N$ for all large
+$R$ and iterate to obtain $U(R)\ll_N R^{-N}$.
+
+Choose $a$ with $1<a<2$ and $a b^\gamma>1$. In the sum of
+squares of first differences in \eqref{raybound} use instead
+\[
+      \sum_j|\delta_j|^2
+       \le 4 U(bR)^a \sum_{j\in\Z}|u_j|^{2-a}
+       \ll_a U(bR)^a .
+\]
+The last sum is uniformly bounded by the power decay just
+proved since $|v_\perp|\ge b'$ and at most a bounded number
+of line points have projection on $v_\perp/|v_\perp|$ in any
+unit interval. This yields $U(R)\le C_a U(bR)^a$.
+For large $R_0$, $C_a^{1/(a-1)}U(R_0)<1$. Iterating on
+$R_0 b^{-j}$ gives \eqref{decay}, using monotonicity between
+successive radii. For $b=\sqrt3/2$ one may take, for example,
+$\gamma=4$.
+\end{proof}

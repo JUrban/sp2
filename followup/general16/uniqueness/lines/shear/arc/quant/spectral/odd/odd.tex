@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={A low frequency obstruction to infinitesimal motion},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}LOW FREQUENCIES}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HHc}{\mathcal H}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\op}{\mathcal U}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\SL}{\mathcal S}
+\newcommand{\wh}{\widehat}
+\newcommand{\sh}{\sigma}
+\newcommand{\marknorm}[1]{\left\|#1\right\|_{r}}
+\newcommand{\gT}{\mathsf T}
+\newcommand{\gS}{\mathsf S}
+\newcommand{\gL}{\mathsf L}
+\newcommand{\prc}{\mathrel{\doteq}}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} A low frequency obstruction to infinitesimal motion}\\[6pt]
+{\small\sffamily\color{leaf}SPHERE PACKING IN DIMENSION SIXTEEN\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+For stationary sphere packings of minimum distance two in
+dimension sixteen, the nonnegative Fourier error in the
+modular pair bound controls a mean squared distance from the
+even shells. Four-point positivity suffices. The two errors
+are comparable at and above Barnes--Wall density. The proof
+examines the degree-one angular component of two counts at a
+marked edge. A modular Wronskian forces this component to
+vanish to first order. Translating a low frequency test then
+gives two incompatible evaluations of the signed error on the
+marked edge. There is no assumption of integrality, proximity
+to a lattice, or simultaneous realizability of a contact star.
+\end{abstract}
+
+\section{Comparison}
+
+Use stationary packing moments as specified in
+Section~\ref{moments}. Write $\rho$ for center density,
+$\eta$ for the mean site count from a typical site, including
+that site at zero, and $S=\mh\eta-\rho\delta_0\ge0$. Use Fourier
+phase $-2\pi i x\cdot\xi$. Let $f$ be the band function of
+\cite[Theorem 3]{band}, normalized by $f(0)=1$. Thus
+$\mh f(0)=16$, $\mh f\ge0$ with exactly double zeros at
+\[
+             \Sigma=\{\xi:|\xi|^2=2,3,4,\ldots\}.
+\]
+Define
+\begin{align*}
+ d(x)&=|x|^2-2\lfloor(|x|^2+1)/2\rfloor,\qquad
+ Q=\int(1+|x|)^{-200}d(x)^2\dd\eta(x),\\
+ \Sq&=\int\mh f\dd S,\qquad H=Q+\Sq .
+\end{align*}
+
+\begin{theorem}\label{main}
+There is a finite constant $C$ such that at $\rho\ge1/32$,
+\begin{equation}\label{control}
+                        Q\le C\Sq .
+\end{equation}
+The same holds with a constant depending on a fixed positive
+lower bound in place of $1/32$.
+\end{theorem}
+
+\begin{cor}\label{density}
+For $\rho\ge1/16$, $Q$ and $\Sq$ are comparable. Moreover
+\[
+     16\rho-1+
+     \int_{4\le|x|^2<5}(|x|^2-4)\dd\eta(x)
+                        \ll\Sq .
+\]
+For every $\epsilon>0$ the two errors can both be measured
+to relative error at most $\epsilon$ on balls of fixed
+radii depending only on $\epsilon$.
+\end{cor}
+\begin{proof}
+Use Theorem~\ref{main} and the converse bound including density
+and contact stretch in \cite[Theorem 1]{quadratic}.
+The tail estimates are recalled in Section~\ref{moments}.
+\end{proof}
+
+All estimates are uniform over the indicated hierarchy.
+The constants are unevaluated. The corollary allows both errors
+to be appreciable. It does not imply the conjectured density
+bound. Nor does it yet give the mean \emph{absolute} error
+estimate of \cite{lift} at fourth order.
+
+\section{Inputs and a contradiction sequence}\label{moments}
+
+Assume stationary symmetric nonnegative factorial measures
+through order four, of polynomial growth, supported on mutual
+separation at least two. Products identify coincident sites
+before integration. Assume positivity on absolute squares of
+unmarked counts of degree at most two with arbitrary pair
+weights, and on squares of affine linear counts at one mark
+or at two marks. These are the hypotheses of
+\cite[Section 2]{opposition}. They hold for any stationary
+packing of minimum distance at least two. No higher moments
+will be taken.
+
+Write $\EE_x$ for the normalized functional at marks $0,x$,
+with just the root for $x=0$. Count both marks in
+$Cg=\sum_y g(y)$. Use
+\[
+         \marknorm{F}^2
+             =\int_{|x|\le r}\EE_x|F|^2\dd\eta(x) .
+\]
+This is a Hilbert seminorm on the marked linear counts.
+The norm of a scalar function of the mark is its usual
+$L^2(\eta|_{B_r})$ norm. Throughout the argument $r\ge1$ is fixed.
+Tests can be any smooth families $g_x$ of Schwartz functions
+in $y$, defined for $x$ on a neighborhood of the closed ball
+of radius $r$. We suppress the parameter $x$. All estimates
+for fixed families are bounded by finitely many Schwartz
+seminorms, including finitely many derivatives in $x$.
+
+Here are the inputs used for the contradiction.
+
+\begin{enumerate}
+\item From \cite[Lemma 4]{finite} and
+\cite[Theorem 1]{spectral}, for some absolute $m$ and $t\ge1$,
+\begin{align}
+  \int_{|y|\le t}d(y)^2\dd\eta(y)&\ll(1+t)^{180}H,\label{growth}\\
+  \int_{|\xi|\le t}\sh(\xi)^2\dd S(\xi)&\ll(1+t)^m H,\label{sgrowth}\\
+  \sh(\xi)&=
+   \begin{cases}
+     1,&|\xi|^2\le3/2,\\
+     |\sin(\pi|\xi|^2)|,&|\xi|^2>3/2 .
+   \end{cases}\notag
+\end{align}
+In particular the tails defining $Q,\Sq$ past $t$ are
+$O(t^{-20}H)$ and $O_L(t^{-L}H)$ respectively for all $L$,
+by dyadic summation and the double zeros of the Schwartz
+function $\mh f$. We use the growth lemma of \cite{finite}
+before the density deficit is introduced. In the proof of
+\eqref{sgrowth} the lower bound on $\rho$ is used only
+to divide by $\rho$, permitting the generalization in
+Theorem~\ref{main}.
+
+\item For every fixed $t$ one has
+\begin{equation}\label{fourth}
+           \int_{|y|\le t} d(y)^4\dd\eta(y)\ll_t\Sq .
+\end{equation}
+Indeed, by \cite[Section 7]{spectral},
+$\int K^2\dd\eta\ll\Sq$ for the nonnegative kernel $K$
+of \cite[Section 2]{visible}. On $2<|y|\le t$ that kernel
+is $\sin^2(\pi|y|^2/2)$ times a positive Laplace integral
+bounded below in terms of $t$, as one sees by restricting
+the integral to $[1,2]$. At the endpoint and the origin
+$d=0$.
+
+\item The sampling lemma of \cite{opposition}, in the form
+of \cite[Section 2]{spectral}, gives
+\begin{equation}\label{sampling}
+ \marknorm{Cg-\rho\int g}^2
+    \ll_r\int (1+|\xi|)^{18}|\mh g(\xi)|^2\dd S(\xi)
+\end{equation}
+for fixed tests independent of the mark. For evaluation at
+the mark one can sum the bounds for derivatives of the tests
+through order nine in the mark parameter, taking suprema on
+a slightly larger ball. The integral of $g$ on the left is
+taken in its site variable $y$.
+\end{enumerate}
+
+Suppose \eqref{control} fails. Take a sequence with $Q>0$
+and $\Sq=o(Q)$. Write $u=\sqrt Q$. In fact $Q\to0$, by
+\eqref{fourth}, bounded mass of fixed balls and \eqref{growth}.
+Local mass bounds follow just by separation and positivity,
+partitioning a ball into cells of diameter less than two.
+A site count on such a cell is idempotent and has expectation
+at most one, also given two marks. It follows from the uniform
+tail estimate that there is a fixed $r$ with
+\begin{equation}\label{lower}
+               \marknorm{d(x)}\ge u/2 .
+\end{equation}
+Use this $r$ from now on.
+
+Write $F\prc G$ when $\marknorm{F-G}=o(u)$. For operators
+on tests we require this for every fixed smooth Schwartz family.
+Thus a fixed operation preserving this test class can be appended
+on the \emph{right}. The notation does not allow arbitrary
+products of two fields.
+
+\begin{lemma}\label{small}
+For every test family we have the following rules.
+\begin{enumerate}
+\item If $\mh g$ vanishes on $\Sigma$, then
+                  $Cg\prc \rho\int g$.
+\item Write $Dg=C[d(y)g]$. Then $\marknorm{Dg}=O(u)$.
+The same bound holds on replacing $d(y)$ by $d(x)$ or
+$d(y-x)$. A sum with a multiplier bounded in absolute value
+by a fixed constant times
+$d(x)^2+d(y)^2+d(y-x)^2$ is $\prc0$.
+\end{enumerate}
+The bounds of order $u$ are uniform in a fixed finite collection
+of test seminorms, meaning the constant is at most a fixed
+multiple of their sum.
+\end{lemma}
+\begin{proof}
+For part one, use \eqref{sampling}. On each fixed frequency ball
+the integral costs $O(\Sq)$ by the zeros of $\mh g$ and
+the exactly double zeros of $\mh f$. The same applies to the
+needed parameter derivatives. At large radii use
+$|\mh g(\xi)|\ll_L(1+|\xi|)^{-L}\sh(\xi)$ for every $L$,
+by the mean value theorem radially. By \eqref{sgrowth} the
+tails are uniformly arbitrarily small multiples of $Q$.
+
+For part two use the bound at two marks
+\[
+  \EE_x|Ch|^2\ll (1+t)^{16}\EE_x C[|h|^2]
+                \quad(\operatorname{supp}h\subset B_t).
+\]
+This follows by Cauchy over the same small cells.
+In the integral over the mark, reanchor at the error edge.
+The one remaining site count is $O((1+r+t)^{16})$ in mean
+at that edge. Thus use \eqref{growth} for the linear multiplier
+and \eqref{fourth} for the quadratic one on fixed balls. On
+the tail use $d^4\le d^2$ and \eqref{growth}, summing on
+dyadic annuli with Schwartz decay. This gives both conclusions.
+\end{proof}
+
+\section{Two counts and their transformations}
+
+Write $R$ for reflection of a test in the origin, $W$ for
+multiplication by $e^{\pi i |y|^2}$ and $U$ for the Fourier
+multiplier $e^{2\pi i|\xi|^2}$. These operators preserve
+Schwartz space and
+\begin{equation}\label{met}
+                         WUWU=R.
+\end{equation}
+For instance $U$ has convolution kernel
+$2^{-8}e^{-\pi i|y|^2/2}$ by Gaussian transformation.
+Consequently $WU$ is conjugate by multiplication by
+$e^{\pi i|y|^2/2}$ to $g\mapsto2^{-8}\mh g(-y/2)$.
+This gives \eqref{met}.
+
+Set
+\[
+         A=\frac{C-CR}{2\pi i},\qquad
+           B=\frac{D-DR}{2},\qquad D^+=\frac{D+DR}{2}.
+\]
+Both $A$ and $B$ are odd in the test variable.
+
+\begin{lemma}\label{action}
+The counts $A,B$ are bounded by $O(u)$ in the sense of
+Lemma~\ref{small}. They obey
+\begin{align}
+  AW&\prc A+B,& BW&\prc B, \label{rel1}\\
+  AU&\prc A,& BU&\prc B-2A,\qquad D^+U\prc-D^+ . \label{rel2}
+\end{align}
+Also $Ag\prc0$ whenever $\mh g$ vanishes on $\Sigma$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{small} and Taylor expansion,
+\[
+               CU\prc C,\quad CW\prc C+\pi iD,\quad DW\prc D .
+\]
+This gives \eqref{rel1} as $R$ commutes with $W$.
+The same lemma gives the assertion about $Ag$ by odd
+projection, and $AU\prc A$. By \eqref{met},
+\[
+ CR=CWUWU\prc CUWU+\pi iDUWU
+                  \prc C+\pi iDU+\pi iDR .
+\]
+Here $DUWU\prc DWUWU=DR$ because $DW\prc D$.
+Hence $DU\prc-2A-DR$. This first bounds $A$ in terms of
+counts already controlled at scale $u$, then gives the
+remaining claims on projecting to the two parities.
+\end{proof}
+
+\section{The degree-one component}\label{angular}
+
+This step uses neither the sign of the physical kernel nor any
+geometric classification of contact sets. Its dimension
+dependence enters through the modular weight.
+
+\begin{lemma}\label{first}
+For any radial Schwartz function $\phi$ on $\R^{16}$ and
+coordinate $j$,
+\[
+           A(y_j\phi(y))\prc0,\qquad B(y_j\phi(y))\prc0 .
+\]
+These conclusions concern tests independent of the mark,
+with the norm still taken over marks $0,x$.
+\end{lemma}
+\begin{proof}
+If an assertion fails, take a subsequence and continuous
+linear functionals of norm at most one on the Hilbert spaces
+of the marked counts modulo null vectors. Choose them so
+the offending value divided by $u$ stays real and bounded
+away from zero. Apply these same functionals to $A/u,B/u$
+on all mark-independent tests. By the uniform seminorm
+bounds of Lemma~\ref{action}, after passage to a subsequence
+we have limits $a,b$ in the weak sense of tempered distributions.
+One may take a diagonal subsequence on a countable dense
+set and use the same bounds to extend the convergence.
+
+The actions \eqref{rel1}--\eqref{rel2} hold exactly for
+$a,b$. Both distributions are supported on the spheres of
+squared radii $4,6,8,\ldots$: they are killed by $(W-I)^2$,
+and separation plus cancellation of the origin on odd tests
+excludes smaller radii. Moreover $a$ kills all tests whose
+Fourier transform vanishes on $\Sigma$.
+
+For $\Im z>0$ put
+\[
+   g_z(y)=y_j e^{\pi iz|y|^2},\qquad F(z)=a(g_z),\quad G(z)=b(g_z).
+\]
+The two functions are holomorphic by convergence in Schwartz
+space on compact subsets. Use the weight-nine slash action
+$(F|M)(z)=(cz+d)^{-9}F((az+b)/(cz+d))$ for
+$M=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)$.
+The group elements used below are
+\[
+  \gT=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+  \gL=\begin{pmatrix}1&0\\-2&1\end{pmatrix},\qquad
+  \gS=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+By $\mh g_z=z^{-9}g_{-1/z}$,
+$Ug_z=(1-2z)^{-9}g_{z/(1-2z)}$. Thus, writing $Y=(F,G)^t$,
+\begin{equation}\label{mod}
+                 Y|\gT=\gT Y,\qquad Y|\gL=\gL Y .
+\end{equation}
+
+The Wronskian $J=FG'-F'G$ is invariant under these elements
+in weight twenty. Indeed the determinant of each matrix is
+one and the term from differentiating the common scalar
+factor has zero determinant with the original vector. We
+estimate orders in $q=e^{\pi i z}$. At infinity the order of
+$J$ is at least eight, since each component and its derivative
+decay like a polynomial in $\Im z$ times $|q|^4$ on fixed
+vertical strips. To see the bound exactly at radius two, cut
+off just before squared radius four with transition width
+$1/\Im z$. The derivatives of the cutoff have only polynomial
+cost, and the distributions have no support below that sphere.
+
+The weight-nine transform $F|\gS$ decays like a polynomial
+times $|q|^2$ by the spectral condition on $a$. Indeed it equals
+$a(\mh g_z)$, and one may cut off $g_z$ below squared radius
+two with the same transition convention. The transform
+$G|\gS$ has at most polynomial growth by temperedness.
+These statements also apply to the derivatives.
+Consequently $J|_{20}\gS$, the Wronskian of the transformed
+functions, has order at least two. The orders follow despite
+the polynomial factors by periodicity, of period one at
+infinity and period two after $\gS$, using
+$\gL=\gS\gT^2\gS^{-1}$.
+
+The two-cusp order bound \cite[Lemma 2]{shear} now gives
+$J=0$, since
+\[
+                    8+2\cdot2>20/2.
+\]
+For clarity, multiply $J,J|_{20}\gS,J|_{20}\gS\gT$. The
+three factors are permuted by the group generated by
+$\gS,\gT$. The twelfth power of the product divided by
+$\Delta^{60}$, with $\Delta=q^2\prod_{n\ge1}(1-q^{2n})^{24}$,
+is a holomorphic modular function vanishing at the cusp.
+It vanishes identically by the maximum principle.
+Since $J=0$, the values of $Y$ span at most a line. By
+\eqref{mod} that span is invariant under both matrices,
+which have no common invariant line. Hence $F=G=0$.
+
+Finally differentiating at $z=i$ gives vanishing on
+$y_j|y|^{2n}e^{-\pi|y|^2}$ for every $n\ge0$. Polynomials
+times this Gaussian are dense in Schwartz space by the
+Hermite expansion after dilation. Averaging the polynomial
+approximations of $\phi$ over rotations and multiplying by
+$y_j$ proves vanishing on the required test, a contradiction.
+\end{proof}

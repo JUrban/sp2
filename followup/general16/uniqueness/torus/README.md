@@ -16,6 +16,10 @@ The ratios are exact. Each number limits an upper bound method. The construction
 
 **A stronger four-point test.** On this graph the exact maxima at two through seven points are 16, 16, 12, 12, 10 and 9 in the marked formulation of Section 2. Allowing squares of arbitrary quadratic expressions in the occupations gives the exact maximum $(7+\sqrt{145})/2=9.520797\ldots$ at four points. This upper bound does not assume a fixed number of labels. It is proved only on the finite graph. Whether unrestricted squares of pairs suffice for arbitrary Euclidean packings is open here.
 
+### What the stronger Euclidean test sees
+
+[The direct Euclidean proof](product/wave/README.md) computes the exact value of the stronger relaxation for the two supports of these examples, without a prescribed grid, label system or mixture of orientations. On this class the upper density in that relaxation is less than 95.32% of Barnes–Wall. See also the [orientation test](rotate/README.md), the [binary quadratic argument](product/README.md) and the [version for actual packings](product/spectral/README.md).
+
 ### Reproduce
 
 No code is needed for either proof. Run the independent arithmetic check with Python 3.10+ and assertions enabled.

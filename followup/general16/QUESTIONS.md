@@ -2,11 +2,13 @@
 
 [Research notebook](NOTEBOOK.md) · [Results and verification](README.md)
 
-Last review at 04:13 UTC, January 02. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
+Last review at 04:43 UTC, January 02. The primary goal remains the general bound, including periodic packings with arbitrarily many sites. The order here reflects potential progress on that goal. The numerical work runs alongside the proof attempts.
 
 ## Current focus · How can we detect the hypothesis we need?
 
-**Current decision.** [The two Euclidean squares](uniqueness/torus/product/wave/README.md) answer the question with both shell restrictions, even for moment data. What happens when we keep their scales finite? The Fourier and midpoint tests retain positivity without either support. Determine what can replace the gap for signed averages and the control of the diagonal by exact parallelograms. Check any claimed general gain on real packings, diffuse backgrounds and the [formal optimum](uniqueness/torus/README.md).
+**Current decision.** The [separation proof](uniqueness/torus/mixture/README.md) is sharp on the union of the two supports for actual packings. Can it work directly on fourth moments? Can either variable be released? Seek a more general identity of the two phase operators that constrains arbitrary packing laws.
+
+**Previous decision.** [The two Euclidean squares](uniqueness/torus/product/wave/README.md) answer the question with both shell restrictions, even for moment data. What happens when we keep their scales finite? The Fourier and midpoint tests retain positivity without either support. Determine what can replace the gap for signed averages and the control of the diagonal by exact parallelograms. Check any claimed general gain on real packings, diffuse backgrounds and the [formal optimum](uniqueness/torus/README.md).
 
 **Previous decision.** [Six-point obstruction and pair-square separation](uniqueness/torus/README.md). Work on the strongest remaining four-point test, unmarked quadratic squares. Can a rotation-invariant Euclidean kernel recover the finite pair-square bound? At zero frequency the Walsh eigenvalue $-16$ should be accessible by Fourier projection on the differences. For a nonzero frequency choose pairs parallel to it. The next step is a universal test separating bad moment laws, especially laws with no discrete Fourier atoms. For actual packings use [exact distance selections](fock/selection/springs/README.md) and [variational ground states](localize/signed/relative/ground/README.md) as sources of nonlinear constraints the formal moments miss.
 

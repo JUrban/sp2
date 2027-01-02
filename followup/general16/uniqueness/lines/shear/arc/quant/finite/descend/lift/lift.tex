@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={Rigidity by conditioning a bounded number of contacts},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}CONDITIONED CONTACTS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\scap}{\mathcal Q}
+\begin{document}
+\newcommand{\dd}{\,d}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sq}{\mathcal E}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\by}{\bar y}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\BJ}{\mathcal B}
+\newcommand{\SSg}{\mathsf S}
+\newcommand{\Trn}{\mathsf T}
+\newcommand{\QG}{\mathcal G}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\err}{\partial}
+\newcommand{\dn}{d_0}
+\newcommand{\wt}[1]{\omega_{#1}}
+\newcommand{\bigS}{\mathfrak S}
+\newcommand{\Obs}{\mathcal D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pol}{\operatorname{poly}}
+\newcommand{\GG}{\Gamma}
+\newcommand{\wb}{\widetilde}
+\newcommand{\Ga}{\mathcal R}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\Ann}{\mathcal A}
+\newcommand{\prc}{\mathcal U}
+\newcommand{\tilA}{\widetilde A}
+\newcommand{\tilZ}{\widetilde Z}
+\newcommand{\Sm}{\mathcal S}
+\newcommand{\cost}{\mathcal U}
+\newcommand{\An}{\mathcal A}
+\newcommand{\ball}{\mathbb B}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\BBc}{\mathcal B}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\En}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\sU}{\mathcal U}
+\newcommand{\sV}{\mathcal V}
+\newcommand{\HHc}{\mathcal H}
+\newcommand{\Ax}{\mathcal X}
+\newcommand{\ccol}{\mathcal D}
+\newcommand{\Dlat}{D_{16}^{+}}
+\newcommand{\Elat}{E_8}
+\newcommand{\modd}{\equiv}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\grade}{\mathcal C}
+\newcommand{\vi}{\mathsf v}
+\begin{center}
+{\Large\sffamily\bfseries\color{ink} Rigidity by conditioning a bounded number of contacts}\\[7pt]
+{\small\sffamily\color{leaf}SPHERE PACKING IN DIMENSION SIXTEEN\quad / \quad 2 January 2027}
+\end{center}
+
+\begin{abstract}
+We prove a local inequality for formal packing data by conditioning
+on a bounded number of contacts in dimension sixteen. The test
+uses only the first two moments at a pair of sites. Its proof
+allows up to 128 sites in all, much fewer than the 4320 contacts
+in an equality star. It identifies an integral lattice containing
+the limiting support, fixes a reference frame and derives the
+infinitesimal equations by separate extensions of the same
+marked tuple. A single realization of the whole contact set is
+never assumed. In conjunction with the fourth-order quadratic
+comparison, this gives a sharp bound in the moment hierarchy
+under a finite-range near-even restriction. It leaves open
+unrestricted optimality.
+\end{abstract}
+
+\section{A local test and its consequence}\label{results}
+
+Put
+\[
+ h(z)=\dist(|z|^2,2\Z),\quad I=\{z:4\le |z|^2\le4.01\},
+ \quad I_j=\{z:2j-1\le |z|^2<2j+1\},\quad
+                 \ell(z)=\ones_I(z)h(z).
+\]
+There are two fixed sites $0,x$, with $x\in I_j$, $j\ge3$.
+Consider the other sites $z$ in $I$, called contacts in this
+paper even when the length is slightly larger than two.
+The minimum separation among all sites is two.
+Let $N$ count contacts. Define
+\begin{align}
+  D_x={}& (N-4320)^2+\sum_z h(z)+
+                   \sum_{z,w}\big(h(z-w)^2+\ell(z-w)\big)
+                   \notag\\
+        &+\sum_z\big(h(x-z)^2+
+              \ones_{\{|x-z|^2<2j-1\}} h(x-z)\big).
+                                                        \label{D}
+\end{align}
+All sums are over contacts and include repetitions.
+
+Here are the local moment requirements. Use symmetric nonnegative
+finite factorial measures on $I$ through order $126$, supported
+on tuples of distinct mutually separated contacts respecting
+the two fixed sites. Include the empty tuple with mass one.
+Expand products by identifying coincident indices before
+applying the measures on distinct indices. Given $r$ distinct
+marked contacts, $0\le r\le122$, require the measures of higher
+orders through $r+4$ to disintegrate over the marked measure.
+For almost every tuple the conditional moments, including
+the marked contacts as fixed sites, must be nonnegative on
+absolute squares of expressions of degree at most two, allowing
+arbitrary pair weights. The empty tuple here gives the same
+positivity for the initial local data. Bounded Borel weights
+suffice. We also use the corresponding linear-count positivity
+at any of these marks. These assumptions follow for instance
+from actual contact configurations with any probability law.
+In a marked expectation, a cell of diameter less than two
+contains at most one contact in mean, by idempotence of
+its count and positivity. Thus the mean count is bounded
+by an absolute $M$ by partition.
+
+\begin{theorem}\label{main}
+For every fixed $j\ge3$ there exists $C_j<\infty$ such that
+for all $x\in I_j$ and local data as above,
+\begin{equation}\label{goal}
+                       h(x)\le C_j\big(h(x)^2+\EE D_x\big).
+\end{equation}
+\end{theorem}
+
+The number $126$ permits ample space for the conditional
+arguments. No minimization of this order is claimed.
+We give details of the implication for the hierarchy.
+For stationary data let $\rho>0$ denote number density, $\eta$
+the mean count from the typical site including itself.
+Write
+\[
+   A_i(r)=\int_{|x|\le r}h(x)^i\dd\eta(x),\qquad
+   F_\delta(r)=\eta\{x:|x|\le r,\ h(x)\ge\delta\}.
+\]
+
+\begin{cor}\label{cor}
+Suppose the fourth-order moment conditions of
+\cite[Section 2]{quadratic} hold in $\R^{16}$ with separation
+two. Suppose also that at almost every pair $0,x$ with
+$5\le |x|^2<13$ the contact data through their second moment
+extend to the local moments above. Then for fixed absolute
+$R,\delta,C,p$ with $\delta>0$,
+\begin{equation}\label{conseq}
+ |16\rho-1|+(1+r)^{-p}A_1(r)
+              \le C\big((1-16\rho)_+ + F_\delta(R)\big)
+                                             \qquad(r>0).
+\end{equation}
+In particular the bound $\rho\le1/16$ is sharp if
+$F_\delta(R)=0$, and at equality all pair distances have
+even square. The hypotheses hold in the stationary hierarchy
+through order $128$ with nonnegative factorial measures,
+disintegration and the available marked square tests.
+\end{cor}
+
+\begin{proof}[Deduction from Theorem~\ref{main}]
+Take $R$ at least six and at least the radius in
+\cite[Theorem 1]{finite}. Put $U=A_2(R)+(1-16\rho)_+$.
+The fourth-order estimates give
+\[
+    |16\rho-1|+\int_{I_2}h\dd\eta + A_2(r)\ll_r U
+\]
+for each fixed $r$. In addition the mean of $(N-4320)^2$
+conditioned at $0,x$ and integrated over a bounded ball
+of $x$ is $O_r(U)$ by \cite[Lemma 4]{opposition}, since the
+weighted quadratic and spectral errors there are $O(U)$
+by \cite{finite}.
+
+Integrate \eqref{goal} successively on $I_j$ for $j=3,4,5,6$.
+Every sum in \eqref{D} uses at most two further sites. Reanchor
+at the edge with the error to bound its total contribution by
+the pair integral times a constant. Indeed with the two
+endpoints fixed, the remaining two counts on bounded balls
+have bounded second moments by cell partition and Cauchy.
+The only first-power terms use $I_2$ or a strictly earlier
+band. Thus induction gives
+$\int_{|x|^2<13}h(x)\dd\eta(x)\ll U$.
+Now apply Sections 4--5 of \cite{descend} verbatim. Their only
+input from the local geometric inequality is this last estimate.
+They give $A_1(r)\ll(1+r)^p U$, and splitting $A_2(R)$
+at sufficiently small fixed $\delta$ absorbs the small errors
+to give \eqref{conseq}. Only the first two conditional moments
+are integrated, so a joint choice of higher extensions at
+different $x$ is unnecessary. The Barnes--Wall lattice attains
+the bound.
+\end{proof}
+
+We prove the theorem by contradiction. Sections~\ref{branches}
+and \ref{lattice} explain how to choose the real positions to
+condition on. The analysis in two ambient lattices adapts the
+classification and infinitesimal rigidity arguments of
+\cite[Sections 2--5]{stars}. It is essential that choices at
+different stages need only be compatible with the sites already
+fixed.
+
+\section{Conditioning and passing to a limit}\label{branches}
+
+Suppose there is a sequence violating \eqref{goal} with ratios
+tending to infinity. Write $e=h(x)>0$ along the sequence,
+suppressing sequence indices. Then
+\begin{equation}\label{tiny}
+                 e\longrightarrow0,\qquad \EE D_x=o(e).
+\end{equation}
+Pass to a subsequence with $x\to q$, $|q|^2=2j$ and
+$|x|^2=2j\pm e$ of fixed sign.
+
+A \emph{node} will consist of a subsequence together with
+a tuple of marked contacts along it, of fixed size $r\le120$,
+converging to distinct labels (vectors of norm two).
+Require \eqref{tiny} for the conditional expectation with
+these marks. Use the same notation $\EE$ at a node.
+All positive terms in \eqref{D} are still charged, including
+the ones on marked sites. Require in addition convergence of
+the conditional first and second contact measures on $I$ and
+$I^2$, including the marks and all repetitions.
+Write $\sigma,\tau$ for these limits. They exist after a
+subsequence, by compactness, since $\EE(N-4320)^2=o(e)$.
+This gives an initial node with no marked contacts.
+
+We always take the regular conditional laws on tuples of
+full measure with the required consistency under the next
+disintegration. There are finitely many levels. For example
+the integral identities for conditioning first at $r$ and then
+at one more site can be obtained on a countable generating
+family of Borel rectangles, then extended to all bounded
+Borel tests. The tuple may be further restricted to ensure
+that almost every next marked tuple is regular as well.
+
+\begin{lemma}\label{extend}
+At any node with $r<120$, each point $v$ of $\operatorname{supp}
+\sigma$ other than the marked labels can be appended as the
+limit of a new marked contact, after passing to a subsequence.
+The new support can be required to lie in the old support.
+All previously marked positions are retained on that subsequence.
+\end{lemma}
+
+\begin{proof}
+At this node let $L$ be the sum over contacts of distance to
+$\operatorname{supp}\sigma$. Thus $\EE L\to0$. We have
+\[
+             \EE\big[N(D_x/e+L)\big]
+                          \le C\EE(D_x/e+L)=o(1).
+\]
+For the squared count in \eqref{D}, partition $I$ into a
+fixed number of cells of diameter less than two. If $B$
+counts a cell, positivity on the square of
+$(1-B)(N-4320)$ gives
+$\EE B(N-4320)^2\le\EE(N-4320)^2$.
+For any other term, a sum of nonnegative weights on at most
+two sites, first mark its sites to bound the mean extra count
+by a constant. Here at most $r+2$ contacts are marked,
+within the stated budget.
+
+Take a small neighborhood of $v$ disjoint from the other
+marked labels. The mean number of contacts in it is bounded
+below along the sequence for a fixed open neighborhood, by
+weak convergence. Integrate the conditional cost
+$D_x/e+L$ at a further mark there. The result is bounded by
+the preceding $o(1)$ estimate by nonnegativity. Choose
+neighborhoods shrinking to $v$ sufficiently slowly and marks
+with conditional cost tending to zero. This yields the new
+node after extracting the two limiting measures. Vanishing
+of the mean of $L$ ensures the support inclusion.
+\end{proof}
+
+\begin{lemma}\label{laws}
+At every node, $\sigma$ has mass 4320 and is an antipodal
+weighted spherical $7$-design of radius two. Each atom has
+mass at most one, with unit mass on marked labels.
+All products $q\cdot v$ on its support are integers.
+On the support of $\tau$ all products are integral and equal
+to four on the diagonal or at most two off it. Moreover
+\begin{equation}\label{laws1}
+ \tau_1=4320\sigma,\quad
+ \tau|_{\mathrm{diag}}=(v\mapsto(v,v))_*\sigma,\quad
+                   \tau-\sigma\otimes\sigma\succeq0 .
+\end{equation}
+The last assertion denotes positivity on products
+$g\otimes\bar g$. For a marked label $v$,
+$\tau(\{v\},dw)=\sigma(dw)$.
+\end{lemma}
+\begin{proof}
+The support assertions follow by separation and \eqref{tiny},
+since the sums of squared errors in \eqref{D} have vanishing
+means. Use polarization for the products. The first marginal
+follows by Cauchy with $N-4320$. The diagonal consists of
+repetitions by separation. Covariance positivity passes to
+limits on continuous functions, which suffice throughout by
+approximation. The row at a mark follows by separating the
+point from all other contacts by an open ball. For general
+atoms use the small cell bound. Also
+$\tau(\{v\},\{w\})\le\sigma(\{v\})$ by counting in a small
+cell at the other mark.
+
+To prove the design assertion use the polynomial of
+\cite[Section 2]{stars},
+\[
+        R(t)=\frac3{172}(t+3)(t+40)t(t^2-1)(t^2-4).
+\]
+In normalized zonal polynomials of $t/4$ in dimension sixteen
+its constant coefficient is one and all coefficients of
+orders one through seven are positive. Hence by the addition
+formula and \eqref{laws1},
+\[
+  4320^2\le\int R(v\cdot w)\dd\tau(v,w)
+                       \le4320\big(R(4)+R(-4)\big)=4320^2 .
+\]
+Indeed all off-diagonal terms vanish except at antipodes,
+and the mass there is at most 4320. For the latter bound,
+for each prelimit first contact $v$ the ball of radius
+$1/4$ at $-v$ has conditional mean count at most one.
+Test this with a continuous nonnegative weight in $v$ and a
+continuous cutoff equal to one at $v+w=0$. Thus the first
+marginal on the antipodal graph is dominated by $\sigma$.
+At equality it equals $\sigma$, which by symmetry of $\tau$
+makes $\sigma$ antipodal. Equality in the first inequality
+forces all indicated harmonic sums to vanish in $\sigma$
+by covariance positivity. This proves the lemma.
+\end{proof}
+
+We will often prove a linear equation in old marked positions
+by choosing a further extension. Such an equation will be
+understood modulo $o(e)$. If any subsequence permits a further
+subsequence proving the same equation, it holds at the node:
+otherwise restrict to a subsequence with residual bounded below
+by a positive multiple of $e$. All support choices from a
+fixed node remain available on every subsequence of it. In
+particular, statements about the old positions obtained with
+different auxiliary marks can be used together. No conclusion
+about joint occurrence of those auxiliary marks is used.
+

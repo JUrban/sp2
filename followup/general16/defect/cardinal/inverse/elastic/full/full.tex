@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={The endpoint energy at all periodic even optima},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}TRANSPORT BETWEEN SHELLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\nstar}{n_*}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sig}{\sigma}
+\newcommand{\tth}{\vartheta}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ggap}{\mathfrak e}
+\newcommand{\K}{\mathcal K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\A}{\mathsf A}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\mathsf x}
+\newcommand{\RM}{\mathsf m}
+\newcommand{\Lr}{\mathcal L}
+\newcommand{\vs}[1]{#1^{\otimes 2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ts}{\mathop{\rm tr}}
+\newcommand{\oc}{\xi}
+\newcommand{\ord}{\mathcal U}
+\newcommand{\T}{\mathsf T}
+\newcommand{\n}{\mathbf n}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\al}{\alpha}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\ii}{\mathrm i}
+
+\newcommand{\sM}{\mathsf S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\rr}{r}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\sE}{\mathsf E}
+\newcommand{\dif}{\delta}
+\newcommand{\La}{\mathfrak L}
+\newcommand{\fP}{\mathfrak P}
+\renewcommand\labelitemi{$\bullet$}
+\newcommand{\kap}{\kappa}
+\newcommand{\row}{\sigma_0}
+\newcommand{\mat}{D}
+\newcommand{\ed}{\mathop{\rm e}\nolimits}
+\newcommand{\Lamz}{\lambda}
+\newcommand{\emax}{\varepsilon}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Hel}{\mathcal H}
+\newcommand{\Gh}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\avx}{\mathop{\rm av}\nolimits}
+\newcommand{\Ey}{\mathbb E}
+\newcommand{\calH}{\mathcal H}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}The endpoint energy at all periodic even optima\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}TRANSPORT BETWEEN SHELLS \quad / \quad RESEARCH DRAFT}
+
+\medskip
+\noindent
+A signed pair potential in dimension sixteen has a distinguished coefficient fixed by pressure. The earlier lattice proof of its local stability used addition closure and the stabilizer of a contact. Here a contact triangle identity and a distribution on paths between sites give the same conclusion for all the periodic even optima. The load on the first step of a path is exactly uniform. Reversing that step permits a further estimate at the new center without assuming that any two stars are congruent.
+
+\section{Statement}
+
+Let $X\subset\R^{16}$ be periodic with minimum distance two, center density $1/16$, and all squared distances even. Write $x\sim y$ for contacts, $\Delta_{xy}u=u_y-u_x$, and
+\[
+  C(x)=c(|x|^2),\qquad \lambda=128/45
+\]
+for the function of \cite[Proposition 3]{card} and the endpoint coefficient of \cite{elastic}. Thus $c(0)=1$, $c(s)\le0$ for $s\ge4$ with zeros at even integers, $c'(4)=-1/6144$ and $c'(j)=0$ for even $j\ge6$.
+
+\begin{theorem}\label{periodic}
+Take $z_x=(I+B)x+w_x$ with $B$ symmetric and $w$ periodic in the labels. Take real weights $b_x$ with the same periods. Write $n$ for the number of labels in one period, $\mean{\cdot}$ for averages over these $n$ labels, $s=\mean b$ and $V=16n\det(I+B)$. If $|\Delta_{xy}z-(y-x)|\le\emax$ on all contacts, then
+\begin{align}
+  &\mean{b^2}+\lambda\mean{\sum_{y\in X\setminus\{x\}} b_x b_y C(\Delta_{xy}z)}
+                  -\frac{16n}{V}s^2\nonumber\\
+  &\qquad \ge
+   \delta\left[\mean{(b-s)^2}+s^2\big(|B|^2+\E(w)\big)\right], \qquad
+     \E(w)=\tfrac12\mean{\sum_{y\sim x}|\Delta_{xy}w|^2}.
+                                                    \label{answer}
+\end{align}
+Here $\emax,\delta>0$ are absolute, $|B|$ is Frobenius norm and $V$ is the volume of the deformed period cell.
+\end{theorem}
+
+There is no separation requirement on the new sites. A uniform dilation and a uniform compression already force $\lambda$ if \eqref{answer} is to hold even with zero right side. They give opposite first-order signs for any other coefficient \cite{elastic}.
+
+\newpage
+\begin{theorem}\label{infinite}
+For an arbitrary placement $z$ with $|\Delta_{xy}z-(y-x)|\le\emax$ on all contacts and arbitrary bounded real weights $b_x$ put
+\[
+    q_x=2b_x-b_x^2-\lambda\sum_{y\ne x} b_x b_y C(\Delta_{xy}z),\qquad
+    h_x=(b_x-1)^2+\sum_{y\sim x}(|\Delta_{xy}z|^2-4)^2.
+\]
+Then for absolute $\emax,\delta>0$,
+\begin{equation}\label{infinitebound}
+   \limsup_{R\to\infty}\ \sup_a\frac{16}{\vol B_R}
+           \sum_{z_x\in B_R(a)}(q_x+\delta h_x)\le1 .
+\end{equation}
+\end{theorem}
+The hypotheses allow arbitrary deletions by taking zero weights. For unit weights on the retained sites, if they form a packing of separation two then $q_x\ge b_x$. Thus the sharp density bound with a penalty holds on this class. Neither theorem applies to a packing without the placement assumption.
+
+\section{Reduction to a tail estimate}
+
+Use the following facts from \cite{shear}. For every $x$ the vectors $d=y-x$ of each nonempty positive squared norm $j$ form a spherical seven-design with the Barnes--Wall count $N_j$. Sites are centers of symmetry and twice every difference is a period. The products between differences from a common site are integral by polarization. In particular
+\[
+             N=N_4=4320,\quad N_6=61440,\quad N_8=522720.
+\]
+Write $\EE_j$ for uniform average over the first label $x$ and all $y$ with $|y-x|^2=j$. For a periodic field $w$ set
+\[
+  D_j=\EE_j|\Delta_{xy}w|^2,\quad H_j=\EE_j\big(d\cdot\Delta_{xy}w\big)^2,
+  \qquad G=\mean{\left(\avx_{y\sim x} d\cdot\Delta_{xy}w\right)^2}.
+\]
+Thus $\E(w)=ND_4/2$. By the contact triangle identity \cite[Theorem 3]{star},
+\begin{equation}\label{contact}
+             101H_4\ \ge\ 14D_4+150G .
+\end{equation}
+As recalled below, the contacts connect the whole set. Hence $H_4=0$ forces $w$ constant. Normalize the nonconstant fields to
+\begin{equation}\label{norm}
+                H_4=r_0=14/101,\qquad D_4\le1 .
+\end{equation}
+
+\begin{lemma}\label{bound}
+Under \eqref{norm} one has
+\[
+       \sum_{j=6,8,\ldots} 4|c''(j)|\frac{N_j}{N}H_j<0.00018 .
+\]
+\end{lemma}
+
+\newpage
+\section{Selecting the next contact}
+
+We prove Lemma~\ref{bound}. For $|d|^2=j\ge6$, choose a contact $p$ out of $x$ with probability
+\[
+     \frac{a(l)}{S_j}\quad\text{if }l=p\cdot d\ge3,\qquad
+     a(l)=\frac{l^2(l^2-1)(l^2-4)}{360},\qquad S_j=j(j-2)(j-3).
+\]
+Use probability zero otherwise. Indeed $a$ vanishes at $0,\pm1,\pm2$ and is even. By antipodality we can use half its total sum. The second, fourth and sixth moments of $l$ are
+\begin{equation}\label{mom}
+                 j/4,\qquad j^2/6,\qquad j^3/6 ,
+\end{equation}
+giving $S_j$ exactly. We always have $l\le k_j=\min(j/2,\lfloor2\sqrt j\rfloor)$ by separation from $y$ and Cauchy--Schwarz. The remaining displacement
+\[
+       q=d-p,\qquad |q|^2=m=j+4-2l<j,\qquad (-p)\cdot q=t=4-l
+\]
+is an edge from the new root $x+p$. This proves connectivity by descent. Moreover for $j\ge16$ some $l\ge\sqrt j$ by the ratio of sixth to fourth moments. That step reduces the radius by at least $1/2$. Consequently two sites at distance $\sqrt j$ can be joined in $O(\sqrt j)$ contact steps, at most $3\sqrt j$ if $j\ge128$.
+
+\paragraph{First edge.}
+When $d$ is uniform on the $j$th shell at $x$, the marginal of $p$ is uniform on the contacts there. In fact for each fixed $p$ the products $p\cdot d$ still have moments \eqref{mom} by the design on the $j$th shell. This is the reason for choosing $a$.
+
+\paragraph{Second edge.}
+For a fixed $q$ of squared norm $m$ out of the new root, reversal of the first edge requires a contact $r=-p$ with $r\cdot q=t$. Let $B(m,t)$ be any common upper bound on this count. Define
+\[
+         L_{jl}=\frac{a(l)N_m}{S_jN_j}.
+\]
+On averaging over all roots and paths, the load on the second edge compared with uniform sampling on shell $m$ is at most $L_{jl}B(m,t)$. This follows just by choosing the second edge first and then its predecessor. In particular the triangle inequality in $L^2$ gives the recursion
+\begin{equation}\label{D}
+        \sqrt{D_j}\le 1+
+              \sqrt{\sum_{l=3}^{k_j} L_{jl} B(m,t) D_m}.
+\end{equation}
+In all sums indexed by $l$, $m$ and $t$ have the values above. One can always use $H_j\le jD_j$. We will improve this for $j=6,8,10,12$ only.
+
+\newpage
+\subsection*{Multiplicity bounds for \eqref{D}}
+
+At $m=4,6$ use the exact counts in the following table. They follow from antipodality, the design moments through six and the known products $\pm4$ at $m=4$.
+\[
+\begin{array}{c|rrrrr}
+   m\backslash |t|&0&1&2&3&4\\\midrule
+    4&1710&1024&280&0&1\\
+    6&1260&1080&378&72&0
+\end{array}
+\]
+For $m\ge8$, write $z=t^2/m$ and use
+\[
+  B(m,t)=\frac{N}{(1+\ones_{t\ne0})\,
+       \max\{1+\tfrac{48}5(z-\tfrac14)^2,\quad
+                       4z+18z(z-\tfrac23)^2\}} .
+\]
+Indeed for $s=r\cdot q/\sqrt m$ the two lists
+\[
+           1,\ \sqrt{48/5}(s^2-1/4),\qquad
+           2s,\ \sqrt{18}\,s(s^2-2/3)
+\]
+are separately orthonormal by \eqref{mom}. For each list take the unit linear combination maximizing the square of the evaluation at $s=t/\sqrt m$. This maximum is the sum of the two squared values. The same square holds at the opposite point and the mean square is one.
+
+\section{Longitudinal changes on short shells}
+
+For $j=6$ each edge has 72 common contacts. We can thus sample it as the two ends of two contact vectors $p,r$ from a common root with $p\cdot r=1$, all triples equally likely. The mean and second moment matrix of $r$ given the root and $p$ are $p/4$ and $I/4$. Indeed the indicator of product one on the five values $0,\pm1,\pm2$ interpolates in degree four, and removing the endpoints $\pm p$ preserves axial symmetry of moments through degree two. Use symmetry and $(a-b)^2\le2(a^2+b^2)$ for the projected increments along the two steps. This gives
+\[
+          H_6\le4\EE\big((p-r)\cdot\Delta_{x,x+p}w\big)^2
+                  = D_4+2H_4\le 1+2r_0 .
+\]
+
+For $j=8,10,12$ apply the same path sampling as in Section 3 and write
+\[
+       \sqrt{H_j}\le \sqrt{U_j}+\sqrt{W_j},
+\]
+where $U_j,W_j$ are the mean squares of the two increments projected onto $d$ (with no division by length). We give separate upper estimates for them.
+
+\newpage
+\paragraph{Projection along the first step.}
+Fix $p$ and write $u=\Delta_{x,x+p}w$. After antipodal averaging over $d$, majorize the factor $a(l)$ by
+\[
+           (k_j^2-4)(l^4-l^2)/360 .
+\]
+This holds because the products are integers. The projected square is even in $d$. For uniform $d$ at this root, the design gives
+\[
+ \EE_d[(l^4-l^2)(d\cdot u)^2]
+       =c_j(p\cdot u)^2+d_j\big(|u|^2-(p\cdot u)^2/4\big),
+\]
+\[
+    c_j=(j^3-j^2)/96,\qquad
+    d_j=\big(j(j^2/6-j/4)-4c_j\big)/15.
+\]
+Use the moment on the axis and then the trace, since degrees up to six agree with the sphere. Thus by \eqref{norm}
+\[
+      U_j\le\frac{6(k_j^2-4)}{S_j}
+         \left[c_j r_0+d_j(1-r_0/4)\right].
+\]
+The factor six is $N/720$.
+
+\paragraph{Projection along the second step.}
+For a fixed $q$ based at the intermediate site let $u$ be the increment along $q$. Write $r$ for a contact from there, representing the reverse of the first step. Then $d=q-r$. Use numbers $A_{mt},B_{mt}\ge0$ such that
+\begin{equation}\label{AB}
+    \sum_{r\cdot q=t}((q-r)\cdot u)^2
+          \le A_{mt}|u|^2+B_{mt}(q\cdot u)^2 .
+\end{equation}
+By the same change of summation as in \eqref{D},
+\[
+         W_j\le\sum_l L_{jl}\left(A_{mt}D_m+B_{mt}H_m\right).
+\]
+For $m=4$ take
+\[
+  A_{4t}=B(4,t)\frac{16-t^2}{60},\qquad
+  B_{4t}=B(4,t)(1-t/4)^2-A_{4t}/4 .
+\]
+Here $t\in\{0,-1,-2\}$. As for product one, the conditional second moments are axially symmetric. For the other cases take the polynomial $P$ of degree five with the indicated roots and value one at $t$.
+\[
+ \begin{array}{cc|rrrrr@{\qquad}cc|rrrrr}
+ m&t&\multicolumn{5}{c}{\text{roots}}&m&t&\multicolumn{5}{c}{\text{roots}}\\\midrule
+ 6&1&-3&-2&-1&0&3&8&1&-4&-2&-1&3&4\\
+ 6&0&-3&-2&-1&1&2&8&0&-4&-3&-2&2&3\\
+ 6&-1&-3&-2&0&1&3&10&1&-5&-2&-1&3&4
+ \end{array}
+\]
+In each case $P$ majorizes the indicator on all integers in $[-k_m,k_m]$.
+
+\newpage
+Write $b_i=\sum_r P(r\cdot q)(r\cdot q)^i$ for $0\le i\le2$. The new sum bounding \eqref{AB} integrates exactly as on the sphere since the degree is at most seven. Its perpendicular coefficient and then its axial coefficient give
+\[
+      A_{mt}=(4b_0-b_2/m)/15,\qquad
+      B_{mt}=b_0-2b_1/m+b_2/m^2-A_{mt}/m .
+\]
+This finishes the recursions needed in the short range.
+
+\section{Bounding the radial sum}
+
+For reproducibility we detail the finite calculation in \path{route.py}. Use $6\le j<128$, $j$ even. The counts $N_j$ are from the theta series of Barnes--Wall, with the variable tracking squared length. Let $E,O$ be the one-coordinate series for even and odd integers and $F$ that for $1/2+2\Z$. The series is
+\[
+  E^{16}+140E^{12}O^4+448E^{10}O^6+870E^8 O^8+
+       448E^6 O^{10}+140E^4 O^{12}+O^{16}+2048 F^{16}.
+\]
+This follows from the integer support code in \cite{bend} and the half shift. The weight enumerator follows also by averaging the 32 sign characters of its five parity checks. The code truncates each one-variable series after including all needed terms.
+
+The program bounds $D_j,H_j$ by rational arithmetic, rounding square roots up within $10^{-8}$. For the radial factors it uses the cumulative law $\mathcal D$ of \cite[Section 5]{inverse}. At these double zeros the squared sinc factor gives exactly
+\begin{equation}\label{coeff}
+     4|c''(j)|=\frac{1}{768(j-4)}
+         \int_0^\infty \ed^{-\pi(j-4)t/2}\,d\mathcal D(t).
+\end{equation}
+Use the same upper cumulative bounds and move the mass to the left endpoints. The program imports the distribution routine of that paper. The following entries are rounded up from the first calculation, with the last column in millionths of the sum in Lemma~\ref{bound}.
+\[
+\begin{array}{r|rrr}
+ j&D_j&H_j&10^6\cdot 4|c''(j)|N_j H_j/N\\\midrule
+ 6&4.001&1.278&87.91\\
+ 8&6.804&5.914&38.94\\
+ 10&13.938&16.273&12.12\\
+ 12&23.204&33.134&4.38\\
+ 14&41.266&577.714&12.09\\
+ 16&56.946&911.130&4.32
+\end{array}
+\]
+The total upper bound below 128 is less than $0.000163$. The finer run in \path{strict.log} repeats the interval calculations at higher precision with more terms and a different mesh.
+
+\newpage
+\subsection*{The infinite part}
+
+Let $M$ be the lattice spanned by differences. This is a lattice since it is integral, contains periods of full rank and lies in their dual. The set $X$ is a union of at most $2^{16}$ translates of $2M$, because twice each difference is a period. Use common periods for $w$ refining $2M$. For each type (coset of $2M$) and each displacement to the $j$th shell choose a contact path as above, translating the same choice at all starting sites of this type. For $j\ge128$ any particular step, averaged over such starts, has mean squared increment at most $2^{16}N D_4$, since its initial site is then uniform on a single type and the direction fixed. Therefore
+\[
+             H_j\le j D_j\le9j^2\,2^{16}N .
+\]
+
+For $u=j-4$ integrate \eqref{coeff} by parts, use
+$\mathcal D(t)\le 2^{24}t^6\ed^{-3\pi/t}$ from \cite{inverse}, and split $ut/2$ as $ut/10+2ut/5$. This gives
+\[
+   4|c''(j)|\le R(u)=\frac{\pi\,2^{24}6!}{1536}
+             \left(\frac{10}{\pi u}\right)^7
+                       \ed^{-\pi\sqrt{24u/5}} .
+\]
+On each dyadic interval $S\le j<2S$ multiply $R(S-4)$ by $9(2S)^2 2^{16}$ and by $(1+\sqrt{2S})^{16}$, the latter by packing disjoint unit balls about all these neighbors. Starting at $S=128$ the estimates decrease by more than a factor two at every doubling. Indeed the polynomial growth factor is at most $2^{10}$, the inverse power supplies $2^{-7}$ and the exponential drops by a factor exceeding sixteen. Twice the first bound is below $10^{-6}$. This proves Lemma~\ref{bound}.
+\hfill$\square$
+
+\section{The complete Hessian}
+
+Define
+\[
+    \Hel(w)=\tfrac12\mean{\sum_{y\ne x}
+            (\Delta_{xy}w)^t\nabla^2 C(y-x)(\Delta_{xy}w)},\qquad
+    \Gh w(x)=\sum_{y\sim x}\nabla C(y-x)\cdot\Delta_{xy}w .
+\]
+In squared-radius derivatives $\nabla^2 C(d)=2c'(j)I+4c''(j)dd^t$. At contact $\nabla C(d)=-d/3072$ and $4c''(4)>0.00372$. For the last estimate use the lower bound in \cite[Section 4]{bend},
+\[
+     4c''(4)\ge
+       -\frac8N\left(\frac{5/16-2\log 16}4-\frac{N}{6144}\right).
+\]
+Thus Lemma~\ref{bound}, rescaled by homogeneity, gives
+\[
+  \frac2N\Hel(w)\ge\left(0.00372-\frac{0.00018}{r_0}\right)H_4
+                                      -D_4/3072 .
+\]
+
+\newpage
+Use \eqref{contact} and $\mean{|\Gh w|^2}=N^2G/3072^2$. The remaining coefficient on $D_4$ is greater than $9\cdot10^{-6}$ and the coefficient on $G$ exceeds $6N/3072^2$. This proves
+\begin{equation}\label{hess}
+     \Hel(w)\ge 3\mean{|\Gh w|^2}+9\cdot10^{-6}\E(w).
+\end{equation}
+This inequality has no smallness or separation condition on the displacements.
+
+\subsection*{Returning to the nonlinear estimate}
+
+\begin{proof}[Proof of Theorem~\ref{periodic}]
+The argument of \cite[Section 4]{elastic} now applies. We spell out the points affected by the varying stars. For $d=y-x$ put $v_{xy}=Bd+\Delta_{xy}w$. All mixed sums of $\Delta_{xy}w$ with an odd vector function of $d$ vanish on each shell. Indeed take first the terms at $x$, then the terms at $y$, and use central symmetry. Hence the mean contact value of $|v_{xy}|^2$ is $|B|^2/4+D_4\le\emax^2$. By the contact paths, $|v_{xy}|\ll\emax |d|$ on all pairs. In mean square on shell $j$ we have
+\[
+      \EE_j|v_{xy}|^2\ll j(|B|^2+\E(w))
+\]
+by the type argument for the infinite part, using the same $O(\sqrt j)$ path estimate for all shells. The constants are uniform. These bounds ensure injectivity, the stated period volume, and summability in the Taylor remainder.
+
+Put $a=b-s$ and $\Hel_{\rm aff}(B)=\frac12\mean{\sum_{y\ne x}(Bd)^t\nabla^2 C(d)(Bd)}$. The fourth-moment calculation of \cite[Section 3]{elastic} for $\Hel_{\rm aff}$ is unchanged since the moments and the counts on every shell agree. In particular
+\[
+    \lambda\Hel_{\rm aff}(B)-\tfrac12\big((\tr B)^2+|B|^2\big)
+                                          \ge\tfrac43|B|^2.
+\]
+At each root $\lambda\sum_{y\sim x}\nabla C(d)\cdot Bd=-\tr B$ by the second moment. Thus the affine linear term cancels the determinant contribution and its product with $a$ averages to zero. The first-variation term in $\Delta w$ and the mixed Hessian between $Bd$ and $\Delta w$ vanish by the odd-function observation. The left side of \eqref{answer} equals
+\begin{align*}
+  &\mean{a^2}+2\lambda s\mean{a\Gh w}+\lambda s^2\Hel(w)\\
+  &\quad +s^2\left[\lambda\Hel_{\rm aff}(B)
+                            -\tfrac12\big((\tr B)^2+|B|^2\big)\right]
+       +O\left(\emax\left(\mean{a^2}+s^2(|B|^2+\E(w))\right)\right).
+\end{align*}
+The remainder follows from the two path bounds above and Cauchy--Schwarz as in \cite{elastic}. Complete the square in $s\Gh w$ using \eqref{hess}. This leaves $(1-\lambda/3)\mean{a^2}$ with $1-\lambda/3=7/135$. Take $\emax$ small enough to absorb the errors.
+\end{proof}
+
+\newpage
+\section{Several types in the infinite-volume proof}
+
+\begin{proof}[Proof of Theorem~\ref{infinite}]
+Use the stationary argument of \cite[Sections 5 and 6]{elastic}, with periods $\Gamma=2M$ and representatives $x_1,\ldots,x_k$ of $X$ modulo $\Gamma$. We describe the changes. Constants for the geometry of fundamental cells can be taken uniform by the finiteness of the reference list up to isometries \cite{mod}.
+
+Take $x_1$ as anchor and use the sites $x_1+\Gamma$ to interpolate $z$ piecewise affinely on a periodic triangulation of their fundamental cells. The contact paths and the fixed triangulations give again a bijection differing from identity by a map of Lipschitz constant $O(\emax)$. Each image cell has bounded diameter and contains the anchor on its closure. All $k$ associated sites stay a bounded distance from that anchor. Let $J$ at a cell be its image volume divided by $16k$. Average over cells with anchors in the growing ball. The boundary error for replacing the original sum by whole groups of $k$ sites is $O(R^{15})$. Thus it suffices to prove
+\[
+            \EE\mean{q+\delta h}\le \EE J
+\]
+on ergodic $\Gamma$-invariant laws of the increments and marks. Brackets now average over the $k$ types in one cell. Indeed empirical limits on this compact space are shift invariant, the observables are continuous, and we can use ergodic decomposition as in \cite{elastic}.
+
+The mean increment from $x_1$ to $x_1+t$, $t\in\Gamma$, is $At$ for $A$ close to identity. Rotate the images to make $A=I+B$ symmetric. The centered increments $\xi_{xy}=\Delta_{xy}z-A(y-x)$ need not have zero mean between different types. They are still limits in mean square of differences of bounded stationary fields. For $x=x_i+t$ use
+\[
+     w^{(m)}_x=\xi_{x_1+t,x}
+            -\frac1{\#F_m}\sum_{p\in F_m}\xi_{x_1+t,x_1+t+p}
+\]
+with coordinate boxes $F_m\subset\Gamma$ growing to infinity. In the difference between sites the two offsets to the anchors are now exact. The remaining error is a box average of centered anchor increments tending to zero in mean square. These differences are uniformly $O(\emax|y-x|)$ by the fixed representatives and the contact path bound.
+
+The volume argument on the anchors gives $\EE J=\det A$. Indeed for fixed $m$ the bounded perturbation of $Ax$ changes image volume on large boxes only by boundary order. Pass to the limit on the cell determinants. For each bounded stationary field repeat large boxes of cells periodically to obtain \eqref{hess} in expectation, first truncating the Hessian tail and then using summability. Pass to the centered increments as above. Odd-function cancellation holds in expectation by stationarity. Consequently the expansion on the preceding page holds in expectation with $s=\EE\mean b$. As in \cite{elastic}, $\EE(J-\mean q)$ bounds the sum of the right side of \eqref{answer} in expectation and $(s-\det A)^2/\det A$. This controls $\EE\mean h$ as required.
+\end{proof}
+
+\small\raggedright
+\begin{thebibliography}{S}
+\bibitem{card} Signed cardinal function, \path{defect/cardinal/cardinal.pdf}.
+\bibitem{elastic} Endpoint energy at Barnes--Wall, \path{defect/cardinal/inverse/elastic/elastic.pdf}.
+\bibitem{inverse} Interpolation on every separated set, \path{defect/cardinal/inverse/inverse.pdf}.
+\bibitem{star} An oriented area identity, \path{defect/cardinal/inverse/elastic/star/star.pdf}.
+\bibitem{bend} Curvature near Barnes--Wall, \path{defect/cardinal/bend/bend.pdf}.
+\bibitem{shear} A universal triangle law, \path{uniqueness/lines/shear/shear.pdf}.
+\bibitem{mod} Modular bounds and classification, \path{followup/solo16/modular.pdf}.
+\end{thebibliography}
+\end{document}

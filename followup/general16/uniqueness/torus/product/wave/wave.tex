@@ -1,0 +1,465 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr,fancyvrb}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{153348}
+\definecolor{leaf}{HTML}{096858}
+\hypersetup{pdftitle={An exact Euclidean four-point bound on integral shells},urlcolor=leaf,linkcolor=leaf,citecolor=leaf}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{leaf}SPHERE PACKING\quad / \quad DIMENSION 16}
+\fancyhead[R]{\small\sffamily\color{ink}FOUR POINTS ON INTEGRAL SHELLS}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Research draft\quad / \quad 2 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\cov}{\operatorname{covol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\ones}{\mathbf1}
+\newcommand{\dens}{\overline{\rho}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HHH}{\mathscr H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\nstar}{n_*}
+\newcommand{\even}{\mathsf E}
+\newcommand{\odd}{\mathsf O}
+\newcommand{\sgn}{\mathsf S}
+\newcommand{\av}{\mathop{\mathrm{av}}}
+\newcommand{\Int}{\int}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\wh}{\widehat}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\M}{\mathsf M}
+\newcommand{\Nm}{\mathsf N}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Op}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\proj}{\mathcal P}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}An exact Euclidean four-point bound\\[3pt]
+on integral shells\par}
+\vspace{2mm}
+{\small\sffamily\color{leaf}AN ORDER-THREE OPERATOR \quad / \quad MATCHING THE DIAGONALS OF TWO SQUARES}
+
+\medskip
+\noindent
+For sixteen-dimensional sphere packing, the usual positivity tests with up to four fixed marks fail to certify the Barnes--Wall density even on a specific pair of real and frequency supports. For the same supports, allowing general squares of pair counts gives an upper bound less than $95.32\%$ of Barnes--Wall, with only four sites in total. We determine this stronger relaxation exactly. The proof works directly on Euclidean moment measures. It does not impose periods, a containing lattice, a fixed orientation or realizability of the data by a random packing.
+
+\section{Setup and result}
+
+We use minimum distance $\sqrt3$ throughout. This gives the Barnes--Wall target
+\[
+           \rho_{\rm BW}=\frac1{16}(4/3)^8
+\]
+for the number of centers per unit volume. Put $d=16$ and $\Sigma=\{x\in\R^d:|x|^2\in\Z\}$. Our Fourier convention is $e(-x\cdot\xi)$, $e(t)=\exp(2\pi\ii t)$.
+
+Use stationary factorial moment measures of orders one through four for a point set. They are nonnegative, symmetric, supported on tuples at pairwise distances at least $\sqrt3$, and give an expectation $\EE$ on sums over sites of degree at most four, with $\EE 1=1$. In products of counts first group the indices that are equal. Thus ordinary moment measures, denoted $\Gamma_j$, include repeated sites. We assume
+\begin{align}
+  &\EE|P|^2\ge0
+       &&\text{for constants, site and ordered pair sums in any combination},\label{psd}\\
+  &\EE\sum_{x,y} f(x,y)|Q_{x,y}|^2\ge0
+       &&\text{for $f\ge0$ and affine linear site counts at two marks}.\label{mark}
+\end{align}
+Here the weights in $Q_{x,y}$ may depend on the marks and the outer sum may include equal marks. In either condition one may use bounded Borel tests on bounded sets. The extension to the rapidly decaying tests used below follows from the uniform bounds proved in Section~\ref{growth}. In particular these assumptions hold on stationary laws of actual packings.
+
+Write $\rho$ for the intensity, so $\Gamma_1=\rho\dd x$. The pair measure per unit volume $\gamma$ includes the diagonal, with
+\[
+        \Gamma_2(\dd x,\dd y)=\dd x\,\gamma(\dd(y-x)).
+\]
+Its Fourier transform is a nonnegative measure by \eqref{psd}. No equality of its zero-frequency mass with $\rho^2$ is required.
+
+\begin{theorem}\label{main}
+Subject to \eqref{psd}, \eqref{mark} and
+\begin{equation}\label{shells}
+                  \supp\gamma,\ \supp\wh\gamma\subseteq\Sigma ,
+\end{equation}
+the maximum possible intensity is
+\[
+            \boxed{\quad \frac{\nstar}{16},\qquad
+                   \nstar=\frac{7+\sqrt{145}}2 .\quad}
+\]
+\end{theorem}
+
+For the lower bound use the graph moments of \cite[Theorem 5]{torus} with $\nstar$ labels, without the dilation. Give all sites of a label the same idempotent and average by a uniform shift over a period cell. The cell volume is sixteen and every compatible pair of labels gives sites at mutual distances at least $\sqrt3$. All differences and all frequencies of the periodic pair measure lie in $B^*$ of \cite[Section 3]{torus}, whose squared norms are integral. Both tests are preserved by substitution. For the other hierarchy, using only linear squares with up to four marks and nonnegative moments through order six, the same construction takes ten labels by \cite[Theorem 1]{torus}. The ratio to Barnes--Wall in these two calculations is respectively
+\[
+     \nstar(3/4)^8 < 0.9532,\qquad 10(3/4)^8=1.001129150390625 .
+\]
+In the original units of minimum distance two, \eqref{shells} means squared distances in $\frac43\Z$ and squared frequencies in $\frac34\Z$. The theorem does not impose such supports on arbitrary packings. We do not know the maximum for unrestricted fourth moments.
+
+\paragraph{Strategy.}
+An earlier argument \cite{third} for actual configurations under \eqref{shells} groups all sites simultaneously by labels in a finite quadratic space. At order four we cannot assume that labeling exists. Instead we take large-scale limits of products of signs of squared distances. A frequency gap makes these limits independent of which broad averaging function is used. Two Euclidean inequalities give the key fourth-order expression. One uses a unitary Fourier operator of order three and the other matches a displacement to a frequency. They have identical diagonal terms up to a sign. Together these terms count parallelograms with a specific parity condition, on which a marked variance estimate applies. The final scalar calculations parallel \cite{even}.
+
+
+\section{A gap for signed averages}\label{growth}
+
+\paragraph{Bounds and null counts.}
+The count $X_U$ on a set $U$ of diameter below $\sqrt3$ is idempotent inside the available moments. By \eqref{psd} and Cauchy--Schwarz, $\EE X_U\le1$ and $\EE X_U X_W\le 1$ for any two such sets. An additional Cauchy--Schwarz on products of at most two counts gives a uniform bound of one for all corresponding products through order four. Thus all the ordinary moment measures are translation bounded, even with separate shifts in all the variables. All of them are supported on tuples whose pairwise squared distances are integral by \eqref{shells}. Indeed $\EE X_U X_W=0$ implies vanishing on the corresponding pair of slots at every order, by applying \eqref{psd} with the null count $X_U X_W$. Use a countable cover off the claimed support.
+
+For a Schwartz function $f$ put $L_f=\sum_x f(x)$. If $\EE |L_f|^2=0$, then
+\[
+  \EE|X_U L_f|^2+\EE|(1-X_U)L_f|^2=\EE|L_f|^2=0 .
+\]
+Thus $L_f$ times any linear count is null by subdivision and approximation. It follows by Cauchy--Schwarz that $L_f$ pairs to zero with every count of degree at most three. In particular
+\begin{equation}\label{individual}
+   (e(|x|^2)-1)\Gamma_j=0,\quad\text{in a site coordinate relative to another site},
+   \qquad
+   (e(|\xi|^2)-1)\wh\Gamma_j=0
+\end{equation}
+in each frequency coordinate. For the latter, use
+$\EE|L_f|^2=\int |\wh f|^2\dd\wh\gamma$
+whenever $\wh f$ vanishes on $\Sigma$, and test by products of Schwartz functions. This proves the claimed annihilation also after transforming just the indicated variable. In the first statement of \eqref{individual}, the multiplier is $e(|x_i-x_j|^2)-1$ before taking relative coordinates.
+
+\paragraph{Parity.}
+Write
+\[
+     \sgn_{xy}=e(|x-y|^2/2),\qquad
+     \even_{xy}=(1+\sgn_{xy})/2,\qquad
+     \odd_{xy}=(1-\sgn_{xy})/2 .
+\]
+On all site tuples under consideration these are a real sign and the even and odd indicators. We will also use smooth real versions, replacing $e$ by its real part. They agree on the measures.
+
+\begin{lemma}\label{gap}
+Multiply $\Gamma_j$ by any product of the signs on pairs of its indices. The Fourier transform of the result has each squared frequency in $\frac14\Z$. The same holds for any linear combination of such measures.
+\end{lemma}
+\begin{proof}
+It suffices to work on one variable, since an individual frequency restriction persists on transforming the other variables. The case $j=1$ is immediate. Write the variable relative to a different site as $x$, keeping all the other positions as parameters. Taking the relative coordinate merely multiplies the partial Fourier transform by a phase. For the unweighted measure $D$ in these coordinates we have
+\[
+       T^2D=D,\qquad T^2\FF D=\FF D,\qquad
+       (Tf)(x)=e(|x|^2/2)f(x),
+\]
+with $\FF$ acting in $x$ only. These are distributional identities by \eqref{individual}.
+
+The Fourier Gaussian identity in dimension sixteen gives
+\begin{equation}\label{group}
+             \FF T\FF=T^{-1}\FF T^{-1}.
+\end{equation}
+Indeed, regularize $e(|x|^2/2)$ by a small Gaussian. Its transform tends to $e(-|\xi|^2/2)$, with scalar one since $d=16$. In the composition the kernel is $e(-|x+y|^2/2)$. These operators act on Schwartz space and tempered distributions. Put $J=\FF^2$, reflection. Using \eqref{group} twice,
+\[
+ \FF T D
+  =T^{-1}\FF T^{-1}\FF^{-1} D
+  =T^{-1}\FF T\FF^{-1}D
+  =T^{-2}\FF T^{-1}JD
+  =T^{-2}J\FF TD .
+\]
+Hence $T^4\FF TD=\FF TD$, giving squared frequencies in $\tfrac12\Z$.
+
+Each product of signs involving the chosen site is, apart from a factor independent of $x$, a power of $T$ times modulation by a vector $u$ that is an integer linear combination of the other relative sites. The power reduces to zero or one. Both $D$ and $TD$ are invariant under modulation by $2u$, since $2u\cdot x$ is integral by polarization. Before modulation by $u$, the partial Fourier support is therefore invariant under the shift by $2u$, with parameters fixed. Since $|u|^2$ is integral on the support in the parameters, the two squared lengths $|\xi|^2,|\xi+2u|^2\in\tfrac12\Z$ imply $|\xi+u|^2\in\tfrac14\Z$. All the shifts here are linear changes on the space of the partial transform, so no restriction of a distribution to a specific parameter value is required.
+\end{proof}
+
+
+Choose a nonnegative real radial Schwartz function $w$ with integral one and $\wh w$ supported in $|\xi|<1/4$, for example a normalized squared Fourier transform of a radial bump. Use the notation
+\begin{equation}\label{aver}
+        \Int_x F(x)=16\sum_x w(x)F(x),\qquad
+        N=\Int_x 1,\qquad \EE N=16\rho .
+\end{equation}
+Subscripts list all integrated site variables, including coincidences. Thus $\int_{x,y}1=N^2$. The measure $16w$ in this notation is fixed. With expectations applied, it is interchangeable with large-scale averages in the following precise sense.
+
+\begin{lemma}\label{avg}
+For a sign product $f$ in $j$ variables and any polynomial factor $p(N)$ of degree at most $4-j$, set
+\[
+           m(f;p)=16^{-j}\EE\left[p(N)\Int_{x_1,\ldots,x_j} f\right].
+\]
+The measure obtained by inserting $p(N)f$ in the $j$-site count is stationary under simultaneous translations. Its integral against $s^{-jd}g(x_1/s,\ldots,x_j/s)$ tends to $m(f;p)\int g$ for $g$ Schwartz as $s\to\infty$. The same conclusion holds per unit volume in relative coordinates against $s^{-(j-1)d}g$ of the scaled differences from one site. One may use any fixed linear coordinates of determinant modulus one on those differences. Errors from a family converging to zero in Schwartz space are $o(1)$ in the normalized averages.
+\end{lemma}
+\begin{proof}
+Expand $p$ and insert the corresponding extra site variables with the fixed weight $16w$. In any slot the frequencies of modulus below $1/2$ can occur only at zero, by Lemma~\ref{gap}. After restriction to a smaller frequency ball there are no derivatives of delta masses at zero. Indeed, after testing the other slots, convolution in that slot with a smooth low-pass kernel gives a polynomial which is bounded by translation boundedness, hence constant. Integrating out an extra slot with $w$ is therefore independent of the translation of $w$. This proves stationarity and preserves the gap in the remaining slots.
+
+With compact Fourier support in the displacements the scaled test for large $s$ sees just the constant component, whose value is $m(f;p)$ by the definition using $w$. For relative coordinates use first the differences from one site. The remaining frequencies are the individual site frequencies after deleting the base site, since the total frequency is zero. Equivalently, one can insert any fixed integral-one test on the base coordinate. The measures per unit volume are also translation bounded, by restricting that coordinate to a unit cube. The uniform bounds on unit cubes show that the scaled integrals are equicontinuous in Schwartz space for $s\ge1$. Approximation by tests of compact Fourier support proves the assertions.
+\end{proof}
+
+We use $m(f;p)$ also for linear combinations of sign products. A polynomial in $N$ can be inserted as a multiplier in a squared count below. For instance, for $p$ real of degree at most two, the pair measure with $p(N)$ inserted is defined per unit volume by
+\[
+ \EE\,p(N)\sum_{x,y}g(x)h(y-x)
+            =\int g\,\int h\dd\gamma_p .
+\]
+This notation includes $\gamma_1=\gamma$. For $p$ the square of a real affine polynomial the measure is nonnegative by \eqref{mark} and has nonnegative Fourier transform by \eqref{psd}. Both supports stay in $\Sigma$ by \eqref{individual} and the preceding integration-out argument.
+
+\section{The mass of even pairs}
+
+Set
+\begin{equation}\label{mass}
+ U=\Int_{x,y}\even_{xy},\qquad B=\Int_{x,y}\odd_{xy}=N^2-U,\qquad C=N-U .
+\end{equation}
+We will use
+\begin{equation}\label{cap}
+          \EE C\,p(N)=8\wh\gamma_p\{|\xi|^2=1\}\ge0,
+   \qquad p(N)=(a+bN)^2 .
+\end{equation}
+We recall the proof for this setting to address possible fluctuations in $N$.
+
+Put $Q=e^{\pi i z}$ and $F(z)=\int Q^{|x|^2}\dd\gamma_p(x)$ for $\Im z>0$. Use weight eight, $F|S=z^{-8}F(-1/z)$, $F|T=F(z+1)$, in this paragraph only. At infinity and at its image under $S$ one has
+\[
+ F=a_0+O(Q^3),\quad F|S=\int Q^{|\xi|^2}\dd\wh\gamma_p(\xi)
+                 =b_0+b_1 Q+O(Q^2).
+\]
+Here $a_0=\EE[p(N)N]/16$ is the diagonal by separation and stationarity, $b_1=\wh\gamma_p\{|\xi|^2=1\}$, and
+\[
+ b_0=m(1;p)=16^{-2}\EE[p(N)N^2],\qquad
+ \lim_{r\to\infty} (F|TS)(i r)=m(\sgn_{xy};p)=16^{-2}\EE[p(N)(2U-N^2)] .
+\]
+In the first $m$ the integrand is on two variables. Both formulas follow by Lemma~\ref{avg} with a Gaussian on differences. The transform $F|TS$ is bounded at the cusp, also for bounded real parts, by the Gaussian estimate on the translation bounded measure $\gamma_p$.
+
+For clarity, these are exactly the hypotheses needed in the small theta calculation of \cite[Proposition 6]{third}. Both $F$ and $F|S$ have period two. With $X=\vartheta_3^4$ and $Y=\vartheta_2^4$ write
+\[
+                    F=\sum_{j=0}^4 a_j X^{4-j}Y^j .
+\]
+Indeed match the first five coefficients and divide the difference by $Y^4$. The quotient is holomorphic, invariant under $\Gamma(2)$, bounded at the other two cusps and zero at infinity. Here one uses the theta products and transformations \cite{theta}, and the generators $T^2,ST^2S^{-1}$ up to sign. Thus the quotient vanishes by the maximum principle. The first three coefficients give $a_1=-2a_0$, $a_2=9a_0/8$. The remaining constant and linear terms are
+\[
+ b_0=\sum_j a_j,\qquad b_1=32b_0-16\sum_j j a_j,\qquad
+                 (F|TS)(i\infty)=a_4 .
+\]
+Eliminating gives $b_0+a_4=a_0/8-b_1/16$, which is \eqref{cap}.
+
+\section{Matching two Euclidean tests}\label{match}
+
+Put
+\begin{align*}
+ W_{xy}&=\Int_z \sgn_{xz}\sgn_{yz},\qquad
+ A=\Int_{x,y,z}\even_{xy}\odd_{xz}\odd_{yz},\\
+ K&=\Int_{x,y,z,w'}\odd_{xy}\odd_{zw'}
+            \sgn_{xz}\sgn_{yz}\sgn_{xw'}\sgn_{yw'} .
+\end{align*}
+Here $w'$ is a site, unrelated to the averaging function $w$. The main estimate is the following Euclidean version of the two finite squares of \cite{even}.
+\begin{prop}\label{squares}
+For every real affine polynomial $a=a(N)$,
+\begin{equation}\label{ineq}
+ 0\le \EE\left[4A-\tfrac18 K
+       -2a\Int_{x,y}\odd_{xy}W_{xy}
+                     +8a^2(16N-2U+N^2)\right].
+\end{equation}
+\end{prop}
+
+We use the following notation for Gaussian functions and normalizations:
+\[
+ \g(z)=e^{-\pi |z|^2},\quad
+ \psi_s(z)=s^d\g(sz),\quad u_s(z)=\g(\sqrt3\, z/(2s)),
+ \quad D_s=(s/\sqrt2)^d,\quad H_s=s^{3d}(2/3)^{d/2}.
+\]
+In each ordered pair $(x,y)$ write $v=y-x$, $m=(x+y)/2$. For the second pair $(z,w')$ write $v'=w'-z$, $m'=(z+w')/2$, and write $r=m-m'$. The transformation to $v,v',r$ of the three differences has determinant modulus one. In the rest of this section plain site sums denote the unweighted counts, in contrast to \eqref{aver}. Their stationary mean per unit volume is denoted by $\langle\,\cdot\,\rangle$. For example $\langle \sum_{x,y}\Phi(y-x)\rangle=\int\Phi\dd\gamma$, with notation extended to inserted invariant factors $a,a^2$ by Lemma~\ref{avg}.
+
+\subsection{Localizing the anchors}
+
+Use a real Gaussian $b_R(x)=\g(x/R)$ and $V_R=\int b_R^2$. For each fixed $s$ insert $b_R$ in each count as indicated below, divide each squared test by $V_R$, and take $R\to\infty$ first. In expanded products of two counts this replaces the two anchor weights by one in the mean per unit volume. Indeed for any two anchor positions $m,m'$ whose difference is a function of the relative coordinates, integration in common translation gives exactly
+\[
+ V_R^{-1}\int b_R(t)b_R(t+r)\dd t=\g(r/(\sqrt2 R)) .
+\]
+This tends to one and is bounded by one. We will apply this after integrating the auxiliary variables of the squares. At fixed $s$ all resulting kernels have rapid decay in the relative coordinates. For the single-site square an alternative expression below uses its Fourier transform.
+
+\subsection{First test}
+
+On even functions on $\R^d$ put
+\[
+       \Op=T^{1/2}\FF T^{1/2},\qquad
+       T^{1/2}f(x)=e(|x|^2/4)f(x).
+\]
+This is unitary and $\Op^3=\Id$ on that subspace by \eqref{group}. Consequently
+\begin{equation}\label{orderthree}
+           \|F\|_2^2+2\Re\ip{F}{\Op F}
+              =\tfrac13\|F+\Op F+\Op^2 F\|_2^2 .
+\end{equation}
+Use the inner product conjugate-linear on the first input. For each $p$ apply this identity to
+\[
+ F_p(l)=\sum_{x,y} b_R(m)e(p\cdot m)\odd_{xy} u_s(v)
+                                  e(|v|^2/4)\psi_s(l-v).
+\]
+This function of $l$ is even by reversal. Take expectation and integrate $p$ against the probability density whose Fourier transform is $\g(r/(\sqrt2 s))$. The result is nonnegative by \eqref{psd} and \eqref{orderthree}. Use division by $V_R$ and the first limit just described, and then divide by $H_s$.
+
+\paragraph{The norm.}
+The overlap of two bumps is $D_s\g(s(v-v')/\sqrt2)$. Every linear combination with integer coefficients of differences of the sites has integral squared norm since all pairwise squared distances are integral. Thus either $v=v'$ or $|v-v'|\ge1$. As $s\to\infty$ the contribution away from equality is $o(1)$ by the Gaussian factor and polynomial growth. The diagonal part after normalization is
+\begin{equation}\label{diag}
+  D_s H_s^{-1}\left\langle \sum_{x,y,z,w'}1_{v=v'}\odd_{xy}
+                   u_s(v)^2\g(r/(\sqrt2s))\right\rangle .
+\end{equation}
+
+\paragraph{The cross term.}
+The kernel of $\Op$ at $l,l'$ is
+$e((|l|^2+|l'|^2)/4-l\cdot l')$. Center the bumps at $v,v'$. Including the two external phases in $F_p$, the constant phase is
+\[
+ e(|v'|^2/2-v\cdot v')=
+       -\sgn_{xz}\sgn_{yz}\sgn_{xw'}\sgn_{yw'}
+\]
+on the two odd pairs. The linear phases in the changes of variables $l=v+b/s,\ l'=v'+c/s$ have coefficients
+$(v/2-v')/s,(v'/2-v)/s$. After removing the constant phase the integral is
+\[
+    \g((v/2-v')/s)\g((v'/2-v)/s)+o(1).
+\]
+Here and below such errors tend to zero in Schwartz space in the scaled variables after including the displayed Gaussian envelopes. Indeed, the remaining quadratic phase in $b,c$ has coefficients $O(s^{-2})$, and multiplying the fixed Gaussian by that phase converges in Schwartz space. Take its Fourier transform and use the invertible linear change with rows $(1/2,-1),(-1,1/2)$. The averaging in $p$ supplies the Gaussian in $r$.
+
+Combining with the two factors $u_s$, the leading envelope is
+\[
+   \exp\big(-\pi(2|v|^2+2|v'|^2-2v\cdot v'+|r|^2/2)/s^2\big).
+\]
+Its integral is exactly $H_s$ since the first two variables have determinant three in each coordinate. Lemma~\ref{avg} gives for the normalized cross term, including the factor two,
+\begin{equation}\label{cross0}
+                  -2\cdot16^{-4}\EE K+o(1).
+\end{equation}
+
+\subsection{Second test}
+
+Put $M(h)=\sin^2(\pi |h|^2/2)$ and define
+\begin{align*}
+ Z(h)&=-\sum_{x,y} b_R(m)e(h\cdot m)\odd_{xy} u_s(v)\psi_s(h-v),\\
+ Y(h)&=s^d M(h)u_s(h)\sum_z b_R(z)e(h\cdot z).
+\end{align*}
+This time use $\EE\int |Z+aY|^2\dd h\ge0$. Both terms are of degree at most two since $a$ is affine in $N$. Use the same division by $V_R$, limit in $R$ and normalization by $H_s$.
+
+\paragraph{The norm of $Z$.}
+The overlap with a modulation by $r$ is
+\[
+  D_s\g(s(v-v')/\sqrt2)\g(r/(\sqrt2s)) e((v+v')\cdot r/2)
+\]
+up to conjugation. Thus we again obtain \eqref{diag} up to $o(1)$, this time with an extra factor $e(v\cdot r)$ inside the diagonal sum. This is a real sign since $r=x-z$ there. The use of the midpoint gives a common $r$ in both tests.
+
+\paragraph{The mixed term.}
+Write $r=m-z$ for this paragraph. Substitute $h=v+b/s$ in $Z\overline Y$. The phase $e(v\cdot r)$ now equals $\sgn_{xz}\sgn_{yz}$, since $v\cdot r=(|y-z|^2-|x-z|^2)/2$. For $v$ odd,
+\[
+ M(v+b/s)=\tfrac12\left(1+\cos(2\pi v\cdot b/s+\pi|b|^2/s^2)\right).
+\]
+Consequently the leading weight, aside from the sign, the minus in $Z$, the indicator $\odd_{xy}$ and $a$, is
+\[
+ s^d u_s(v)^2\left(
+      \tfrac12\g(r/s)+\tfrac14\g((r+v)/s)+\tfrac14\g((r-v)/s)\right).
+\]
+The error divided by $s^d$ tends to zero in Schwartz space in $v/s,r/s$. This follows by Fourier transformation in $b$, dropping the quadratic correction and replacing $u_s(v+b/s)$ by $u_s(v)$ in the product with $\g(b)u_s(v)$. The weight integrates to $H_s$, as $u_s^2$ has integral $s^d(2/3)^{d/2}$. The normalized mixed term is therefore
+\begin{equation}\label{cross1}
+            -2\cdot16^{-3}\EE\left[a\Int_{x,y}\odd_{xy}W_{xy}\right]+o(1).
+\end{equation}
+
+\paragraph{The norm with one site.}
+For $\gamma_{a^2}$ of Section 3, after the first limit we have exactly
+\begin{equation}\label{Ynorm}
+             \frac{s^{2d}}{H_s}\int M(h)^2u_s(h)^2\dd\wh\gamma_{a^2}(h).
+\end{equation}
+This follows by Fourier transforming the correlation with the two anchor weights, or by first integrating $h$ against the Schwartz multiplier. On the frequency support $M^2=M=(1-e(|h|^2/2))/2$.
+Put $\eps=3/(2s^2)$ so $s^{2d}/H_s=\eps^{d/2}$. In the first half, transforming the Gaussian leaves $\g(x/\sqrt\eps)$ in the physical variable, giving half the diagonal mass in the limit. In the subtracted half we use
+\[
+ \eps^{d/2}(\eps-\ii)^{-d/2} e(-|x|^2/2)
+                   \exp\left(-\pi\eps |x|^2/(1+\ii\eps)\right)
+\]
+as the transformed kernel. Since $(-\ii)^{-d/2}=1$, this is a broad Gaussian of asymptotic integral one times the parity sign, with the same Schwartz convergence after scaling. By Lemma~\ref{avg}, \eqref{Ynorm} is
+\begin{equation}\label{cross2}
+ \tfrac12\EE\left[a^2\left(16^{-1}N-16^{-2}(2U-N^2)\right)\right]+o(1).
+\end{equation}
+
+\subsection{Deleting a vertex}
+
+We show that the sum of the two normalized diagonal terms is at most
+\begin{equation}\label{dost}
+                         4\cdot 16^{-3}\EE A+o(1).
+\end{equation}
+On the common diagonal $w'=z+v$, the extra phase in the second term is
+\[
+     e(v\cdot(x-z))=-\sgn_{xz}\sgn_{yz}
+                    \quad\text{when $\odd_{xy}=1$}.
+\]
+Thus the sum of the two factors is twice the indicator that exactly one of $xz,yz$ is even. By reversing both ordered pairs we can take the even one to be $xz$ and use a factor four. We must bound the contribution with $w'=z+v$ by the contribution on the triple $x,y,z$ alone. The following detail is needed for formal moments.
+
+Fix the first two sites as marks. On the other two variables use the conditional ordinary second moment measure, disintegrated with respect to the pair measure on the marks. Such disintegration on bounded sets follows by testing \eqref{mark} and using idempotence in small cells, as follows. In a bounded cell $D$ of diameter below $\sqrt3$, the count has equal first and second moments also after inserting a nonnegative test on the marks. By testing its difference from one, its first moment with the marks is at most the mass of the marking measure. Cauchy--Schwarz gives the same absolute continuity for the two remaining sites in two cells. Partition into countably many cells and use the Radon--Nikodym derivatives. Almost everywhere the conditional kernel is positive semidefinite on linear counts by a countable dense set of continuous tests and approximation in the finite marginal measures. In particular for each such pair $x,y$ the property extends to all bounded Borel cells.
+
+In the two cells $D,D+v$ use the square of the difference of the counts. It bounds the mass of the second moment in $D\times(D+v)$ by the mean of the two individual expected counts. The same holds for the submeasure on $w'=z+v$ by nonnegativity. Partitioning shows that this submeasure, projected to $z$, is bounded by the mean of the two corresponding first moment measures, with the second shifted back by $v$. Apply this to the weight in \eqref{diag} with $\odd_{xy}\even_{xz}\odd_{yz}$. The two triple contributions agree under $(x,y,z)\mapsto(y,x,z+v)$: it preserves the restrictions and both Gaussian factors. This proves the claimed deletion.
+
+The remaining weight on $v=y-x$ and $r=x-z$ integrates to one:
+\[
+       D_s H_s^{-1}\int u_s(v)^2\dd v\int\g(r/(\sqrt2s))\dd r=1.
+\]
+Thus Lemma~\ref{avg} proves \eqref{dost}. Adding the two nonnegative tests, using \eqref{cross0}, \eqref{cross1}, \eqref{cross2} and \eqref{dost}, and multiplying by $16^3$ proves Proposition~\ref{squares}.\hfill$\square$
+
+\section{The scalar comparison}
+
+We complete the proof in detail to track exactly where positivity is used. Inequalities of count polynomials in this section are understood after applying $\EE$. Since the signs are real and square to one on the support of the tuples,
+\[
+           \Int_{x,y}\odd_{xy}W_{xy}=NB-4A.
+\]
+Indeed $\sgn_{xz}\sgn_{yz}=1-2(\even_{xz}\odd_{yz}+\odd_{xz}\even_{yz})$. Also
+\begin{align}
+ K&\ge\Int_{x,y}\odd_{xy} W_{xy}^2 -BU
+          \ge B^2-16B-8(N-4)A,\label{Kbound}\\
+ NA&\le UB .\label{Abound}
+\end{align}
+For the first line write $\odd_{zw'}=1-\even_{zw'}$ and bound the product of signs in the subtracted term by one, using nonnegative moments. For the next inequality apply \eqref{mark} to $W_{xy}-(N-4)$ with the other factors $16^2w(x)w(y)\odd_{xy}$, then expand. For the last line put $d_x=\int_z\odd_{xz}$. Drop the factor $\odd_{yz}$ in $NA$ using nonnegative moments, giving
+\[
+  NA\le N\Int_x(N-d_x)d_x
+      \le N^2 B-B^2=UB.
+\]
+The second step uses \eqref{mark} on $d_x-d_y$ with weights $16^2w(x)w(y)$. The counts $N$ here always use the one fixed smooth weight of \eqref{aver}.
+
+Set $a=\beta N$ for $\beta=1/(4\nstar)$. Substituting \eqref{Kbound} in \eqref{ineq} leaves the $A$ term with coefficient $(1+8\beta)N$. Thus \eqref{Abound} gives
+\[
+   0\ge \EE\left[\tfrac18 B^2+2\beta N^2B-2B-(1+8\beta)UB
+                    -8\beta^2 N^2(16N-2U+N^2)\right].
+\]
+The expression in brackets, as in \cite[Section 3]{even}, equals
+\begin{align}
+ &hN(N-\nstar)+N(N-\nstar)^2(jN+k)
+          +p(N)C+\tfrac{20+\sqrt{145}}{24}C^2,\label{split}\\
+ h&=\frac{145+9\sqrt{145}}{16},\qquad
+ j=\frac{23+31\sqrt{145}}{2304},\quad k=\frac{629+109\sqrt{145}}{1152},\notag\\
+ p(N)&=\frac{923+67\sqrt{145}}{1152}N^2-\frac{20+\sqrt{145}}{12}N-2.\notag
+\end{align}
+The quadratic $p(N)+(N-\nstar)^2/8$ has positive leading coefficient and negative discriminant. By \eqref{cap} and positivity with two marks on $U$,
+\[
+ \EE\, p(N)C\ge -\tfrac18\EE (N-\nstar)^2 C
+               \ge -\tfrac18\EE (N-\nstar)^2 N .
+\]
+As $k>1/8$, all terms after the first in \eqref{split} have nonnegative combined expectation by \eqref{psd} and \eqref{mark}. In particular $C^2$ is the square of a quadratic count. Hence
+\[
+            (\EE N)^2\le\EE N^2\le \nstar\,\EE N.
+\]
+This proves the upper bound in Theorem~\ref{main}.\hfill$\square$
+
+\section{Scope and stability of the obstruction}
+
+\begin{cor}
+For each $c>\nstar/16$ there are $R,\delta>0$ such that all stationary data as in Section 1 satisfying \eqref{psd}, \eqref{mark} and $\rho\ge c$ obey
+\begin{equation}\label{err}
+   \int_{|x|\le R}\sin^2(\pi |x|^2)\dd\gamma(x)
+       +\int_{|\xi|\le R}\sin^2(\pi |\xi|^2)\dd\wh\gamma(\xi)\ \ge\delta .
+\end{equation}
+\end{cor}
+\begin{proof}
+Otherwise take errors tending to zero on expanding balls. The small-cell bounds of Section~\ref{growth}, independent of \eqref{shells}, give vague subsequential limits of all factorial measures, with uniform translation bounds. The stationarity, symmetries, separation, nonnegativity and square tests pass to the limits, first for compactly supported continuous tests, then by approximation. Thus the limits define a functional of the required kind and intensity at least $c$. The pair measures converge also as tempered distributions, so their positive Fourier transforms converge on all compactly supported smooth tests. Testing on compact subsets off $\Sigma$ now gives \eqref{shells}, a contradiction.
+\end{proof}
+
+The constants in \eqref{err} have not been evaluated. The argument through the two Euclidean squares treats arbitrary tuple measures under a common restriction on their pair law. A possible next test is to allow nonintegral squared lengths in one domain while retaining structure in the other. The gap for signed averages, the cancellation of the two diagonal terms, and the even-mass comparison would all require justification in such an extension.
+
+\begin{thebibliography}{T}\raggedright
+\bibitem[T]{torus}
+\emph{Obstructions through six points for sphere packing in dimension sixteen}, companion draft in \texttt{general16/uniqueness/torus/holes.pdf}.
+\bibitem[E]{even}
+\emph{A four-point inequality for even distances in binary quadratic spaces}, companion draft in \texttt{torus/product/even.pdf}.
+\bibitem[C]{third}
+\emph{Parity and the third cusp in dimension sixteen}, companion draft in \texttt{torus/product/spectral/both.pdf}.
+\bibitem[D]{theta} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.5}{Section 20.5} and \href{https://dlmf.nist.gov/20.7\#viii}{Section 20.7(viii)}.
+\end{thebibliography}
+\end{document}
